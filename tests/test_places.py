@@ -44,6 +44,11 @@ def problems(p):
             way = x.get('by')
             if way is not None and not (x.get('above') and way and all(isinstance(v, list) and len(v) == 3 and all(isinstance(q, (int, float)) for q in v) for v in way) and 4 <= x.get('secs', 9) <= 20):
                 out.append(f'path {ph}, {x["title"]}: a way through the air (by) needs above, points x, y, z and 4 to 20 secs')
+    names = [x.get('id') for stops in p['path'].values() for x in stops]
+    if any(not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+){0,3}', n or '') for n in names):
+        out.append('a stop has no id, or one that is not one to four plain words with hyphens')
+    if len(names) != len(set(names)):
+        out.append('two stops share an id')
     if 'opens' in p and not p['path'].get(p['opens']):
         out.append('opens must name a time with a guided path')
     ids = [e['id'] for e in p['elements']]
@@ -130,6 +135,8 @@ class PlaceFiles(unittest.TestCase):
         self.assertIn('free pictures', broken(lambda e, p: p['finds'][2]['museum'].update(rights='')))
         self.assertIn('opens must name', broken(lambda e, p: p.update(opens='nowhere')))
         self.assertIn('opening flight', broken(lambda e, p: p['phases'][1]['start'].update(above={'from': [0, 0, 300], 'look': [0, 0]})))
+        self.assertIn('a stop has no id', broken(lambda e, p: next(iter(p['path'].values()))[1].pop('id')))
+        self.assertIn('two stops share', broken(lambda e, p: next(iter(p['path'].values()))[1].update(id=next(iter(p['path'].values()))[0]['id'])))
         self.assertIn('through the air', broken(lambda e, p: next(iter(p['path'].values()))[1].update(above=70, by=[[0, 0]])))
         self.assertIn('gap', broken(lambda e, p: p['phases'][1].update(to=-480)))
 

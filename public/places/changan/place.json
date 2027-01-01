@@ -2973,6 +2973,7 @@
  "path": {
   "before": [
    {
+    "id": "empty-plain",
     "title": "Where are we?",
     "at": [
      -140,
@@ -2994,6 +2995,7 @@
     "know": "The new city was ordered in 582 and the court moved in the next spring. Tang, the dynasty that followed in 618, kept the city and called it Chang’an, Lasting Peace."
    },
    {
+    "id": "rammed-earth",
     "title": "How to make a wall",
     "at": [
      -127.2,
@@ -3018,6 +3020,7 @@
     "know": "The walls of the market and of the wards were found as rammed earth. The boards, ladders and baskets here are ours, after the way such walls are still made."
    },
    {
+    "id": "rope-plan",
     "title": "A city drawn with rope",
     "at": [
      -139.2,
@@ -3042,6 +3045,7 @@
     "know": "The plan is known from digs and old books. Pole, table and ropes are our picture of the work."
    },
    {
+    "id": "sweet-wells",
     "title": "Seven sweet wells",
     "at": [
      -115.4,
@@ -3064,6 +3068,7 @@
   ],
   "lanterns": [
    {
+    "id": "lantern-night",
     "title": "A night without a curfew",
     "at": [
      1414,
@@ -3085,6 +3090,7 @@
     "know": "The three nights and the open gates are told by many Tang writers. The full moon belongs to the date: the first month began with a new moon, so the fifteenth night was bright."
    },
    {
+    "id": "lamp-tree",
     "title": "A tree of fifty thousand lamps",
     "at": [
      1431,
@@ -3119,6 +3125,7 @@
     ]
    },
    {
+    "id": "palace-dancers",
     "title": "Three days of dancing",
     "at": [
      1442,
@@ -3173,6 +3180,7 @@
     ]
    },
    {
+    "id": "wine-house",
     "title": "Fire trees, silver flowers",
     "at": [
      1391.5,
@@ -3227,6 +3235,7 @@
     ]
    },
    {
+    "id": "palace-gate",
     "title": "The gate of the emperors",
     "at": [
      1494,
@@ -3289,6 +3298,7 @@
   ],
   "complete": [
    {
+    "id": "west-market",
     "title": "Where are we?",
     "at": [
      2.2,
@@ -3310,6 +3320,7 @@
     "know": "Estimates run from about eight hundred thousand to a million people. Most put either this city or Baghdad first. The rule of 300 beats stands in a Tang law book of 738. The tower’s place and form are ours."
    },
    {
+    "id": "market-scales",
     "title": "The tower and the scales",
     "at": [
      -19.5,
@@ -3335,6 +3346,7 @@
     "know": "The rules are written in the Six Statutes of the Tang. The market office lay in the middle block, about 100 metres from here. We moved it close to the tower."
    },
    {
+    "id": "cart-ruts",
     "title": "Ruts and a bridge",
     "at": [
      4.6,
@@ -3360,6 +3372,7 @@
     "know": "The streets, the ruts, the ditches and the bridge are known from the dig. On which side of the street the bridge lay, and whether it was there in 809, we could not find out."
    },
    {
+    "id": "seed-sweeper",
     "title": "The boy who swept up seeds",
     "at": [
      20.4,
@@ -3393,6 +3406,7 @@
     "know": "The tale was written down in the 800s and puts the pond into the early 780s. It is a story with a moral, but it knows the streets of the market well. The buildings are ours."
    },
    {
+    "id": "silk-money",
     "title": "Money you can wear",
     "at": [
      15.2,
@@ -3444,6 +3458,7 @@
     ]
    },
    {
+    "id": "peonies",
     "title": "The price of a flower",
     "at": [
      25.2,
@@ -3474,6 +3489,7 @@
     ]
    },
    {
+    "id": "bone-carver",
     "title": "The bone carver",
     "at": [
      -15.6,
@@ -3525,6 +3541,7 @@
     ]
    },
    {
+    "id": "sesame-cakes",
     "title": "Cakes like in the capital",
     "at": [
      36.0,
@@ -3572,6 +3589,7 @@
     ]
    },
    {
+    "id": "tea-bowl",
     "title": "A coin for a bowl of tea",
     "at": [
      -25.8,
@@ -3624,6 +3642,7 @@
     ]
    },
    {
+    "id": "charcoal-seller",
     "title": "The old charcoal seller",
     "at": [
      -41.2,
@@ -3671,6 +3690,7 @@
   ],
   "end": [
    {
+    "id": "city-dismantled",
     "title": "The city is taken apart",
     "at": [
      1.8,
@@ -3692,6 +3712,7 @@
     "know": "The Comprehensive Mirror gives the month and the order. How far the work had come in the West Market on any day is not known."
    },
    {
+    "id": "river-timber",
     "title": "Floated down the river",
     "at": [
      2.4,
@@ -3712,6 +3733,7 @@
     "know": "That the timber was floated down the Wei and that the people were driven out stands in the chronicle. The stacks and carts are ours."
    },
    {
+    "id": "broken-tiles",
     "title": "What the earth kept",
     "at": [
      4.6,
@@ -3737,6 +3759,7 @@
     "know": "The street lies 1.8 to 2.5 metres below today’s ground. The bridge, the ruts, and the finds from the shops are real. That is why we know this market at all."
    },
    {
+    "id": "xian-today",
     "title": "And today",
     "at": [
      -1.6,

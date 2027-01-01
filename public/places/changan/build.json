@@ -1,7 +1,7 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/changan/place.json": "cab08700baf8cb1e6e1fddd096e7bece99b00e1e4123f012a0e14bd9fbb5f77d",
+  "public/places/changan/place.json": "79b7c23c5bb0d34b92bd6c14530b48d7f4707ccdf2486a31df500229e77169c4",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
   "tools/places/changan/model.mjs": "d7fd16e920786ffc909c1cdf73bbe339ebf229d73209479e8925456258a2704b",

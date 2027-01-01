@@ -16715,6 +16715,7 @@
  "path": {
   "before": [
    {
+    "id": "bare-ridge",
     "title": "Before the city",
     "at": [
      131,
@@ -16734,6 +16735,7 @@
     "know": "Dates from charcoal put the start of the city between about 1420 and 1450. The forest before that is our guess."
    },
    {
+    "id": "cloud-flowers",
     "title": "Flowers that drink the clouds",
     "at": [
      121.3,
@@ -16779,6 +16781,7 @@
     ]
    },
    {
+    "id": "andean-bear",
     "title": "They are sacred",
     "at": [
      100.1,
@@ -16807,6 +16810,7 @@
     "know": "Signs of bears were found in more than 95 percent of the land searched. That a bear sat here in 1400 is ours."
    },
    {
+    "id": "mountain-spring",
     "title": "Water that never stops",
     "at": [
      85.2,
@@ -16834,6 +16838,7 @@
     "know": "The spring gives between 25 and 150 litres a minute. This little stream is ours; the true spring lies outside the walk."
    },
    {
+    "id": "broken-granite",
     "title": "A mountain already broken",
     "at": [
      33.2,
@@ -16870,6 +16875,7 @@
     "far": true
    },
    {
+    "id": "charcoal-pit",
     "title": "Was somebody here before?",
     "at": [
      33.8,
@@ -16893,6 +16899,7 @@
     "know": "The old dates lie between about 1200 and 800 BCE. The place of the pit is ours."
    },
    {
+    "id": "river-neighbours",
     "title": "Neighbours up the river",
     "at": [
      -26,
@@ -16924,6 +16931,7 @@
     "know": "The burials date to about 8000 BCE. That the warmth helped the Inca grow strong is the view of the people who studied the lake."
    },
    {
+    "id": "coming-builders",
     "title": "Somebody is coming",
     "at": [
      -12,
@@ -16949,6 +16957,7 @@
   ],
   "complete": [
    {
+    "id": "terrace-view",
     "title": "Where are we?",
     "at": [
      131,
@@ -16988,6 +16997,7 @@
     ]
    },
    {
+    "id": "royal-estate",
     "title": "A house for a king",
     "at": [
      131.4,
@@ -17036,6 +17046,7 @@
     "lens": 1.3
    },
    {
+    "id": "maize-harvest",
     "title": "Bread from far away",
     "at": [
      104.9,
@@ -17137,6 +17148,7 @@
     ]
    },
    {
+    "id": "main-door",
     "title": "One door",
     "at": [
      49.4,
@@ -17199,6 +17211,7 @@
     ]
    },
    {
+    "id": "mother-and-daughter",
     "title": "A mother and her daughter",
     "at": [
      48.2,
@@ -17306,6 +17319,7 @@
     ]
    },
    {
+    "id": "quarry",
     "title": "Still building",
     "at": [
      31.5,
@@ -17374,6 +17388,7 @@
     ]
    },
    {
+    "id": "three-windows",
     "title": "Three windows, three walls",
     "at": [
      20.5,
@@ -17478,6 +17493,7 @@
     ]
    },
    {
+    "id": "intihuatana",
     "title": "The stone without an answer",
     "at": [
      -14.5,
@@ -17554,6 +17570,7 @@
     ]
    },
    {
+    "id": "main-square",
     "title": "The green in the middle",
     "at": [
      27,
@@ -17653,6 +17670,7 @@
     ]
    },
    {
+    "id": "sacred-rock",
     "title": "A rock like a mountain",
     "at": [
      -34.5,
@@ -17747,6 +17765,7 @@
     ]
    },
    {
+    "id": "floor-basins",
     "title": "Two eyes in the floor",
     "at": [
      104.6,
@@ -17868,6 +17887,7 @@
     ]
    },
    {
+    "id": "condor",
     "title": "Wings of stone",
     "at": [
      109.9,
@@ -17944,6 +17964,7 @@
     ]
    },
    {
+    "id": "sixteen-fountains",
     "title": "Sixteen basins",
     "at": [
      112,
@@ -18038,6 +18059,7 @@
     "lens": 1.1
    },
    {
+    "id": "royal-cave",
     "title": "Stone poured into stone",
     "at": [
      95.2,
@@ -18089,6 +18111,7 @@
     ]
    },
    {
+    "id": "curved-wall",
     "title": "The room round a rock",
     "at": [
      84.6,
@@ -18153,6 +18176,7 @@
     ]
    },
    {
+    "id": "empty-seat",
     "title": "The empty seat",
     "at": [
      69.2,
@@ -18243,6 +18267,7 @@
   ],
   "after": [
    {
+    "id": "hill-today",
     "title": "The same hill, today",
     "at": [
      131,
@@ -18283,6 +18308,7 @@
     "lens": 1.3
    },
    {
+    "id": "bingham-graves",
     "title": "The nuns who never were",
     "at": [
      48.2,
@@ -18395,6 +18421,7 @@
     "shows": []
    },
    {
+    "id": "farmer-name",
     "title": "A name on the wall",
     "at": [
      20.5,
@@ -18514,6 +18541,7 @@
     ]
    },
    {
+    "id": "who-made-it",
     "title": "Who made it?",
     "at": [
      -14.5,

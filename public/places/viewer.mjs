@@ -57,7 +57,11 @@ async function enter(id, keep) {
   if (keep && place.stay) aside(spot ? `${Math.hypot(spot.x - was.x, spot.y - was.y) < 1.5 ? 'You are standing on the same spot' : 'You are standing a few steps from the same spot'}. It is ${phase.date === 'today' ? 'today' : phase.date.replace(/ in (?=\d)/, ' in the year ')}.` : 'Nobody could stand there at this date, so you are at its entrance.'); if (old) { if (spot) requestAnimationFrame(() => requestAnimationFrame(() => { old.classList.add('gone'); setTimeout(() => old.remove(), 2600); })); else old.remove(); }
   { const g = models[id]; delete models[id]; models[id] = g; for (const k of Object.keys(models).slice(0, touch ? -1 : -2)) { view.free(models[k]); delete models[k]; } } // the times last seen: one on a phone, two on a computer. A phone that runs out of memory closes the page
 }
-function setYear(y) { Q.set('year', y); history.replaceState(null, '', `${location.pathname}?${Q}`); }
+function setYear(y) { Q.set('year', y); Q.delete('stop'); address(); }
+// Every guided stop has a name of its own that never changes (`id`): `?stop=` opens the place there, and while the guide stands at a stop the address leads back to it.
+function atStop(s) { if (Q.get('stop') === (s?.id ?? null)) return; s?.id ? (Q.set('year', phase.year), Q.set('stop', s.id)) : Q.delete('stop'); address(); }
+const stopNamed = id => { for (const p of place.phases) { const i = (place.path[p.id] || []).findIndex(s => s.id === id); if (i >= 0) return { phase: p, i, s: place.path[p.id][i] }; } return null; };
+function address() { history.replaceState(null, '', `${location.pathname}?${Q}`); }
 // the pitch that looks at height z. On a phone the caption covers the lower part of the picture, so the view tips down to keep its subject above the caption
 function tilt(z, d) {
   const r = tour && !$('stop').hidden && $('stop').getBoundingClientRect(), covered = r && r.width > innerWidth * .8 ? 1 - r.top / innerHeight : 0;
@@ -162,13 +166,13 @@ function resume(i) {
   closeMenu(); $('intro').hidden = true; const L = tour?.list; if (!L) { i ??= nearest(); tour = { i }; return go(i); }
   const here = L.map((s, n) => [s, n]).filter(([s]) => stopPhase(s) === phase.id); go(here.length ? here.reduce((m, q) => far(q[0]) < far(m[0]) ? q : m)[1] : 0); // on a road: its nearest stop
 }
-function stopTour() { if (document.body.classList.contains('quiet')) quiet(false); if (tour) showing(null); tour = moving = ringed = null; held = 0; ear?.hush(); $('stop').hidden = true; mode(); }
+function stopTour() { atStop(null); if (document.body.classList.contains('quiet')) quiet(false); if (tour) showing(null); tour = moving = ringed = null; held = 0; ear?.hush(); $('stop').hidden = true; mode(); }
 function mode() { const on = !!tour && !tour.strayed; $('tour').textContent = on ? 'Walk freely' : seen < 0 ? 'Guided path' : 'Back to the guide'; }
 const stopPhase = s => s.phase || tour?.road?.phase || phase.id;
 async function go(i) {
   const L = trail(), s = L[i]; if (!s) return; const back = i < tour.i; ringed = null;
   if (stopPhase(s) !== phase.id) { const same = tour, id = stopPhase(s); setYear(place.phases.find(p => p.id === id).year); await enter(id); if (phase.id !== id || tour) return; tour = same; moving = null; me = { x: 1e6, y: 1e6, z: 0 }; } // a road may lead through time
-  if (tour.i >= 0 || i) land(); /* only the very first stop is told on the way down from above */ tour.i = i; if (!tour.list) { seen = i; if (i === L.length - 1) toldTimes.add(phase.id); kept(noted, JSON.stringify({ phase: phase.id, i, byDate, told: [...toldTimes] })); forgets(); } tour.strayed = false; $('card').hidden = $('evid').hidden = true; mode(); showing(null); tour.line = null; tour.clip = null; tour.away = false;
+  if (tour.i >= 0 || i) land(); /* only the very first stop is told on the way down from above */ tour.i = i; if (!tour.list) { seen = i; if (i === L.length - 1) toldTimes.add(phase.id); kept(noted, JSON.stringify({ phase: phase.id, i, byDate, told: [...toldTimes] })); forgets(); } atStop(tour.list ? null : s); tour.strayed = false; $('card').hidden = $('evid').hidden = true; mode(); showing(null); tour.line = null; tour.clip = null; tour.away = false;
   tour.card = () => tour.road ? tell(i) : stopCard(i);
   const aim = { yaw, pitch }, own = !s.by || i && Math.hypot(me.x - L[i - 1].at[0], me.y - L[i - 1].at[1]) < 20; /* a way of its own (`by`) is safe only from the stop before */
   if (s.above && own && !still && !back && far(s) > 60) { const { x, y, z } = me; land(); put(s); tour.away = true; tour.card(); say(`${s.title}. On the way there.`); fly = { secs: s.secs || 9, r: 250, look: s.look, over: s.look, from: [x, y, s.by ? z + EYE : s.above], by: s.by, aim: s.by && aim, shade: 1, t: .001, cover: 0, tries: 0, leg: true }; view.wideShade(fly.over, fly.r); dirty = true; return; } // too far to walk: over the roofs
@@ -203,7 +207,7 @@ function route(s) {
 }
 // The visitor takes over: the guided walk stops where it is, and waits.
 function stray() {
-  if (!tour || tour.strayed) return; tour.strayed = true; tour.away = false; moving = null; if (fly?.soar) fly.up = false; held = 0; ear?.hush(); showing(null); mode(); $('stop').className = 'sheet js small'; $('stop').innerHTML = `<div class="row"><span>You are walking freely.${place.stay ? ' <span class="soft">Tap another date: you stay on this spot and time changes round you.</span>' : ''}</span><button class="btn main" type="button">Back to the ${tour.road ? 'story' : 'guide'}</button><button class="shut" type="button" aria-label="Close">×</button></div>`;
+  if (!tour || tour.strayed) return; tour.strayed = true; atStop(null); tour.away = false; moving = null; if (fly?.soar) fly.up = false; held = 0; ear?.hush(); showing(null); mode(); $('stop').className = 'sheet js small'; $('stop').innerHTML = `<div class="row"><span>You are walking freely.${place.stay ? ' <span class="soft">Tap another date: you stay on this spot and time changes round you.</span>' : ''}</span><button class="btn main" type="button">Back to the ${tour.road ? 'story' : 'guide'}</button><button class="shut" type="button" aria-label="Close">×</button></div>`;
   $('stop').querySelector('.main').onclick = () => resume(); $('stop').querySelector('.shut').onclick = stopTour;
 }
 // Straight to a stop. The way there is still walked, unseen, because it decides on which floor one arrives; a leg that is barred is stepped over.
@@ -385,6 +389,7 @@ function showFind(f) {
 // ---------- start ----------
 [place, labels] = await Promise.all([json(base + 'place.json'), json('/data/labels.json')]).catch(e => { fail('The place file did not load. Check your connection and reload the page.'); throw e; });
 for (const e of place.elements) byId[e.id] = e;
+const linked = Q.has('stop') ? stopNamed(Q.get('stop')) : null; if (linked) Q.set('year', linked.phase.year); // a link to one stop: its date comes with it, whatever year the address names
 if (place.phases.some(stopsOf)) for (const p of place.phases) if (!stopsOf(p)) place.path[p.id] = [{ title: p.name, at: p.start.at, look: p.start.look, via: [], elements: [], text: p.text, brief: true }]; // a time without a guide of its own still belongs to the story: one stop, with the words of its date
 if (place.guide) { clips = await json(base + 'guide/guide.json').catch(() => null); if (clips) { $('says').hidden = false; $('says').textContent = `The guide speaks and leads the way. You can pause, read instead, or walk off at any time. ${place.guide.credit}`; again(); } }
 try { await view.load(base, opening(parseInt(Q.get('year')) || (main() || place.phases[0]).year).id); ratio = top(); size(); } catch (e) { fail('The 3D model did not load. Check your connection and reload the page.'); throw e; }
@@ -407,8 +412,9 @@ if (opening(first) !== phaseFor(first)) setYear(opening(first).year); await ente
       $('parts').innerHTML = W && !same ? `The guide leads you through every date<span>: ${way}</span>. “${esc(W.begin)}” takes them in order of time.` : same ? `The guide leads you through every date in order<span>: ${way}</span>.` : `The guide starts here and leads you through every date<span>: ${way}</span>. “Start from the beginning” takes them in order of time.`;
     }
     if (clips && !aloud) $('says').textContent = 'You chose to read last time, so the guide shows its words in writing. Tap “Hear the guide” to listen.';
-    const n = note(); if (n && (n.i || n.phase !== phase.id)) { const s = place.path[n.phase][n.i]; $('goon').hidden = false; $('goon').textContent = `Go on from “${s.title}”`; $('guide').classList.remove('main'); $('goon').onclick = async () => { voiceOn(); byDate = !!n.byDate; toldTimes.clear(); for (const id of n.told || []) toldTimes.add(id); $('intro').hidden = true; if (phase.id !== n.phase) { setYear(place.phases.find(p => p.id === n.phase).year); await enter(n.phase); if (phase.id !== n.phase || tour) return; } land(); tour = { i: -1 }; put(s); go(n.i); }; }
-    forgets(); $('intro').hidden = false; rise();
+    const toStop = async (id, i) => { $('intro').hidden = true; if (phase.id !== id) { setYear(place.phases.find(p => p.id === id).year); await enter(id); if (phase.id !== id || tour) return; } land(); tour = { i: -1 }; put(place.path[id][i]); go(i); }, offer = (text, f) => { $('goon').hidden = false; $('goon').textContent = text; $('guide').classList.remove('main'); $('goon').onclick = f; }, n = !linked && note(); if (n && (n.i || n.phase !== phase.id)) { offer(`Go on from “${place.path[n.phase][n.i].title}”`, () => { voiceOn(); byDate = !!n.byDate; toldTimes.clear(); for (const id of n.told || []) toldTimes.add(id); toStop(n.phase, n.i); }); }
+    if (linked && phase === linked.phase) { offer(`Begin at “${linked.s.title}”`, () => { voiceOn(); byDate = false; toldTimes.clear(); toStop(phase.id, linked.i); }); forgets(); put(linked.s); atStop(linked.s); $('intro').hidden = false; $('intro').classList.add('low'); } else {
+    forgets(); $('intro').hidden = false; rise(); }
   } requestAnimationFrame(frame); view.rest(); }
 // For checks: hold the clock, stand somewhere, look somewhere, draw n frames of the finish.
 const shot = n => { view.gliding = 0; view.trail = null; view.expo = 0; view.reset(); eye = null; for (let i = 0; i < n; i++) draw(); return { ...me, calls: view.calls, triangles: view.tris, exposure: view.expo }; };

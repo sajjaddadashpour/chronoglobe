@@ -2775,6 +2775,7 @@
  "path": {
   "before": [
    {
+    "id": "empty-valley",
     "title": "Before the pyramids",
     "at": [
      11.6,
@@ -2796,6 +2797,7 @@
     "know": "No source tells what stood on this very spot. The farm follows huts dug up at Cuanalan, a village in the same valley. The pyramid stood here one to three centuries later."
    },
    {
+    "id": "new-hut",
     "title": "A house goes up",
     "at": [
      3.4,
@@ -2815,6 +2817,7 @@
     "know": "Size, poles and mud follow the huts of Cuanalan. At Teotihuacan itself no house of this time was found. They were probably built of things that rot. Roof and shape are ours."
    },
    {
+    "id": "maize-field",
     "title": "Maize first",
     "at": [
      15.6,
@@ -2843,6 +2846,7 @@
     "know": "Rain, springs and early canals are from a study of water at Teotihuacan. The field, and the beans between the maize, are our guess."
    },
    {
+    "id": "obsidian",
     "title": "Black glass",
     "at": [
      7.82,
@@ -2875,6 +2879,7 @@
     "know": "Nine possible small workshops of this time are known, at the western edge of the settlement. That one stood here is our guess, and so is every piece on the mat."
    },
    {
+    "id": "popocatepetl",
     "title": "The smoking mountain",
     "at": [
      6.4,
@@ -2904,6 +2909,7 @@
     "lens": 1.9
    },
    {
+    "id": "first-temple",
     "title": "The first small temple",
     "at": [
      -503.4,
@@ -2924,6 +2930,7 @@
     "far": true
    },
    {
+    "id": "next-houses",
     "title": "Twenty thousand people",
     "at": [
      -107.6,
@@ -2947,6 +2954,7 @@
   ],
   "complete": [
    {
+    "id": "main-court",
     "title": "The main court",
     "at": [
      -3,
@@ -2970,6 +2978,7 @@
     ]
    },
    {
+    "id": "temple-porch",
     "title": "The temple porch",
     "at": [
      8.35,
@@ -2998,6 +3007,7 @@
     ]
    },
    {
+    "id": "sun-pyramid",
     "title": "The red mountain",
     "at": [
      -699,
@@ -3031,6 +3041,7 @@
     ]
    },
    {
+    "id": "hidden-gifts",
     "title": "Gifts under the mountain",
     "at": [
      -668.5,
@@ -3065,6 +3076,7 @@
     ]
    },
    {
+    "id": "fire-god",
     "title": "The old god of fire",
     "at": [
      -532.9,
@@ -3117,6 +3129,7 @@
     ]
    },
    {
+    "id": "street-view",
     "title": "The city at your feet",
     "at": [
      -535.6,
@@ -3149,6 +3162,7 @@
     ]
    },
    {
+    "id": "water-mountain",
     "title": "The water mountain",
     "at": [
      13.5,
@@ -3193,6 +3207,7 @@
     "by": [[-541, -276, 71.5], [-524, -254, 78], [-430, -212, 74], [-230, -125, 50], [-60, -20, 28], [8, 15, 15], [12.3, 13.2, 8], [12.4, 12.2, 4.4], [12.4, 11, 2.4], [12.4, 9.5, 2.15]]
    },
    {
+    "id": "painted-speech",
     "title": "What the players say",
     "at": [
      14.8,
@@ -3242,6 +3257,7 @@
     ]
    },
    {
+    "id": "great-goddess",
     "title": "The goddess of many names",
     "at": [
      12.6,
@@ -3260,6 +3276,7 @@
     "know": "The names come from published studies. Which one is right is debated."
    },
    {
+    "id": "flowering-trees",
     "title": "Trees in flower",
     "at": [
      12.9,
@@ -3287,6 +3304,7 @@
     "know": "The painting survives in part. That it belongs on this wall is our own reading of the photographs."
    },
    {
+    "id": "sowing-priests",
     "title": "The sowing priests",
     "at": [
      19,
@@ -3321,6 +3339,7 @@
     ]
    },
    {
+    "id": "dart-figures",
     "title": "Figures with darts",
     "at": [
      13.5,
@@ -3370,6 +3389,7 @@
   ],
   "after": [
    {
+    "id": "agave-field",
     "title": "A wall in a field",
     "at": [
      -3,
@@ -3388,6 +3408,7 @@
     "know": "Agustín Villagra, that painter, tells it himself. How high the walls stood is our guess."
    },
    {
+    "id": "limed-walls",
     "title": "Hidden under lime",
     "at": [
      12.4,
@@ -3427,6 +3448,7 @@
     "know": "This is from his own report. A little of the lime stayed on the wall."
    },
    {
+    "id": "plaster-pieces",
     "title": "A puzzle in plaster",
     "at": [
      12.6,

@@ -6050,6 +6050,7 @@
  "path": {
   "complete": [
    {
+    "id": "garden",
     "title": "From the garden",
     "at": [
      -149,
@@ -6089,6 +6090,7 @@
     ]
    },
    {
+    "id": "great-stairway",
     "title": "The great stairway",
     "at": [
      -90,
@@ -6136,6 +6138,7 @@
     ]
    },
    {
+    "id": "gate-of-all-lands",
     "title": "Gate of All Lands",
     "at": [
      -36,
@@ -6174,6 +6177,7 @@
     "know": "The name still stands on the walls. The heads of these bulls are lost, so theirs are our reconstruction."
    },
    {
+    "id": "gate-guards",
     "title": "The faces of the gate",
     "at": [
      22.3,
@@ -6216,6 +6220,7 @@
     ]
    },
    {
+    "id": "apadana",
     "title": "Gifts for the king",
     "at": [
      -7,
@@ -6288,6 +6293,7 @@
     ]
    },
    {
+    "id": "gift-bearers",
     "title": "The carvings up close",
     "at": [
      -12,
@@ -6307,6 +6313,7 @@
     "know": "We carved every figure anew. Scientists have found traces of blue behind the figures on these stairs. The other colours are partly a guess."
    },
    {
+    "id": "xerxes-words",
     "title": "The words of Xerxes",
     "text": "These small wedges are writing. They spell Old Persian, from left to right. A great god is Ahuramazda, who made this earth, who made the sky, who made man, who made happiness for man. Then the king gives his own name: Xerxes, king of lands of many peoples.",
     "via": [],
@@ -6332,6 +6339,7 @@
     ]
    },
    {
+    "id": "apadana-inside",
     "title": "Inside the Apadana",
     "at": [
      4.4,
@@ -6390,6 +6398,7 @@
     ]
    },
    {
+    "id": "griffin-capitals",
     "title": "East portico",
     "at": [
      57,
@@ -6436,6 +6445,7 @@
     ]
    },
    {
+    "id": "hundred-columns",
     "title": "Hundred Column Hall",
     "at": [
      112,
@@ -6478,6 +6488,7 @@
     "know": "The stone reads: Xerxes the king, my father, laid its foundations. I, Artaxerxes the king, built it and brought it to completion."
    },
    {
+    "id": "throne",
     "title": "Before the throne",
     "at": [
      146.4,
@@ -6515,6 +6526,7 @@
     "know": "No throne was found here. This one follows the carvings and the Greek account. Of the roof, the excavators found cedar wood burned to charcoal."
    },
    {
+    "id": "council-hall",
     "title": "Council Hall",
     "at": [
      81.8,
@@ -6588,6 +6600,7 @@
     "know": "In the last century a scholar still saw paint on this carving. The king’s robe was red with a blue hem, and his shoes were blue."
    },
    {
+    "id": "palace-garden",
     "title": "The palace garden",
     "at": [
      22,
@@ -6626,6 +6639,7 @@
     ]
    },
    {
+    "id": "darius-palace",
     "title": "Palace of Darius",
     "at": [
      -20.8,
@@ -6675,6 +6689,7 @@
     ]
    },
    {
+    "id": "xerxes-palace",
     "title": "Palace of Xerxes",
     "at": [
      22.4,
@@ -6741,6 +6756,7 @@
     ]
    },
    {
+    "id": "harem-balcony",
     "title": "Balcony over the Harem",
     "at": [
      26,
@@ -6775,6 +6791,7 @@
     "know": "Schmidt measured both stairs. The great one was made for crowds. This one, we think, was made for the few who lived here."
    },
    {
+    "id": "harem-hall",
     "title": "Hall of the Harem",
     "at": [
      115.1,
@@ -6834,6 +6851,7 @@
     "know": "The stone doorways are ancient, and on them the king walks into the hall with his servants. The columns were of wood, and nothing of them was found."
    },
    {
+    "id": "treasury",
     "title": "Treasury",
     "at": [
      179.4,
@@ -6927,6 +6945,7 @@
     ]
    },
    {
+    "id": "fired-tablets",
     "title": "What the fire kept",
     "at": [
      177,
@@ -6962,6 +6981,7 @@
   ],
   "building": [
    {
+    "id": "first-stair",
     "title": "The first way in",
     "at": [
      18,
@@ -6981,6 +7001,7 @@
     "know": "Two sources tell of a way in on this side. The excavator found no trace of a stair here, so this is still open."
    },
    {
+    "id": "open-terrace",
     "title": "On the terrace",
     "at": [
      18,
@@ -7001,6 +7022,7 @@
     "know": "Thousands of those tablets were found on this terrace. The earth ramp ahead is our guess."
    },
    {
+    "id": "darius-palace-new",
     "title": "The palace of Darius",
     "at": [
      -20.8,
@@ -7049,6 +7071,7 @@
     "know": "Both kings say so, in writing cut into the stone of the palace itself."
    },
    {
+    "id": "rising-apadana",
     "title": "The Apadana goes up",
     "at": [
      57,
@@ -7103,6 +7126,7 @@
   ],
   "burned": [
    {
+    "id": "after-fire",
     "title": "After the fire",
     "at": [
      -72,
@@ -7122,6 +7146,7 @@
     "know": "Was it wine, or was it a plan? The precious metal was taken out first, and nobody tried to put out the fire. So some historians think that it was done on purpose."
    },
    {
+    "id": "roofless-gate",
     "title": "The gate without its roof",
     "at": [
      -10,
@@ -7168,6 +7193,7 @@
     ]
    },
    {
+    "id": "fallen-bulls",
     "title": "The Apadana in ruins",
     "at": [
      6.5,
@@ -7213,6 +7239,7 @@
     "know": "Under the ruins lay burned cedar, ebony and teak, up to 60 cm deep. More columns stood after the fire than we show."
    },
    {
+    "id": "ash-hall",
     "title": "The Hundred Column Hall",
     "at": [
      145.5,
@@ -7250,6 +7277,7 @@
     "know": "The excavators found its cedar beams burned to charcoal."
    },
    {
+    "id": "darius-frames",
     "title": "Palace of Darius",
     "at": [
      -20.8,
@@ -7303,6 +7331,7 @@
   ],
   "before": [
    {
+    "id": "bare-hill",
     "title": "The hill before the palace",
     "at": [
      -131,
@@ -7334,6 +7363,7 @@
     ]
    },
    {
+    "id": "herders",
     "title": "People of the flocks",
     "at": [
      -109.6,
@@ -7381,6 +7411,7 @@
     ]
    },
    {
+    "id": "old-village",
     "title": "A village older than Persia",
     "far": true,
     "at": [
@@ -7421,6 +7452,7 @@
     ]
    },
    {
+    "id": "babylon-gate",
     "title": "Babylon on the plain",
     "far": true,
     "at": [
@@ -7448,6 +7480,7 @@
     ]
    },
    {
+    "id": "bulls-and-dragons",
     "title": "The room of bulls and dragons",
     "at": [
      -3316.8,
@@ -7494,6 +7527,7 @@
     ]
    },
    {
+    "id": "new-king",
     "title": "The other king",
     "far": true,
     "at": [
@@ -7524,6 +7558,7 @@
     ]
    },
    {
+    "id": "good-stone",
     "title": "A hill made of good stone",
     "at": [
      27.2,
@@ -7569,6 +7604,7 @@
     ]
    },
    {
+    "id": "first-line",
     "title": "The first line",
     "at": [
      -67.4,
