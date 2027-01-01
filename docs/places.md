@@ -995,6 +995,6 @@ on 7 November 1455, when Joan of Arc's mother stood before the bishops (5 stops)
 Trees, stones and houses that repeat are stored once and drawn many times. Which copies are drawn near, far or not at all changes as the visitor moves.
 - Where a copy stands goes to the graphics card once, as one picture of numbers (`tStock`). While the visitor moves only the numbers of the copies change (`ids`), and only those that differ. Before, every list of positions was written again: 13,551 writes and 56 MB in one flight of 77 pictures; now 159.
 - `getMatrixAt` of such a crowd reads the stock; its own matrix list holds a single entry.
-- On a touch screen a new time is fetched first, then the old one is let go, then the new one is unpacked (`ready`, `leave`). Pictures are unpacked one at a time.
+- On a touch screen a new time is fetched first, then the old one is let go, then the new one is unpacked (`ready`, `leave`). There, pictures are unpacked one at a time.
 - A visit on a phone that ended without a goodbye makes the next one lighter for a week (`cg_open`, `cg_light` in the browser's own storage; nothing is sent).
-- Measured in desktop WebKit and Chromium. Whether it ends the closing on a real iPhone is not confirmed yet.
+- Measured in desktop WebKit and Chromium; the test page for one heavy place ran to the end on its owner's device on 1 January 2027.

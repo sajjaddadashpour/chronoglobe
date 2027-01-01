@@ -86,10 +86,13 @@ def about(p, url):
 def page(slug):
     p = _read(slug, 'place.json')
     url, title = f'{cite.SITE}/place/{slug}/3d/', f'{p["name"]} in 3D'
+    site = next(x['site'] for x in INDEX if x['slug'] == slug)
+    share = cite.share_tags(f'Walk through {site} in 3D', p['summary'], cite.share_picture(f'img/share/place-{slug}.jpg', f'img/places/{slug}.webp'),
+                            f'{site}, from our own 3D reconstruction')
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
             f'<title>{E(title)} · Chronoglobe</title><link rel="icon" href="/favicon.svg">'
             '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
-            f'<meta name="description" content="{E(p["summary"])}"><link rel="canonical" href="{E(url)}">'
+            f'<meta name="description" content="{E(p["summary"])}"><link rel="canonical" href="{E(url)}">{share}'
             f'<meta name="citation_title" content="{E(title)}"><meta name="citation_public_url" content="{E(url)}">'
             f'<link rel="stylesheet" href="/places/viewer.css"><script type="importmap">{json.dumps(IMPORTS)}</script>'
             '<noscript><style>body{overflow:auto}#about{display:block;position:static;max-height:none;margin:24px auto}.js{display:none!important}</style></noscript></head>'
