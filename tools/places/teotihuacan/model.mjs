@@ -4,9 +4,13 @@
 // of the real walls, straightened and hung where they stand. The people stand where people.json puts them.
 import { readFileSync } from 'node:fs';
 import { carve as cut3, Geo, random } from '../lib.mjs';
+import { before, materials as early } from './before.mjs'; // '../nature.mjs' draws its ground
 import { carry, drift, hand, Mass, noise } from './hand.mjs';
+import { around, house } from './houses.mjs'; // the compounds and temples of the city
+import { sun as front, materials as close, settle } from './sun.mjs'; // the Pyramid of the Sun from close by
 
 export const materials = {
+  ...close,
   ground: { colour: 'b9a588', surface: 'earth', rough: .97 },
   // The surfaces are this place's own (surfaces.py). 'polished' and 'limestone' are the viewer's names for their places in the list:
   // here they hold the trodden floor and the plaster under red paint.
@@ -39,7 +43,7 @@ const sheet = JSON.parse(readFileSync(new URL('../../../public/places/teotihuaca
 const plan = JSON.parse(readFileSync(new URL('./plan.json', import.meta.url))), folk = JSON.parse(readFileSync(new URL('./people.json', import.meta.url))).at;
 
 // The ground: real heights from terrain.json, level round the house.
-const land = JSON.parse(readFileSync(new URL('./terrain.json', import.meta.url)));
+const LAND = JSON.parse(readFileSync(new URL('./terrain.json', import.meta.url))); let land = LAND;
 const height = (x, y) => { const f = v => { let i = 0; while (i < land.xs.length - 2 && land.xs[i + 1] <= v) i++; return [i, (v - land.xs[i]) / (land.xs[i + 1] - land.xs[i])]; }, [c, u] = f(x), [r, v] = f(y), h = land.h; return (h[r][c] * (1 - u) + h[r][c + 1] * u) * (1 - v) + (h[r + 1][c] * (1 - u) + h[r + 1][c + 1] * u) * v; };
 
 // Guessed heights, in metres above the main court's floor.
@@ -52,9 +56,12 @@ const R = v => Math.round(v * 1000) / 1000;
 // Turns the last piece of a shape inside out: bar() of lib.mjs, and a sheet drawn from left to right, show their inner side.
 const outward = (g, v, i) => { for (; v < g.p.length; v++) g.n[v] *= -1; for (; i < g.i.length; i += 3) [g.i[i + 1], g.i[i + 2]] = [g.i[i + 2], g.i[i + 1]]; return g; };
 
-// Three times: 'before' is open ground, 'complete' the painted house, 'after' the house as it may have looked when it was dug up.
+export const added = { before: early }; // what only the first date is made of
+
+// Three times: 'before' is a farmstead on open ground (before.mjs), 'complete' the painted house, 'after' the house as it may have looked when it was dug up.
 export function build(S) {
-  if (S.phase === 'before') return country(S);
+  land = S.phase === 'complete' ? settle(LAND) : LAND;
+  if (S.phase === 'before') { country(S); return before(S, height); }
   const ruin = S.phase === 'after', rnd0 = random(1942), wallof = ruin ? 'rubble' : 'plaster', floorof = ruin ? 'oldfloor' : 'courtfloor';
   const walls = plan.walls.map(flip), courts = Object.values(plan.courts).map(flip), top = H.wall;
   const [bx0, bx1, by0, by1] = flip(plan.platform.body), [ax0, ax1, ay0, ay1] = flip(plan.platform.apron), [sx0, sx1, sy0, sy1] = flip(plan.platform.steps);
@@ -178,15 +185,10 @@ export function build(S) {
 
   byHand(S, mass, .035);
 
-  // ---------- neighbouring compounds: three simple shapes on a regular grid (an illustration, not a plan) ----------
-  const block = k => () => {
-    const w = 28, yards = [[[-8, 8, -8, 8], [14, 22, 12, 21], [-22, -14, -20, -12]], [[-18, -4, -6, 9], [8, 20, -18, -8], [9, 17, 10, 20]], [[-6, 10, 2, 17], [-21, -13, -19, -9], [6, 16, -20, -12]]][k];
-    return carve([[-w, w, -w, w, 0, 4], [-w, w, -w, -w + .4, 4, 4.4], [-w, w, w - .4, w, 4, 4.4], [-w, -w + .4, -w, w, 4, 4.4], [w - .4, w, -w, w, 4, 4.4], ...(k ? [[-27, -19, 14, 26, 4, 5.2]] : [[16, 26, -26, -14, 4, 5.4]])], yards.map(y => [...y, .3, 9])).geo;
-  }, rnd = random(500), redBand = () => { const g = new Geo(), w = 28; for (const q of [[-w - .03, w + .03, -w - .03, -w], [-w - .03, w + .03, w, w + .03], [-w - .03, -w, -w, w], [w, w + .03, -w, w]]) g.box(...q, -.5, 1.15); return g; };
-  for (let i = -4; i <= 4; i++) for (let j = -5; j <= 5; j++) {
-    if (!i && !j || i === 1 && j === 0) continue; // the house itself, and an open plot east of it
-    const k = Math.floor(rnd() * 3), x = 5.4 + i * 60.5, y = .5 + j * 60.5, turn = Math.floor(rnd() * 4) * Math.PI / 2;
-    const z = Math.min(...[-28, 28].flatMap(a => [-28, 28].map(b => height(x + a, y + b)))); S.put('neighbours', 'plaster', 'block' + k, block(k), { x, y, z, rot: turn }); S.put('neighbours', 'redplaster', 'redband', redBand, { x, y, z, rot: turn }); S.solid(x - 28, x + 28, y - 28, y + 28, z - .1, z + 4.3);
+  // ---------- neighbouring compounds: three plans of our own, where the survey map shows buildings (an illustration, not a plan) ----------
+  const rnd = random(500); for (let i = 0; i < 194; i++) rnd(); // so that the plants below stay where they were
+  for (const { x, y, kind, rot, s } of around()) {
+    const r = 28 * s, z = Math.min(...[-r, r].flatMap(a => [-r, r].map(b => height(x + a, y + b)))); house(S, 'neighbours', kind, { x, y, z, rot, s: [s, s, 1] }); S.solid(x - r, x + r, y - r, y + r, z - .1, z + 4.3);
   }
 
   // ---------- plants and household things (illustration) ----------
@@ -238,11 +240,11 @@ function country(S) {
   const G = height(-518.7, -292.4), stages = [
     [[-631.8, -405.5, -403.8, -180.9], [-603.5, -433.8, -376, -208.7], 0, 16.5], [[-596.5, -440.8, -368.9, -215.8], [-575.3, -462.1, -348.1, -236.6], 16.5, 33],
     [[-568.2, -469.1, -341.1, -243.6], [-550.5, -486.9, -323.7, -261], 33, 49.5], [[-547, -490.4, -320.2, -264.5], [-537.4, -499.9, -310.7, -274], 49.5, 66]];
-  const old = S.phase === 'after', sun = S.mesh('sun-pyramid', old ? 'mound' : 'redplaster'), ring = ([a, b, c, d]) => [[a, c], [b, c], [b, d], [a, d]];
+  const old = S.phase === 'after', sun = S.mesh('sun-pyramid', old ? 'mound' : 'sunred'), ring = ([a, b, c, d]) => [[a, c], [b, c], [b, d], [a, d]];
   for (const [f, t2, z0, z2] of stages) { const p = ring(f), q = ring(t2); p.forEach((v, i) => { const j = (i + 1) % 4; sun.quad([...v, G + z0], [...p[j], G + z0], [...q[j], G + z2], [...q[i], G + z2]); }); sun.quad(...q.map(v => [...v, G + z2])); }
-  // The great platform round it: 375 m a side, 35 m thick, 6 m high (Sarabia 2020 gives 350-400 m). Its west side is out of sight.
-  const cx = -518.7, cy = -292.4, r = 187.5, bank = S.mesh('sun-pyramid', old ? 'mound' : 'plaster');
-  bank.box(cx + r - 35, cx + r, cy - r, cy + r, G, G + 6); for (const y of [cy - r, cy + r - 35]) bank.box(cx - r, cx + r - 35, y, y + 35, G, G + 6);
+  // The great platform round it: 375 m a side, 35 m thick, 6 m high (Sarabia 2020 gives 350-400 m). Its west side is in sun.mjs.
+  const cx = -518.7, cy = -292.4, r = 187.5; if (old) { const bank = S.mesh('sun-pyramid', 'mound');
+  bank.box(cx + r - 35, cx + r, cy - r, cy + r, G, G + 6); for (const y of [cy - r, cy + r - 35]) bank.box(cx - r, cx + r - 35, y, y + 35, G, G + 6); } else front(S, G);
   }
   {
     const { xs, ys, h } = land, g = S.mesh('ground', 'ground'), W = xs.length, at = [], hold = (a, i) => a[Math.max(0, Math.min(a.length - 1, i))];

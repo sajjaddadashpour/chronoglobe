@@ -15,9 +15,9 @@ const smooth = (h, r) => { const line = (L, n) => { const out = []; let s = 0; c
 export const natural = on => { H = on ? wild ||= smooth(smooth(land.h, 7), 6).map((q, j) => q.map((z, i) => { const e = ease(0, 12, Math.min(i, j, NX - 1 - i, NY - 1 - j)); return Math.round(mix(land.h[j][i], z, e) * 100) / 100; })) : land.h; };
 export const inCore = (x, y, m = 0) => x > X0 + m && x < xs[NX - 1] - m && y > Y0 + m && y < ys[NY - 1] - m;
 export const ground = (x, y) => { const u = clamp((x - X0) / D, 0, NX - 1.001), v = clamp((y - Y0) / D, 0, NY - 1.001), i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j; return mix(mix(H[j][i], H[j][i + 1], a), mix(H[j + 1][i], H[j + 1][i + 1], a), b); };
-// The land round the box, in rings that grow coarser outwards (relief.py).
-const rings = read('./relief.json').rings.map(q => { const n = Math.round(2 * q.r / q.step), at = (i, j) => q.h[j * (n + 1) + i]; return { ...q, n, at, f: (x, y) => { const u = clamp((x + q.r) / q.step, 0, n - .001), v = clamp((y + q.r) / q.step, 0, n - .001), i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j; return mix(mix(at(i, j), at(i + 1, j), a), mix(at(i, j + 1), at(i + 1, j + 1), a), b); } }; });
-export const country = (x, y) => { if (inCore(x, y)) return ground(x, y); const m = Math.max(Math.abs(x), Math.abs(y)); return (rings.find(q => m <= q.r) || rings.at(-1)).f(x, y); };
+// The land round the box (relief.py). The mountains themselves are hills.glb, one land for all three times; here only their heights near the town are known, for what grows there.
+const near = read('./relief.json'), far = Math.round(2 * near.r / near.step);
+export const country = (x, y) => { if (inCore(x, y)) return ground(x, y); const u = clamp((x + near.r) / near.step, 0, far - .001), v = clamp((y + near.r) / near.step, 0, far - .001), i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, at = (i, j) => near.h[j * (far + 1) + i]; return mix(mix(at(i, j), at(i + 1, j), a), mix(at(i, j + 1), at(i + 1, j + 1), a), b); };
 
 // ---------- the lines along which the ground may jump ----------
 const CELL = 2.5, cells = new Map(), key = (i, j) => (i + 500) * 4096 + j + 500;
@@ -116,17 +116,5 @@ export function paving(S) {
     // trodden earth and stone under everything
     const m = Math.max(2, Math.round(len / .9)), g = new Geo().sheet(m, 4, (u, v) => { const s = u * len, [x, y] = at(s), [ux, uy] = dir(s), o = (v * 2 - 1) * (.92 + .1 * noise(s * .7, v * 5, n)), X = x - uy * -o * -1, Y = y + ux * -o * -1, e = Math.abs(v * 2 - 1); return [X, Y, ground(X, Y) + (e > .9 ? -.12 : .035)]; }); { const N = g.n; if (N[1] < 0) { for (let q = 0; q < N.length; q++) N[q] *= -1; for (let q = 0; q < g.i.length; q += 3) [g.i[q + 1], g.i[q + 2]] = [g.i[q + 2], g.i[q + 1]]; } } S.mesh('ways', 'paving').add(g);
     let s = .15; while (s < len) { const [x, y] = at(s), [ux, uy, up] = dir(s), rot = Math.atan2(uy, ux), z = ground(x, y); if (Math.abs(up) > .16) { const tread = clamp(.2 / Math.abs(up), .27, 1.1), wide = 1.72, f = .42 + .16 * rnd(); let o = -wide / 2; for (const part of rnd() < .55 ? [1] : [f, 1 - f]) { const c = o + part * wide / 2; o += part * wide; S.put('ways', 'granite', 'step' + Math.floor(rnd() * 4), blockOf(30 + Math.floor(rnd() * 4)), { x: x - uy * c, y: y + ux * c, z: z - .13 + .02 * rnd(), rot: rot + (rnd() - .5) * .05, s: [tread * 1.22, part * wide * .985, .42] }, () => new Geo().box(-.5, .5, -.5, .5, -.5, .5), 34); } s += tread; } else { if (rnd() < .55) { const c = (rnd() - .5) * 1.1, k = .34 + .4 * rnd(); S.put('ways', 'granite', 'slab' + Math.floor(rnd() * 3), blockOf(60 + Math.floor(rnd() * 3)), { x: x - uy * c, y: y + ux * c, z: ground(x - uy * c, y + ux * c) - .015, rot: rnd() * 6.3, s: [k, k * (.7 + .5 * rnd()), .14] }, () => new Geo().box(-.5, .5, -.5, .5, -.5, .5), 26); } s += .42; } }
-  });
-}
-
-// ---------- the mountains ----------
-export function mountains(S) {
-  const [x1, y1] = [xs[NX - 1], ys[NY - 1]], inside = (x, y, st) => x > X0 + 4 && x + st < x1 - 4 && y > Y0 + 4 && y + st < y1 - 4;
-  rings.forEach((q, k) => {
-    const { r, step: st, n, at, f } = q, inner = k ? rings[k - 1].r : 0, m = k < rings.length - 1 ? rings[k + 1].step / st : 1, g = new Geo(), V = new Map();
-    const z = (i, j) => { const along = i === 0 || i === n ? j : j === 0 || j === n ? i : 0, e = along % m; if (!e) return at(i, j); const t = e / m, side = i === 0 || i === n; return side ? mix(at(i, j - e), at(i, j - e + m), t) : mix(at(i - e, j), at(i - e + m, j), t); }; // the rim runs along the straight edges of the next ring, so no gap opens
-    const v = (i, j) => { const key = j * (n + 1) + i; if (!V.has(key)) { const x = -r + i * st, y = -r + j * st, e = st * .7, a = (f(x + e, y) - f(x - e, y)) / (2 * e), b = (f(x, y + e) - f(x, y - e)) / (2 * e), l = Math.hypot(a, b, 1); V.set(key, g.vert(x, y, z(i, j) - (!k && inCore(x, y, -1) ? 1.2 : 0), -a / l, -b / l, 1 / l)); } return V.get(key); };
-    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = -r + i * st, y = -r + j * st; if (k ? Math.abs(x + st / 2) < inner && Math.abs(y + st / 2) < inner : inside(x, y, st)) continue; const a = v(i, j), b = v(i + 1, j), c = v(i + 1, j + 1), d = v(i, j + 1); Math.abs(at(i, j) - at(i + 1, j + 1)) < Math.abs(at(i + 1, j) - at(i, j + 1)) ? g.i.push(a, b, c, a, c, d) : g.i.push(a, b, d, b, c, d); }
-    S.mesh('mountains', 'ground').add(g);
   });
 }

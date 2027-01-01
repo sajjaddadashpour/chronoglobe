@@ -7,6 +7,11 @@
   {"slug": "lanse-aux-meadows", "site": "L'Anse aux Meadows"},
   {"slug": "stonehenge", "site": "Stonehenge"},
   {"slug": "machu-picchu", "site": "Machu Picchu"},
-  {"slug": "carthage", "site": "Carthage"}
+  {"slug": "shushtar", "site": "Shushtar"},
+  {"slug": "carthage", "site": "Carthage"},
+  {"slug": "changan", "site": "Chang'an"},
+  {"slug": "hwaseong", "site": "Hwaseong Fortress"},
+  {"slug": "todaiji", "site": "Tōdai-ji"},
+  {"slug": "notre-dame", "site": "Notre-Dame de Paris"}
  ]
 }

@@ -1,0 +1,671 @@
+{
+ "_doc": "Written by tools/places/bake.py. Do not edit.",
+ "step": 2.0,
+ "scale": 1.6,
+ "folded": true,
+ "sun": [
+  -0.8638,
+  0.2974,
+  0.4067
+ ],
+ "sun_colour": [
+  4.3,
+  3.4,
+  2.3
+ ],
+ "zenith": [
+  0.19,
+  0.35,
+  0.68
+ ],
+ "horizon": [
+  0.8,
+  0.82,
+  0.8
+ ],
+ "ground": [
+  0.22,
+  0.2,
+  0.12
+ ],
+ "view": {
+  "surfaces": true,
+  "gaits": {
+   "ox": "ox",
+   "ox-free": "ox",
+   "cart": "still",
+   "duck": "still",
+   "drake": "still",
+   "official": "robe",
+   "scholar": "robe",
+   "elder": "robe",
+   "seller": "robe"
+  },
+  "steady": true,
+  "mood": [
+   0.55,
+   1.36,
+   1.42,
+   0
+  ],
+  "open": [
+   0.5,
+   0.48,
+   0.5
+  ],
+  "cloud": [
+   1.2,
+   1.3,
+   1.45
+  ],
+  "nature": {
+   "growth": [
+    0.07,
+    0.2,
+    0.42
+   ],
+   "green": [
+    0.072,
+    0.132,
+    0.026
+   ],
+   "straw": [
+    0.105,
+    0.14,
+    0.038
+   ],
+   "sedge": [
+    0.07,
+    0.12,
+    0.03
+   ],
+   "gust": 0.7,
+   "peat": [
+    0.95,
+    0.8,
+    1.25
+   ],
+   "peatdeep": [
+    0.034,
+    0.04,
+    0.026
+   ],
+   "calm": 1,
+   "pebble": [
+    12,
+    2.2,
+    1,
+    0
+   ]
+  },
+  "aloft": {
+   "clouds": 0.8,
+   "fields": 1,
+   "green": 1,
+   "life": 0,
+   "sea": 0.8,
+   "town": [
+    -800,
+    390,
+    -920,
+    330
+   ],
+   "land": [
+    -30,
+    14
+   ],
+   "horizon": [
+    1.15,
+    1.4,
+    1.75
+   ],
+   "zenith": [
+    0.15,
+    0.4,
+    1.12
+   ],
+   "air": 0.7,
+   "mood": [
+    0.4,
+    1.36,
+    1.42,
+    1.5
+   ],
+   "low": [
+    0.3,
+    16,
+    -9
+   ],
+   "wisps": [
+    0.1,
+    150
+   ],
+   "clear": [
+    0,
+    -20,
+    330
+   ]
+  },
+  "vista": {
+   "clouds": 0.6,
+   "fields": 0,
+   "horizon": [
+    0.95,
+    1.2,
+    1.55
+   ],
+   "zenith": [
+    0.17,
+    0.42,
+    1.05
+   ]
+  },
+  "shadow": {
+   "at": [
+    40,
+    0
+   ],
+   "r": 90,
+   "follow": true
+  },
+  "air": 0.6,
+  "flame": 0.6,
+  "exposure": 0.9,
+  "adapt": 0.95,
+  "far": 60000,
+  "edges": {
+   "stone": [
+    0.02,
+    0.01,
+    0
+   ],
+   "brick": [
+    0.012,
+    0,
+    0
+   ],
+   "timber": [
+    0.012,
+    0,
+    0
+   ],
+   "column": [
+    0.01,
+    0,
+    0
+   ]
+  },
+  "ground": {
+   "worn": [
+    0,
+    0,
+    60,
+    0,
+    0.6
+   ],
+   "wooded": true,
+   "bare": [],
+   "turf": 0.5
+  }
+ },
+ "phases": {
+  "building": {
+   "origin": [
+    -40.0,
+    -60.0,
+    -4.0
+   ],
+   "size": [
+    84,
+    69,
+    11
+   ],
+   "hour": {
+    "step": 2.0,
+    "sun": [
+     0.5394,
+     -0.6661,
+     0.515
+    ],
+    "sun_colour": [
+     4.2,
+     3.5,
+     2.6
+    ],
+    "zenith": [
+     0.19,
+     0.35,
+     0.68
+    ],
+    "horizon": [
+     0.8,
+     0.82,
+     0.8
+    ],
+    "ground": [
+     0.22,
+     0.2,
+     0.12
+    ],
+    "view": {
+     "surfaces": true,
+     "gaits": {
+      "ox": "ox",
+      "ox-free": "ox",
+      "cart": "still",
+      "duck": "still",
+      "drake": "still",
+      "official": "robe",
+      "scholar": "robe",
+      "elder": "robe",
+      "seller": "robe"
+     },
+     "steady": true,
+     "mood": [
+      0.55,
+      1.36,
+      1.42,
+      0
+     ],
+     "open": [
+      0.5,
+      0.48,
+      0.5
+     ],
+     "cloud": [
+      1.2,
+      1.3,
+      1.45
+     ],
+     "nature": {
+      "growth": [
+       0.07,
+       0.24,
+       0.5
+      ],
+      "green": [
+       0.13,
+       0.15,
+       0.045
+      ],
+      "straw": [
+       0.27,
+       0.21,
+       0.09
+      ],
+      "sedge": [
+       0.085,
+       0.14,
+       0.035
+      ],
+      "gust": 0.7,
+      "peat": [
+       0.95,
+       0.8,
+       1.25
+      ],
+      "peatdeep": [
+       0.034,
+       0.04,
+       0.026
+      ],
+      "calm": 1,
+      "pebble": [
+       12,
+       2.2,
+       1,
+       0
+      ]
+     },
+     "aloft": {
+      "clouds": 0.8,
+      "fields": 1,
+      "green": 1,
+      "life": 0,
+      "sea": 0.8,
+      "town": [
+       -800,
+       390,
+       -920,
+       330
+      ],
+      "land": [
+       -30,
+       14
+      ],
+      "horizon": [
+       1.15,
+       1.4,
+       1.75
+      ],
+      "zenith": [
+       0.15,
+       0.4,
+       1.12
+      ],
+      "air": 0.7,
+      "mood": [
+       0.4,
+       1.36,
+       1.42,
+       1.5
+      ],
+      "low": [
+       0.3,
+       16,
+       -9
+      ],
+      "wisps": [
+       0.1,
+       150
+      ],
+      "clear": [
+       0,
+       -20,
+       330
+      ]
+     },
+     "vista": {
+      "clouds": 0.6,
+      "fields": 0,
+      "horizon": [
+       0.95,
+       1.2,
+       1.55
+      ],
+      "zenith": [
+       0.17,
+       0.42,
+       1.05
+      ]
+     },
+     "shadow": {
+      "at": [
+       40,
+       0
+      ],
+      "r": 90,
+      "follow": true
+     },
+     "air": 0.6,
+     "flame": 0.6,
+     "exposure": 0.9,
+     "adapt": 0.95,
+     "far": 60000,
+     "edges": {
+      "stone": [
+       0.02,
+       0.01,
+       0
+      ],
+      "brick": [
+       0.012,
+       0,
+       0
+      ],
+      "timber": [
+       0.012,
+       0,
+       0
+      ],
+      "column": [
+       0.01,
+       0,
+       0
+      ]
+     },
+     "ground": {
+      "worn": [
+       0,
+       0,
+       60,
+       0,
+       0.6
+      ],
+      "wooded": true,
+      "bare": [],
+      "turf": 0.5
+     }
+    }
+   }
+  },
+  "complete": {
+   "origin": [
+    -40.0,
+    -60.0,
+    -4.0
+   ],
+   "size": [
+    84,
+    69,
+    11
+   ]
+  },
+  "after": {
+   "origin": [
+    -40.0,
+    -60.0,
+    -4.0
+   ],
+   "size": [
+    84,
+    69,
+    11
+   ],
+   "hour": {
+    "step": 2.0,
+    "sun": [
+     -0.8638,
+     0.2974,
+     0.4067
+    ],
+    "sun_colour": [
+     4.3,
+     3.4,
+     2.3
+    ],
+    "zenith": [
+     0.19,
+     0.35,
+     0.68
+    ],
+    "horizon": [
+     0.8,
+     0.82,
+     0.8
+    ],
+    "ground": [
+     0.22,
+     0.2,
+     0.12
+    ],
+    "view": {
+     "surfaces": true,
+     "gaits": {
+      "ox": "ox",
+      "ox-free": "ox",
+      "cart": "still",
+      "duck": "still",
+      "drake": "still",
+      "official": "robe",
+      "scholar": "robe",
+      "elder": "robe",
+      "seller": "robe"
+     },
+     "steady": true,
+     "mood": [
+      0.55,
+      1.36,
+      1.42,
+      0
+     ],
+     "open": [
+      0.5,
+      0.48,
+      0.5
+     ],
+     "cloud": [
+      1.2,
+      1.3,
+      1.45
+     ],
+     "nature": {
+      "growth": [
+       0.07,
+       0.2,
+       0.42
+      ],
+      "green": [
+       0.072,
+       0.132,
+       0.026
+      ],
+      "straw": [
+       0.105,
+       0.14,
+       0.038
+      ],
+      "sedge": [
+       0.07,
+       0.12,
+       0.03
+      ],
+      "gust": 0.7,
+      "peat": [
+       0.95,
+       0.8,
+       1.25
+      ],
+      "peatdeep": [
+       0.034,
+       0.04,
+       0.026
+      ],
+      "calm": 1,
+      "pebble": [
+       12,
+       2.2,
+       1,
+       0
+      ]
+     },
+     "aloft": {
+      "clouds": 0.8,
+      "fields": 1,
+      "green": 1,
+      "life": 0,
+      "sea": 0.8,
+      "town": [
+       -800,
+       390,
+       -920,
+       330
+      ],
+      "land": [
+       -30,
+       14
+      ],
+      "horizon": [
+       1.15,
+       1.4,
+       1.75
+      ],
+      "zenith": [
+       0.15,
+       0.4,
+       1.12
+      ],
+      "air": 0.7,
+      "mood": [
+       0.4,
+       1.36,
+       1.42,
+       1.5
+      ],
+      "low": [
+       0.3,
+       16,
+       -9
+      ],
+      "wisps": [
+       0.1,
+       150
+      ],
+      "clear": [
+       0,
+       -20,
+       330
+      ]
+     },
+     "vista": {
+      "clouds": 0.6,
+      "fields": 0,
+      "horizon": [
+       0.95,
+       1.2,
+       1.55
+      ],
+      "zenith": [
+       0.17,
+       0.42,
+       1.05
+      ]
+     },
+     "shadow": {
+      "at": [
+       40,
+       0
+      ],
+      "r": 90,
+      "follow": true
+     },
+     "air": 0.6,
+     "flame": 0.6,
+     "exposure": 0.9,
+     "adapt": 0.95,
+     "far": 60000,
+     "edges": {
+      "stone": [
+       0.02,
+       0.01,
+       0
+      ],
+      "brick": [
+       0.012,
+       0,
+       0
+      ],
+      "timber": [
+       0.012,
+       0,
+       0
+      ],
+      "column": [
+       0.01,
+       0,
+       0
+      ]
+     },
+     "ground": {
+      "worn": [
+       0,
+       0,
+       60,
+       0,
+       0.6
+      ],
+      "wooded": true,
+      "bare": [],
+      "turf": 0.5
+     }
+    }
+   }
+  }
+ },
+ "made_from": {
+  "building": "c068dbfa365958304775342f93060b1b3a5f60f2455704edbbb22b2e517addc3",
+  "complete": "dcc1bd34ba2f9d006ea747df372dde15484611a4e1352c624d81a3a586a464e5",
+  "after": "034f9361651d254363fb1cbc5a2acd3df25c74a15afeadf4a36235ce57d28ff7"
+ },
+ "fine": {}
+}

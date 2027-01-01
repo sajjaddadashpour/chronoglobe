@@ -1,0 +1,6402 @@
+{
+ "welcome": {
+  "text": "One church, five days. In 1258 masons are building it and singers fill it. In 1455 a mother comes to ask for the truth about her daughter. In 2019 it burns, and Paris sings. Today it is open again. You stand among the people who made it, lost it and gave it back.",
+  "guide": "Walk with the guide, from 1258",
+  "begin": "All five dates in order, from 1182",
+  "free": "Look around on your own"
+ },
+ "stay": true,
+ "_doc": "Shared place file: one record of dates, phases, elements and sources for the 3D place and for stories about it. Format: docs/places.md. Hand-edited; rebuild the models with node tools/places/build.mjs notre-dame after a change.",
+ "format": "chronoglobe-place",
+ "format_version": 1,
+ "slug": "notre-dame",
+ "name": "Notre-Dame, Paris",
+ "site": "Notre-Dame de Paris",
+ "summary": "Paris, June 1258. The great church is almost a hundred years old, and it is still a building site: four months ago the first stone of a new front was laid. Meet the masons, the singers and the booksellers beside the eggs. Then go back to the first singing of 1182, and on to a mother who asked for the truth in 1455, the night of the fire in 2019, and the church given back.",
+ "reviewed": "2026-12-31",
+ "calls": [
+  0.06,
+  8,
+  60
+ ],
+ "frame": {
+  "_doc": "Plan axes in metres: x along the church to the choir, y to its north side, z up from the paving of the square. The zero point is the middle of the crossing.",
+  "origin": {
+   "lat": 48.85299,
+   "lng": 2.34996
+  },
+  "plan_north_west_of_true_north_deg": -25.12,
+  "placement": {
+   "label": "confirmed",
+   "why": "The church stands where it was built. We took its outline from OpenStreetMap, to within a metre or two.",
+   "sources": [
+    "osm",
+    "plan-fr"
+   ]
+  }
+ },
+ "phases": [
+  {
+   "id": "choir",
+   "name": "The first half",
+   "invite": "the first singing in half a church",
+   "from": null,
+   "to": 1224,
+   "year": 1182,
+   "date": "19 May 1182",
+   "text": "Paris, on an island in the Seine. The choir of a new cathedral is finished, and the rest is going up.",
+   "start": {
+    "at": [
+     -46.5,
+     1.6
+    ],
+    "look": [
+     -8,
+     0,
+     15
+    ],
+    "above": {
+     "from": [
+      -330,
+      -250,
+      120
+     ],
+     "look": [
+      -20,
+      0,
+      10
+     ],
+     "by": [
+      [
+       -240,
+       -150,
+       80
+      ],
+      [
+       -140,
+       -50,
+       46
+      ]
+     ],
+     "secs": 16,
+     "r": 300
+    }
+   },
+   "sources": [
+    "mcid",
+    "wiki-en"
+   ]
+  },
+  {
+   "id": "complete",
+   "name": "Never finished",
+   "invite": "the builders and the books",
+   "from": 1225,
+   "to": 1429,
+   "year": 1258,
+   "date": "a June afternoon in 1258",
+   "text": "Paris, on an island in the Seine. The cathedral is almost a hundred years old, and its south side is being built again.",
+   "start": {
+    "at": [
+     -100,
+     3
+    ],
+    "look": [
+     -62,
+     0,
+     24
+    ],
+    "above": {
+     "from": [
+      -430,
+      -330,
+      170
+     ],
+     "look": [
+      -30,
+      0,
+      20
+     ],
+     "by": [
+      [
+       -320,
+       -225,
+       118
+      ],
+      [
+       -228,
+       -110,
+       68
+      ],
+      [
+       -160,
+       -24,
+       33
+      ],
+      [
+       -118,
+       0,
+       21
+      ]
+     ],
+     "secs": 19,
+     "r": 320
+    }
+   },
+   "sources": [
+    "mcid",
+    "aubert"
+   ]
+  },
+  {
+   "id": "mother",
+   "name": "I had a daughter",
+   "invite": "a mother who asked for the truth",
+   "from": 1430,
+   "to": 1789,
+   "year": 1455,
+   "date": "7 November 1455",
+   "text": "Paris, after a long war. The mother of Joan of Arc comes to the cathedral to ask for the truth about her child.",
+   "start": {
+    "at": [
+     -100,
+     3
+    ],
+    "look": [
+     -62,
+     0,
+     24
+    ],
+    "above": {
+     "from": [
+      300,
+      -330,
+      150
+     ],
+     "look": [
+      0,
+      0,
+      22
+     ],
+     "by": [
+      [
+       190,
+       -240,
+       112
+      ],
+      [
+       -20,
+       -190,
+       74
+      ],
+      [
+       -170,
+       -96,
+       42
+      ],
+      [
+       -152,
+       -24,
+       32
+      ],
+      [
+       -118,
+       0,
+       21
+      ]
+     ],
+     "secs": 20,
+     "r": 320
+    }
+   },
+   "sources": [
+    "jeanne-petition",
+    "murray"
+   ]
+  },
+  {
+   "id": "fire",
+   "name": "The night of the fire",
+   "invite": "the night Paris sang",
+   "from": 1790,
+   "to": 2019,
+   "year": 2019,
+   "date": "the evening of 15 April 2019",
+   "text": "Paris, a spring evening. The roof of the cathedral is burning, and people have come to the river to watch, to pray and to help.",
+   "start": {
+    "at": [
+     -59,
+     -119.5
+    ],
+    "look": [
+     -22,
+     0,
+     38
+    ],
+    "above": {
+     "from": [
+      -420,
+      120,
+      150
+     ],
+     "look": [
+      -20,
+      0,
+      40
+     ],
+     "by": [
+      [
+       -330,
+       -60,
+       112
+      ],
+      [
+       -210,
+       -190,
+       70
+      ],
+      [
+       -110,
+       -170,
+       26
+      ]
+     ],
+     "secs": 19,
+     "r": 320
+    }
+   },
+   "sources": [
+    "fire-2019",
+    "singing"
+   ]
+  },
+  {
+   "id": "after",
+   "name": "Given back",
+   "invite": "the church given back",
+   "from": 2020,
+   "to": null,
+   "year": 2026,
+   "date": "today",
+   "text": "Paris, the capital of France. The cathedral burned in 2019 and opened again in December 2024.",
+   "start": {
+    "at": [
+     -100,
+     3
+    ],
+    "look": [
+     -62,
+     0,
+     24
+    ],
+    "above": {
+     "from": [
+      -430,
+      -330,
+      190
+     ],
+     "look": [
+      -30,
+      0,
+      30
+     ],
+     "by": [
+      [
+       -320,
+       -225,
+       130
+      ],
+      [
+       -228,
+       -110,
+       78
+      ],
+      [
+       -160,
+       -24,
+       36
+      ]
+     ],
+     "secs": 19,
+     "r": 320
+    }
+   },
+   "sources": [
+    "restoration",
+    "wiki-en"
+   ]
+  }
+ ],
+ "evidence_kinds": {
+  "survives": "Survives today",
+  "excavated": "Known from excavation",
+  "reconstructed": "Reconstructed",
+  "disagree": "Specialists disagree",
+  "illustration": "Illustration"
+ },
+ "buildings": {
+  "land": "Land and water",
+  "church": "The church",
+  "inside": "Inside the church",
+  "works": "The building site",
+  "town": "The town",
+  "life": "Daily life",
+  "sound": "Sound",
+  "today": "Later times"
+ },
+ "elements": [
+  {
+   "id": "land",
+   "building": "land",
+   "name": "The island and the land round it",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "The Île de la Cité in the Seine, low plains, and hills far off.",
+   "assumed": [
+    "The heights before the city was built up. The satellite saw roofs and trees, and we smoothed them away.",
+    "Banks without quays: a shore of earth a little inside the walls of today.",
+    "Two islets upstream where the Île Saint-Louis lies now, in outline.",
+    "Where grass, mud and gravel lay."
+   ],
+   "sources": [
+    {
+     "id": "copernicus",
+     "says": "Heights today."
+    },
+    {
+     "id": "osm",
+     "says": "The river and its banks today."
+    },
+    {
+     "id": "delagrive",
+     "says": "The tip of the island, called the Terrain, behind the church."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "river",
+   "building": "land",
+   "name": "The Seine",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "The river on both sides of the island. It carried the stone, the wood and the food of the city.",
+   "assumed": [
+    "The height of the water and its colour on this day."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The course of the river."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "gardens",
+   "building": "land",
+   "name": "Trees and gardens",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Fruit trees and shade trees in the gardens of the canons and the bishop.",
+   "assumed": [
+    "Every tree, its kind and its place."
+   ],
+   "sources": [
+    {
+     "id": "nd-neighbourhood",
+     "says": "The canons had houses with gardens in their cloister."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "standing",
+    "after": "standing"
+   },
+   "why": "That there were gardens is known. These trees are ours."
+  },
+  {
+   "id": "floor",
+   "building": "church",
+   "name": "The floor",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Slabs of limestone.",
+   "assumed": [
+    "Every slab. The floor of today was laid in the 18th century and later."
+   ],
+   "sources": [
+    {
+     "id": "aubert",
+     "says": "The floor was crowded with graves of copper and marble."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "standing",
+    "after": "standing"
+   },
+   "why": "The floor of that time lies under later ones. These slabs are ours."
+  },
+  {
+   "id": "choir",
+   "building": "church",
+   "name": "The choir",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "The oldest part, begun about 1163. A double aisle runs round it.",
+   "assumed": [
+    "Every single stone, and the leaves on the capitals.",
+    "Its upper windows before and after they were made longer are simplified."
+   ],
+   "sources": [
+    {
+     "id": "mcid",
+     "says": "By 1177 the choir was finished except for its vaults. In 1182 the new altar was consecrated."
+    },
+    {
+     "id": "plan-fr",
+     "says": "Its bays, piers and double way round."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "nave",
+   "building": "church",
+   "name": "The nave",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Built from about 1177 to 1210. Its walls were opened wider for larger windows from the 1220s on.",
+   "assumed": [
+    "Every single stone, and the leaves on the capitals."
+   ],
+   "sources": [
+    {
+     "id": "mcid",
+     "says": "Probably almost complete about 1210; windows made longer from the late 1220s."
+    },
+    {
+     "id": "wiki-fr",
+     "says": "60 m long, 12 m wide, vaults 33 m high."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "chapels",
+   "building": "church",
+   "name": "The chapels between the buttresses",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Small rooms between the great supports outside, added from about 1235. Guilds and families paid for them.",
+   "assumed": [
+    "The tracery of the windows is simplified."
+   ],
+   "sources": [
+    {
+     "id": "mcid",
+     "says": "Side chapels were added from the late 1220s on, round the choir into the 14th century."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "flyers",
+   "building": "church",
+   "name": "The flying buttresses",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Bridges of stone that carry the push of the vaults out over the aisles.",
+   "assumed": [
+    "Their form in 1182 and in 1258. Those of today were rebuilt in the 19th century.",
+    "Whether the choir had any in 1182."
+   ],
+   "sources": [
+    {
+     "id": "aubert",
+     "says": "The great arches were changed several times."
+    },
+    {
+     "id": "wiki-fr",
+     "says": "Reworked in the 13th, 14th and 19th centuries."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "vaults",
+   "building": "church",
+   "name": "The vaults",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Ribs of stone with thin webs between them, 33 m above the floor. Most are in six parts.",
+   "assumed": [
+    "How thick the webs are.",
+    "In 1182 we show the choir vaulted. The text of 1177 says that the vaults were still missing then."
+   ],
+   "sources": [
+    {
+     "id": "mcid",
+     "says": "By 1177 the choir was finished except for its vaults."
+    },
+    {
+     "id": "wiki-fr",
+     "says": "Six-part vaults, 33 m high."
+    },
+    {
+     "id": "restoration",
+     "says": "Parts fell in the fire of 2019 and were built again."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "crossing",
+   "building": "church",
+   "name": "The crossing",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Four great piers where the arms of the church meet.",
+   "assumed": [
+    "The form of the shafts."
+   ],
+   "sources": [
+    {
+     "id": "plan-fr",
+     "says": "The place and size of the piers."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "transept",
+   "building": "church",
+   "name": "The arms of the church",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "They were shorter at first. From the 1240s each was made one bay longer, with a new front.",
+   "assumed": [
+    "The older south end, which was still standing in 1258, is drawn after what is known of the first plan."
+   ],
+   "sources": [
+    {
+     "id": "mcid",
+     "says": "North front about 1245 to 1250, south front from about 1257."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "roofs",
+   "building": "church",
+   "name": "The roofs",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A steep roof of lead on a forest of oak.",
+   "assumed": [
+    "The form of the roof in 1182."
+   ],
+   "sources": [
+    {
+     "id": "restoration",
+     "says": "The oak frame burned on 15 April 2019 and was made again."
+    },
+    {
+     "id": "wiki-fr",
+     "says": "Sheets of lead cover it."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "ruin",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "spire",
+   "building": "church",
+   "name": "The spire",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A small spire with bells stood over the crossing from the 13th century. The tall one of today follows the design of 1859.",
+   "assumed": [
+    "The whole form of the first spire.",
+    "The tall spire is simplified."
+   ],
+   "sources": [
+    {
+     "id": "wiki-fr",
+     "says": "The first spire was taken down between 1786 and 1792. The new one was finished in 1859, fell in 2019 and was made again."
+    },
+    {
+     "id": "rooster",
+     "says": "A sheet with about two thousand names lies in the rooster."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "glass",
+   "building": "church",
+   "name": "The coloured glass",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Blue and red glass, set in lead.",
+   "assumed": [
+    "Every picture and pattern. Most of the old glass was taken out in the 18th century. Only the three roses keep some of theirs."
+   ],
+   "sources": [
+    {
+     "id": "wiki-fr",
+     "says": "The roses keep part of their glass of the 13th century."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "facade",
+   "building": "church",
+   "name": "The west front",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Begun about 1200, five storeys of stone, 41 m wide.",
+   "assumed": [
+    "Small mouldings and ornaments are simplified."
+   ],
+   "sources": [
+    {
+     "id": "mcid",
+     "says": "The lower parts were at work about 1200 to 1215."
+    },
+    {
+     "id": "nd-portals",
+     "says": "Doors, kings, rose and gallery."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "portals",
+   "building": "church",
+   "name": "The three doors",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Left the Virgin, in the middle the Last Judgment, right Saint Anne. All of it was painted.",
+   "assumed": [
+    "Every figure is ours. None copies a real statue.",
+    "Which colour was where. In the pictures of 1258 the paint is our choice, after traces found."
+   ],
+   "sources": [
+    {
+     "id": "nd-portals",
+     "says": "The three subjects."
+    },
+    {
+     "id": "polychromy",
+     "says": "Traces of blue, ochre and white lead."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "kings",
+   "building": "church",
+   "name": "The gallery of kings",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Twenty-eight kings of the Old Testament, forefathers of Mary. The first ones were pulled down in the Revolution.",
+   "assumed": [
+    "Faces, clothes and colours."
+   ],
+   "sources": [
+    {
+     "id": "cluny",
+     "says": "Taken down in 1792, heads found in 1977."
+    },
+    {
+     "id": "mcid",
+     "says": "Carved about 1220."
+    },
+    {
+     "id": "heads-paris",
+     "says": "Found in the rue de la Chaussée-d’Antin."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "rose-west",
+   "building": "church",
+   "name": "The west rose",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A wheel of stone and glass, 9.6 m wide, from about 1225.",
+   "assumed": [
+    "The pattern of the glass."
+   ],
+   "sources": [
+    {
+     "id": "nd-portals",
+     "says": "The rose stands above the gallery of kings."
+    },
+    {
+     "id": "wiki-fr",
+     "says": "Its size and date."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "rose-north",
+   "building": "church",
+   "name": "The north front of the transept",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "The work of Jean de Chelles, from about 1245 to 1250. Its rose is about 13 m wide.",
+   "assumed": [
+    "The figures and the glass are ours."
+   ],
+   "sources": [
+    {
+     "id": "cloitre",
+     "says": "The Virgin on the pillar, and the story of Theophilus above."
+    },
+    {
+     "id": "mcid",
+     "says": "Carved about 1245 to 1250."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "rose-south",
+   "building": "church",
+   "name": "The south front of the transept",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Begun in February 1258, finished by Pierre de Montreuil, repaired many times.",
+   "assumed": [
+    "The figures and the glass are ours."
+   ],
+   "sources": [
+    {
+     "id": "mcid",
+     "says": "The south front, from about 1257."
+    },
+    {
+     "id": "nd-transept",
+     "says": "Jean de Chelles began it, Pierre de Montreuil finished it."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "absent",
+    "mother": "standing",
+    "fire": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "towers",
+   "building": "church",
+   "name": "The towers",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "69 m high. The south tower was built about 1240, the north tower by about 1250.",
+   "assumed": [
+    "The bells inside are not shown."
+   ],
+   "sources": [
+    {
+     "id": "mcid",
+     "says": "In 1245 it was decided to leave out the steeples."
+    },
+    {
+     "id": "wiki-fr",
+     "says": "69 m."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "nave-rising",
+   "building": "works",
+   "name": "The nave in the making",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Columns at different heights, outer walls that end in steps, scaffolds, and a wall of boards that shuts off the choir.",
+   "assumed": [
+    "How far each part had come on this day.",
+    "The wall of boards, and every single stone."
+   ],
+   "sources": [
+    {
+     "id": "mcid",
+     "says": "The nave was built from east to west and begun while the high parts of the choir were still being built."
+    },
+    {
+     "id": "iron",
+     "says": "Staples of iron held stones together from the 1160s."
+    },
+    {
+     "id": "chanter",
+     "says": "Not everybody agreed with the cost."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "absent",
+    "mother": "absent",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "old-church",
+   "building": "works",
+   "name": "What is left of the old church",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A large old church stood where the square is now. It was used for its stone while the new one grew.",
+   "assumed": [
+    "How much of it still stood in 1182.",
+    "Its columns and every stone."
+   ],
+   "sources": [
+    {
+     "id": "nd-neighbourhood",
+     "says": "An older cathedral stood in front of the present one."
+    }
+   ],
+   "phases": {
+    "choir": "ruin",
+    "complete": "absent",
+    "mother": "absent",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "That the old church stood here is known. When each part came down is not."
+  },
+  {
+   "id": "south-front",
+   "building": "works",
+   "name": "The new south front, rising",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Four months of work: the foot of the door, walls that end in steps, shafts already begun.",
+   "assumed": [
+    "How high it stood in June 1258.",
+    "Every single stone."
+   ],
+   "sources": [
+    {
+     "id": "aubert",
+     "says": "The inscription gives the day on which the work began."
+    },
+    {
+     "id": "nd-transept",
+     "says": "The first front of Jean de Chelles on this side."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "absent",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "inscription",
+   "building": "works",
+   "name": "The inscription of Jean de Chelles",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A line of raised letters along the foot of the front, almost eight metres long.",
+   "assumed": [
+    "The letters are set in a modern font of the old kind. They are no copy.",
+    "That it was already there in June 1258."
+   ],
+   "sources": [
+    {
+     "id": "mcid",
+     "says": "The south front, from about 1257."
+    },
+    {
+     "id": "aubert",
+     "says": "The words of the inscription."
+    },
+    {
+     "id": "jean-de-chelles",
+     "says": "It names master Jean and the February of 1257, which is our 1258."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "scaffold",
+   "building": "works",
+   "name": "The scaffold",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Poles tied with rope, and boards to stand on.",
+   "assumed": [
+    "All of it, after pictures of building sites of the time."
+   ],
+   "sources": [
+    {
+     "id": "metiers",
+     "says": "The trades that worked on such sites."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "absent",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "No picture shows the scaffold of this church."
+  },
+  {
+   "id": "lodge",
+   "building": "works",
+   "name": "The masons’ lodge",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "An open hall with a roof of tiles, where stone was cut out of the rain.",
+   "assumed": [
+    "Its form and its place."
+   ],
+   "sources": [
+    {
+     "id": "aubert",
+     "says": "A “lodge of the masons”, a covered yard where the men worked."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "absent",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "The lodge is named. Nothing is left of it."
+  },
+  {
+   "id": "lodge-work",
+   "building": "works",
+   "name": "Work in the lodge",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A capital, a piece of tracery, a finial, squared blocks, and moulds of thin board on the wall.",
+   "assumed": [
+    "Every piece."
+   ],
+   "sources": [
+    {
+     "id": "metiers",
+     "says": "Masons, stonecutters and their apprentices."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "absent",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "Ordinary work for such a front."
+  },
+  {
+   "id": "tracing",
+   "building": "works",
+   "name": "The tracing floor",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A bed of plaster on the ground. The master scratched the window into it with compass and rule.",
+   "assumed": [
+    "That Notre-Dame had one here, and the drawing: half of a rose at half its size."
+   ],
+   "sources": [
+    {
+     "id": "aubert",
+     "says": "The covered yard of the masons. A tracing floor is not named."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "absent",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "Such floors are known from other cathedrals."
+  },
+  {
+   "id": "yard",
+   "building": "works",
+   "name": "The building yard",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Stacks of cut stone, a pit of lime, sand, water, baskets, oak, and arches of wood for the vaults.",
+   "assumed": [
+    "Where each thing lay."
+   ],
+   "sources": [
+    {
+     "id": "metiers",
+     "says": "Rules for those who made mortar and plaster."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "absent",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "What a site needed is known. Its place here is ours."
+  },
+  {
+   "id": "crane",
+   "building": "works",
+   "name": "The crane with a treadwheel",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A long arm on a post. Two men walk in the wheel, and the rope lifts the stone.",
+   "assumed": [
+    "Its form and place. We followed pictures of the 13th century."
+   ],
+   "sources": [
+    {
+     "id": "aubert",
+     "says": "The yard. A machine is not named."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "absent",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "Such wheels are drawn in books of the time. None of Notre-Dame is recorded."
+  },
+  {
+   "id": "boats",
+   "building": "works",
+   "name": "The boats with stone",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Flat river boats at the foot of the yard.",
+   "assumed": [
+    "Their form, their load and the landing."
+   ],
+   "sources": [
+    {
+     "id": "aubert",
+     "says": "Stone came from quarries nearby, most of them on the left bank."
+    },
+    {
+     "id": "wiki-en",
+     "says": "Some stone of the vaults came from the Vexin and was probably brought up the Seine by boat."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "absent",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "Stone came by river. This landing is ours."
+  },
+  {
+   "id": "screen",
+   "building": "inside",
+   "name": "The choir screen",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A wall across the church, about 4 m high, painted and gilded. It stood from about 1230 to the early 18th century.",
+   "assumed": [
+    "Its plan, its arches, the order of the scenes and every figure.",
+    "The large cross with Mary and John on top."
+   ],
+   "sources": [
+    {
+     "id": "screen-finds",
+     "says": "Built about 1230. Faces, hands and clothes with their paint were found under the floor in 2022."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "altar",
+   "building": "inside",
+   "name": "The high altar",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "An altar with cloths and candles. Behind it the golden shrine of Saint Marcel, and round it pillars of copper that carry angels with open wings.",
+   "assumed": [
+    "The form of each part, the cloths and the curtains."
+   ],
+   "sources": [
+    {
+     "id": "mcid",
+     "says": "The altar was consecrated in 1182."
+    },
+    {
+     "id": "aubert",
+     "says": "The altar with plates of copper, the shrine of Saint Marcel of silver and gold, four pillars of copper with angels."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "These things are described. Their form here is ours."
+  },
+  {
+   "id": "stalls-choir",
+   "building": "inside",
+   "name": "The stalls of the canons",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Two rows of oak seats on each side.",
+   "assumed": [
+    "Their form and number."
+   ],
+   "sources": [
+    {
+     "id": "aubert",
+     "says": "Seats of carved wood, their backs covered with leather."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "The canons had stalls here. The ones of today are from the 18th century."
+  },
+  {
+   "id": "candles",
+   "building": "inside",
+   "name": "Candles and lamps",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Crowns of light, candles on the altars, and small ones that visitors light.",
+   "assumed": [
+    "Every one."
+   ],
+   "sources": [
+    {
+     "id": "aubert",
+     "says": "Racks of candles, lamps and candlesticks gave light everywhere."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "Such lights were in every great church."
+  },
+  {
+   "id": "chapel-altars",
+   "building": "inside",
+   "name": "Altars in the chapels",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Altars with cloths, painted statues and wooden rails.",
+   "assumed": [
+    "Every one, and which saint stood where."
+   ],
+   "sources": [
+    {
+     "id": "mcid",
+     "says": "The chapels were added from the 1220s and 1230s on."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "Each chapel had its altar. These are ours."
+  },
+  {
+   "id": "graves",
+   "building": "inside",
+   "name": "Grave stones in the floor",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Slabs with a cross or a figure in thin lines.",
+   "assumed": [
+    "Every one."
+   ],
+   "sources": [
+    {
+     "id": "aubert",
+     "says": "The floor was crowded with graves of copper and marble."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "There were many. None of these is a real one."
+  },
+  {
+   "id": "rushes",
+   "building": "inside",
+   "name": "Rushes on the floor",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Cut rushes, strewn to keep the floor dry and clean.",
+   "assumed": [
+    "That they lay here on this day."
+   ],
+   "sources": [
+    {
+     "id": "cries",
+     "says": "Fresh rushes were sold in the streets."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "Rushes were sold for floors in Paris."
+  },
+  {
+   "id": "houses",
+   "building": "town",
+   "name": "The houses of the island",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Tall narrow houses of wood and clay, with shops below. The streets are the old ones.",
+   "assumed": [
+    "Every house.",
+    "The lines of the streets, from a plan of 1754."
+   ],
+   "sources": [
+    {
+     "id": "delagrive",
+     "says": "Streets, blocks and lanes in 1754."
+    },
+    {
+     "id": "nd-neighbourhood",
+     "says": "The new street to the church was cut under bishop Maurice de Sully."
+    },
+    {
+     "id": "jews-1182",
+     "says": "King Philip’s order that the Jews must leave in 1182."
+    },
+    {
+     "id": "jews-paris",
+     "says": "The synagogue on the island became a church."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "The streets are recorded. The houses are ours."
+  },
+  {
+   "id": "hospital",
+   "building": "town",
+   "name": "The Hôtel-Dieu, the great hospital",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Halls for the sick between the square and the river. Sisters and brothers worked here.",
+   "assumed": [
+    "The number of the halls, their windows and roofs.",
+    "The table with bread, the pot and the washing."
+   ],
+   "sources": [
+    {
+     "id": "nd-neighbourhood",
+     "says": "The hospital was built again on this side in the time of Maurice de Sully."
+    },
+    {
+     "id": "delagrive",
+     "says": "Its place in 1754."
+    },
+    {
+     "id": "samalas",
+     "says": "A cold, wet summer in 1258, with late grapes."
+    },
+    {
+     "id": "samalas-earth",
+     "says": "Thirty-five written reports of rain and clouds."
+    },
+    {
+     "id": "samalas-wiki",
+     "says": "How far the eruption caused hunger is debated."
+    },
+    {
+     "id": "hotel-dieu",
+     "says": "Who was taken in: all the sick and poor, but not people with leprosy."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "palace",
+   "building": "town",
+   "name": "The bishop’s palace",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A hall on two levels, a chapel and a tower, south of the choir. Built about 1170, destroyed in 1831.",
+   "assumed": [
+    "Its windows and roofs."
+   ],
+   "sources": [
+    {
+     "id": "delagrive",
+     "says": "Its place."
+    },
+    {
+     "id": "nd-neighbourhood",
+     "says": "The bishop’s palace south of the church."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "baptistery",
+   "building": "town",
+   "name": "Saint-Jean-le-Rond",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The small church where the children of the island were baptized. It leaned on the north side of the front.",
+   "assumed": [
+    "Its look in the 13th century."
+   ],
+   "sources": [
+    {
+     "id": "parvis",
+     "says": "It stood beside the square."
+    },
+    {
+     "id": "delagrive",
+     "says": "Its place."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "cloister",
+   "building": "town",
+   "name": "The cloister of the canons",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A quarter with walls and gates of its own. Each canon had a house and a garden.",
+   "assumed": [
+    "Every house, and the gate."
+   ],
+   "sources": [
+    {
+     "id": "nd-neighbourhood",
+     "says": "The canons lived in a closed quarter north of the church."
+    },
+    {
+     "id": "delagrive",
+     "says": "Its lanes in 1754."
+    },
+    {
+     "id": "serfs",
+     "says": "The canons’ prison in 1251, and the villages that bought their freedom."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "The quarter and its place are known. The houses are ours."
+  },
+  {
+   "id": "stalls",
+   "building": "town",
+   "name": "The stalls on the square",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Books beside eggs, cheese, poultry and bread.",
+   "assumed": [
+    "Every stall and all goods.",
+    "Whether they stood here on this weekday."
+   ],
+   "sources": [
+    {
+     "id": "parvis",
+     "says": "Lists from the late 13th century put booksellers next to those who sold poultry, eggs and cheese. The chapter gave out the places."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "The trades are recorded. The stalls are ours."
+  },
+  {
+   "id": "fountain",
+   "building": "town",
+   "name": "The fountain",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A fountain on the square.",
+   "assumed": [
+    "Its form and its exact place."
+   ],
+   "sources": [
+    {
+     "id": "parvis",
+     "says": "The square had a fountain."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "square",
+   "building": "town",
+   "name": "The square",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The parvis: about 35 m on each side, closed by low posts.",
+   "assumed": [
+    "The posts."
+   ],
+   "sources": [
+    {
+     "id": "parvis",
+     "says": "35 m on each side, set apart by posts."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "paving",
+   "building": "town",
+   "name": "The first stone streets",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Philip Augustus had the main streets of Paris paved from about 1186. Before that they were mud.",
+   "assumed": [
+    "Which streets round the church were paved by 1258, and every slab."
+   ],
+   "sources": [
+    {
+     "id": "paving-1186",
+     "says": "The king could not bear the stench of the mud and ordered the streets paved with hard stone."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "ladder",
+   "building": "town",
+   "name": "The ladder of justice",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A tall ladder: the sign that the bishop could judge here.",
+   "assumed": [
+    "Its form and place."
+   ],
+   "sources": [
+    {
+     "id": "parvis",
+     "says": "A ladder of justice stood on the square."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "It is named in texts. Its look is ours."
+  },
+  {
+   "id": "small-bridge",
+   "building": "town",
+   "name": "The Small Bridge",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The bridge to the left bank, with houses on it.",
+   "assumed": [
+    "Its arches and houses."
+   ],
+   "sources": [
+    {
+     "id": "delagrive",
+     "says": "Its place."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "south-bank",
+   "building": "town",
+   "name": "The left bank",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Houses, two churches and the hill of Sainte-Geneviève, where the students lived.",
+   "assumed": [
+    "Every house."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The places of the churches."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "The places are known. The houses are ours."
+  },
+  {
+   "id": "sainte-chapelle",
+   "building": "town",
+   "name": "The Sainte-Chapelle",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "The chapel of King Louis IX, consecrated in 1248.",
+   "assumed": [
+    "Simplified, to be seen from far away."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "Its place."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "royal-palace",
+   "building": "town",
+   "name": "The royal palace",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The palace of the kings at the western end of the island.",
+   "assumed": [
+    "Its form, except for its place."
+   ],
+   "sources": [
+    {
+     "id": "delagrive",
+     "says": "Its place."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "paris",
+   "building": "town",
+   "name": "The city beyond the river",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The right bank, city of merchants, and the left bank, city of schools.",
+   "assumed": [
+    "Every house and street."
+   ],
+   "sources": [
+    {
+     "id": "delagrive",
+     "says": "The old streets."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "Only its size and main streets are roughly known.",
+   "afar": true
+  },
+  {
+   "id": "city-wall",
+   "building": "town",
+   "name": "The city wall",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "King Philippe Auguste had it built from 1190 on.",
+   "assumed": [
+    "Its line is approximate. Towers and gates are simplified."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "Pieces of the wall that still stand."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed",
+   "afar": true
+  },
+  {
+   "id": "louvre",
+   "building": "town",
+   "name": "The first Louvre",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A castle with a round tower, outside the wall.",
+   "assumed": [
+    "Simplified."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "Its place."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed",
+   "afar": true
+  },
+  {
+   "id": "churches",
+   "building": "town",
+   "name": "Churches of the city",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Churches and abbeys within and outside the walls.",
+   "assumed": [
+    "Their form."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The places of the old churches."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "Simplified, to be seen from the air.",
+   "afar": true
+  },
+  {
+   "id": "windmills",
+   "building": "town",
+   "name": "Windmills",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Windmills on the hills.",
+   "assumed": [
+    "Every one."
+   ],
+   "sources": [
+    {
+     "id": "wiki-fr",
+     "says": "Paris and its land."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "Windmills were new in the 1180s and common by 1258. These are ours.",
+   "afar": true
+  },
+  {
+   "id": "great-bridge",
+   "building": "town",
+   "name": "The Great Bridge",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The bridge to the right bank, with houses and mills.",
+   "assumed": [
+    "Its form."
+   ],
+   "sources": [
+    {
+     "id": "delagrive",
+     "says": "Its place."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed",
+   "afar": true
+  },
+  {
+   "id": "clergy",
+   "building": "life",
+   "name": "Canons, singers and choirboys",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "They sang the hours of the day and the night.",
+   "assumed": [
+    "Faces, clothes and places.",
+    "Whether so many were there at this hour."
+   ],
+   "sources": [
+    {
+     "id": "aubert",
+     "says": "Fifty-one canons, sixteen to eighteen singers, eight to twelve boys."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "The offices are recorded. None of these is a portrait."
+  },
+  {
+   "id": "leaving",
+   "building": "life",
+   "name": "A family with a loaded cart",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "In the spring of 1182 the Jews of Paris had to sell what they could and go. A family stands beside its cart.",
+   "assumed": [
+    "The people, the cart and the things on it."
+   ],
+   "sources": [
+    {
+     "id": "jews-1182",
+     "says": "The order of April 1182, and what became of the houses and the synagogue."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "absent",
+    "mother": "absent",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "The order is recorded. This family and its cart are ours. Nothing they wear marks them, because we know of no such rule in 1182."
+  },
+  {
+   "id": "workers",
+   "building": "life",
+   "name": "Those who built it",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Masons, apprentices, mortar makers and carriers.",
+   "assumed": [
+    "Faces, clothes and what each one is doing."
+   ],
+   "sources": [
+    {
+     "id": "metiers",
+     "says": "A master mason could have one apprentice, and for at least six years."
+    },
+    {
+     "id": "women-sites",
+     "says": "Women carried water, stone and mortar, and some were named as masons."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "absent",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "The trades are known. Their names are not."
+  },
+  {
+   "id": "people",
+   "building": "life",
+   "name": "People of the square",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Sellers, buyers, students, sisters of the hospital, old people at the door.",
+   "assumed": [
+    "Faces, clothes and what each one is doing."
+   ],
+   "sources": [
+    {
+     "id": "parvis",
+     "says": "Who came to the square."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "The kinds of people are known. None of these is a portrait."
+  },
+  {
+   "id": "animals",
+   "building": "life",
+   "name": "Animals",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Pigs, dogs, hens, pigeons, a donkey.",
+   "assumed": [
+    "Every one."
+   ],
+   "sources": [
+    {
+     "id": "parvis",
+     "says": "Poultry was sold here."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "Common animals of a town."
+  },
+  {
+   "id": "isabelle",
+   "building": "life",
+   "name": "Isabelle Romée and the letter of the pope",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The mother of Joan of Arc kneels before the judges on 7 November 1455, with the letter that opens the case again.",
+   "assumed": [
+    "Her face and her clothes. No picture of her was made in her time.",
+    "The exact spot in the church."
+   ],
+   "sources": [
+    {
+     "id": "jeanne-petition",
+     "says": "She came to Notre-Dame, knelt and wept, with the letter of the pope."
+    },
+    {
+     "id": "murray",
+     "says": "The words of the petition, translated."
+    },
+    {
+     "id": "isabelle-wiki",
+     "says": "Her years in Orléans."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "absent",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "The day and the act are recorded. What she looked like is not."
+  },
+  {
+   "id": "judges",
+   "building": "life",
+   "name": "The three bishops",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The pope had named three bishops: of Reims, of Paris and of Coutances.",
+   "assumed": [
+    "Their faces, their coats, and that they stood."
+   ],
+   "sources": [
+    {
+     "id": "jeanne-petition",
+     "says": "The commissioners and the hearing in Notre-Dame."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "absent",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "Their names are recorded. Our figures are no portraits."
+  },
+  {
+   "id": "crowd",
+   "building": "life",
+   "name": "The people who spoke with her, as we drew them",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "That a crowd pressed in and cried out with her is in the reports of the day. The persons you see here are invented.",
+   "assumed": [
+    "Every person, and where each one stood."
+   ],
+   "sources": [
+    {
+     "id": "jeanne-petition",
+     "says": "The crowd pressed round her and cried out with her."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "absent",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "The crowd is recorded. Who was in it is not, but for a few names."
+  },
+  {
+   "id": "candle-woman",
+   "building": "life",
+   "name": "A mother with a candle",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "We think of the mother of the poet François Villon, who gave her a prayer in verse.",
+   "assumed": [
+    "The whole figure. In which church she prayed is not known."
+   ],
+   "sources": [
+    {
+     "id": "villon",
+     "says": "The ballade that he wrote for his mother, in her voice."
+    },
+    {
+     "id": "villon-life",
+     "says": "His flight in June 1455 and his pardon."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "absent",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "The poem is real. The scene is ours."
+  },
+  {
+   "id": "burning",
+   "building": "today",
+   "name": "The burning roof, as we drew it",
+   "evidence": "reconstructed",
+   "label": "unchecked",
+   "what": "The fire is well recorded. How far these flames reach at this minute is our estimate. On the evening of 15 April 2019 the oak under the lead burned from one end to the other. The spire fell at about ten to eight.",
+   "assumed": [
+    "Every beam and every flame.",
+    "How far the fire had come in each part at this minute."
+   ],
+   "sources": [
+    {
+     "id": "fire-2019",
+     "says": "The course of the fire, hour by hour."
+    },
+    {
+     "id": "minutes",
+     "says": "The fire in the north tower."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "absent",
+    "mother": "absent",
+    "fire": "standing",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "rescuers",
+   "building": "today",
+   "name": "Engines and hoses",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The engines on the square, with their hoses and ladders.",
+   "assumed": [
+    "The shape and the place of every engine. We show no signs of the real brigade."
+   ],
+   "sources": [
+    {
+     "id": "minutes",
+     "says": "The work of the firefighters that night."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "absent",
+    "mother": "absent",
+    "fire": "standing",
+    "after": "absent"
+   },
+   "why": "That engines stood here all night is well reported. Ours are simple ones, drawn by us."
+  },
+  {
+   "id": "helpers",
+   "building": "today",
+   "name": "Those who went in",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Firefighters, and the people who carried the treasures out.",
+   "assumed": [
+    "Every face, and where each one stood. We show no signs of the real brigade."
+   ],
+   "sources": [
+    {
+     "id": "minutes",
+     "says": "The climb into the north tower."
+    },
+    {
+     "id": "chain",
+     "says": "The chain of people that saved the treasures."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "absent",
+    "mother": "absent",
+    "fire": "standing",
+    "after": "absent"
+   },
+   "why": "What they did is well reported. Our figures are nobody’s portrait."
+  },
+  {
+   "id": "watchers",
+   "building": "today",
+   "name": "Those who watched and sang, as we drew them",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "That people stood on the bridges and quays, silent, praying and singing, is well recorded and was filmed. The persons you see here are invented.",
+   "assumed": [
+    "Every person. Most stood farther along the bank and on the bridges."
+   ],
+   "sources": [
+    {
+     "id": "singing",
+     "says": "Crowds knelt and sang on that evening."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "absent",
+    "mother": "absent",
+    "fire": "standing",
+    "after": "absent"
+   },
+   "why": "The singing was filmed and reported. The place on the bank is ours."
+  },
+  {
+   "id": "wedding",
+   "building": "today",
+   "name": "A carpenter’s wedding",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "In October 2025 one of the carpenters of the new roof was married here, and his friends made a roof of axes.",
+   "assumed": [
+    "Both faces, the clothes and the friends. We leave out the names."
+   ],
+   "sources": [
+    {
+     "id": "wedding-2025",
+     "says": "The report of the day."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "absent",
+    "mother": "absent",
+    "fire": "absent",
+    "after": "standing"
+   },
+   "why": "The wedding took place. Our figures are nobody’s portrait."
+  },
+  {
+   "id": "today",
+   "building": "today",
+   "name": "Later parts of the church",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The chimeras of the towers and the statues round the spire came in the 19th century.",
+   "assumed": [
+    "Simplified. Ours are not copies."
+   ],
+   "sources": [
+    {
+     "id": "wiki-fr",
+     "says": "The great repair of 1844 to 1864."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "absent",
+    "mother": "absent",
+    "fire": "standing",
+    "after": "standing"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "town-today",
+   "building": "today",
+   "name": "The island today",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "The wide square, and stone houses in blocks round it and on the island of Saint-Louis, simplified.",
+   "assumed": [
+    "Where each house stands, its height and its front. The hospital and the law courts are shown as plain houses."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The banks, the islands and the course of the main streets."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "absent",
+    "mother": "absent",
+    "fire": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "paris-today",
+   "building": "today",
+   "name": "The banks today",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Bridges, and the Sainte-Chapelle in its place.",
+   "assumed": [
+    "Their look, which is simplified."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "Bridges and banks."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "absent",
+    "mother": "absent",
+    "fire": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "paris-now",
+   "building": "today",
+   "name": "Paris today, from the air",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "The city to the horizon, with a few of its landmarks.",
+   "assumed": [
+    "All house blocks: only the landmarks, bridges, parks and the river stand in their real places."
+   ],
+   "sources": [
+    {
+     "id": "osm",
+     "says": "The river, the bridges and the places of the landmarks."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "absent",
+    "mother": "absent",
+    "fire": "standing",
+    "after": "standing"
+   },
+   "afar": true
+  },
+  {
+   "id": "voice-town",
+   "building": "sound",
+   "name": "A murmur of voices",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A very soft murmur at the stalls: many people at once.",
+   "assumed": [
+    "A computer voice from France made it, in modern French sounds, in an order without sense."
+   ],
+   "sources": [
+    {
+     "id": "parvis",
+     "says": "The square was a place to buy and sell."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "No voice from that time can be heard. The French of 1258 sounded different."
+  },
+  {
+   "id": "voice-hammers",
+   "building": "sound",
+   "name": "Hammers on stone",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Iron on limestone, near and far.",
+   "assumed": [
+    "A computer made the sounds. Nothing was recorded."
+   ],
+   "sources": [
+    {
+     "id": "metiers",
+     "says": "Masons and stonecutters."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "absent",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "How the yard sounded was not written down."
+  },
+  {
+   "id": "voice-choir",
+   "building": "sound",
+   "name": "Singing in the church",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Long low notes with a second voice that moves above them.",
+   "assumed": [
+    "The whole piece. A computer made it. It follows the way of organum and copies no old work."
+   ],
+   "sources": [
+    {
+     "id": "perotin",
+     "says": "Music in two, three and four voices was made for this church."
+    },
+    {
+     "id": "polyphony",
+     "says": "Singing in two voices is centuries older than this church."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "absent",
+    "fire": "absent",
+    "after": "absent"
+   },
+   "why": "The books keep the notes of real pieces. We composed our own."
+  },
+  {
+   "id": "voice-ave",
+   "building": "sound",
+   "name": "A song by the river",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Many ordinary voices, soft, not quite together.",
+   "assumed": [
+    "All of it. A computer made the voices. They follow the old Ave Maria of the first mode, from memory of the printed chant; no recording of that night is used."
+   ],
+   "sources": [
+    {
+     "id": "singing",
+     "says": "Crowds sang on the evening of the fire."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "absent",
+    "mother": "absent",
+    "fire": "standing",
+    "after": "absent"
+   },
+   "why": "The singing was filmed. This is not that recording."
+  },
+  {
+   "id": "voice-fire",
+   "building": "sound",
+   "name": "The fire, heard from the street",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A deep breath of air, and wood that cracks far up.",
+   "assumed": [
+    "All of it. A computer made the sound."
+   ],
+   "sources": [
+    {
+     "id": "fire-2019",
+     "says": "The fire of 15 April 2019."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "absent",
+    "mother": "absent",
+    "fire": "standing",
+    "after": "absent"
+   },
+   "why": "No recording is used."
+  },
+  {
+   "id": "voice-bell",
+   "building": "sound",
+   "name": "A bell",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A large bell, far up in the tower.",
+   "assumed": [
+    "Its tone. A computer made the sound."
+   ],
+   "sources": [
+    {
+     "id": "wiki-fr",
+     "says": "The bells are named from the 13th century on."
+    }
+   ],
+   "phases": {
+    "choir": "absent",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "absent",
+    "after": "standing"
+   },
+   "why": "No bell of 1258 is left."
+  },
+  {
+   "id": "music",
+   "building": "sound",
+   "name": "Music",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "With the sound on, a harp, a fiddle and a low flute play softly.",
+   "assumed": [
+    "The whole piece. We composed it, and a computer plays everything."
+   ],
+   "sources": [
+    {
+     "id": "perotin",
+     "says": "The music of Paris about 1200."
+    }
+   ],
+   "phases": {
+    "choir": "standing",
+    "complete": "standing",
+    "mother": "standing",
+    "fire": "standing",
+    "after": "standing"
+   },
+   "why": "It copies no old tune."
+  }
+ ],
+ "not_shown": [
+  {
+   "name": "Named people",
+   "why": "Bishops, canons and masters were here, but no true portrait of them is left.",
+   "sources": [
+    "mcid"
+   ]
+  },
+  {
+   "name": "The great organ",
+   "why": "We do not know what kind of organ stood here in 1258, if there was one.",
+   "sources": [
+    "wiki-fr"
+   ]
+  },
+  {
+   "name": "The altar, the chairs and the baptismal font of 2024",
+   "why": "They are works of living artists, and we do not copy them.",
+   "sources": [
+    "wiki-en"
+   ]
+  },
+  {
+   "name": "The visitors of today",
+   "why": "Millions come every year. We left out the crowds, cars and signs, and show no real person.",
+   "sources": [
+    "osm"
+   ]
+  },
+  {
+   "name": "The carved reliefs at the foot of the south front",
+   "why": "They were probably cut in these years. What they show is debated, so we leave the place empty.",
+   "sources": [
+    "nd-transept"
+   ]
+  }
+ ],
+ "marks": [],
+ "crews": [
+  {
+   "name": "petition",
+   "element": "isabelle",
+   "phases": [
+    "mother"
+   ],
+   "at": [
+    -4,
+    0
+   ],
+   "near": 75,
+   "who": [
+    [
+     "isabelle",
+     -4.9,
+     0.05,
+     0.35,
+     0.0
+    ]
+   ]
+  },
+  {
+   "name": "petition",
+   "element": "judges",
+   "phases": [
+    "mother"
+   ],
+   "at": [
+    -4,
+    0
+   ],
+   "near": 75,
+   "who": [
+    [
+     "bishop",
+     -1.75,
+     0.05,
+     0.35,
+     3.142
+    ],
+    [
+     "bishop2",
+     -1.55,
+     1.35,
+     0.35,
+     -2.781
+    ],
+    [
+     "bishop3",
+     -1.55,
+     -1.25,
+     0.35,
+     2.781
+    ]
+   ]
+  },
+  {
+   "name": "petition",
+   "element": "candle-woman",
+   "phases": [
+    "mother"
+   ],
+   "at": [
+    -4,
+    0
+   ],
+   "near": 75,
+   "who": [
+    [
+     "widow",
+     -18.0,
+     -16.3,
+     0.35,
+     -1.49
+    ]
+   ]
+  },
+  {
+   "name": "evening",
+   "element": "watchers",
+   "phases": [
+    "fire"
+   ],
+   "at": [
+    -60,
+    -120
+   ],
+   "near": 190,
+   "who": [
+    [
+     "kneeler",
+     -63.9,
+     -119.0,
+     -0.6,
+     1.293
+    ],
+    [
+     "girl",
+     -62.7,
+     -119.3,
+     -0.6,
+     1.303
+    ],
+    [
+     "kneeler",
+     -61.7,
+     -118.8,
+     -0.6,
+     1.31
+    ],
+    [
+     "manincoat",
+     -95.59,
+     -118.78,
+     -0.6,
+     0.988
+    ],
+    [
+     "carpenter",
+     -94.01,
+     -118.56,
+     -0.6,
+     0.968
+    ],
+    [
+     "oldlady",
+     -92.67,
+     -118.57,
+     -0.6,
+     0.964
+    ],
+    [
+     "girl",
+     -91.14,
+     -118.29,
+     -0.6,
+     0.982
+    ],
+    [
+     "manincoat",
+     -89.85,
+     -118.83,
+     -0.6,
+     1.029
+    ],
+    [
+     "carpenter",
+     -88.46,
+     -118.64,
+     -0.6,
+     1.02
+    ],
+    [
+     "oldlady",
+     -86.9,
+     -118.72,
+     -0.6,
+     1.016
+    ],
+    [
+     "girl",
+     -84.44,
+     -118.4,
+     -0.6,
+     1.015
+    ],
+    [
+     "manincoat",
+     -82.57,
+     -118.44,
+     -0.6,
+     1.055
+    ],
+    [
+     "carpenter",
+     -81.01,
+     -118.74,
+     -0.6,
+     1.052
+    ],
+    [
+     "oldlady",
+     -78.29,
+     -118.93,
+     -0.6,
+     1.085
+    ],
+    [
+     "girl",
+     -75.94,
+     -118.37,
+     -0.6,
+     1.11
+    ],
+    [
+     "manincoat",
+     -73.85,
+     -118.6,
+     -0.6,
+     1.091
+    ],
+    [
+     "carpenter",
+     -72.27,
+     -118.48,
+     -0.6,
+     1.1
+    ],
+    [
+     "oldlady",
+     -69.88,
+     -118.27,
+     -0.6,
+     1.103
+    ],
+    [
+     "girl",
+     -54.98,
+     -118.39,
+     -0.6,
+     1.243
+    ],
+    [
+     "manincoat",
+     -53.52,
+     -118.3,
+     -0.6,
+     1.277
+    ],
+    [
+     "carpenter",
+     -52.24,
+     -118.26,
+     -0.6,
+     1.3
+    ],
+    [
+     "oldlady",
+     -49.81,
+     -118.81,
+     -0.6,
+     1.253
+    ],
+    [
+     "girl",
+     -48.22,
+     -118.5,
+     -0.6,
+     1.27
+    ],
+    [
+     "manincoat",
+     -46.09,
+     -118.39,
+     -0.6,
+     1.323
+    ],
+    [
+     "carpenter",
+     -43.93,
+     -118.85,
+     -0.6,
+     1.349
+    ],
+    [
+     "oldlady",
+     -42.4,
+     -118.44,
+     -0.6,
+     1.331
+    ],
+    [
+     "girl",
+     -41.04,
+     -118.48,
+     -0.6,
+     1.323
+    ],
+    [
+     "manincoat",
+     -38.99,
+     -118.71,
+     -0.6,
+     1.352
+    ],
+    [
+     "carpenter",
+     -36.81,
+     -118.91,
+     -0.6,
+     1.393
+    ],
+    [
+     "oldlady",
+     -34.88,
+     -118.49,
+     -0.6,
+     1.395
+    ],
+    [
+     "girl",
+     -32.63,
+     -118.65,
+     -0.6,
+     1.397
+    ],
+    [
+     "manincoat",
+     -30.82,
+     -118.45,
+     -0.6,
+     1.398
+    ],
+    [
+     "carpenter",
+     -28.37,
+     -118.41,
+     -0.6,
+     1.494
+    ],
+    [
+     "oldlady",
+     -26.03,
+     -118.42,
+     -0.6,
+     1.49
+    ],
+    [
+     "oldlady",
+     -94.67,
+     -120.37,
+     -0.6,
+     0.974
+    ],
+    [
+     "girl",
+     -92.46,
+     -120.33,
+     -0.6,
+     1.017
+    ],
+    [
+     "manincoat",
+     -90.19,
+     -119.81,
+     -0.6,
+     1.001
+    ],
+    [
+     "carpenter",
+     -87.26,
+     -120.41,
+     -0.6,
+     1.039
+    ],
+    [
+     "oldlady",
+     -85.42,
+     -120.0,
+     -0.6,
+     1.048
+    ],
+    [
+     "girl",
+     -82.33,
+     -119.85,
+     -0.6,
+     1.061
+    ],
+    [
+     "manincoat",
+     -80.08,
+     -120.34,
+     -0.6,
+     1.102
+    ],
+    [
+     "carpenter",
+     -77.9,
+     -120.07,
+     -0.6,
+     1.07
+    ],
+    [
+     "oldlady",
+     -76.05,
+     -119.8,
+     -0.6,
+     1.122
+    ],
+    [
+     "girl",
+     -73.73,
+     -119.98,
+     -0.6,
+     1.089
+    ],
+    [
+     "manincoat",
+     -71.02,
+     -120.21,
+     -0.6,
+     1.137
+    ],
+    [
+     "carpenter",
+     -54.51,
+     -120.25,
+     -0.6,
+     1.247
+    ],
+    [
+     "oldlady",
+     -52.14,
+     -120.09,
+     -0.6,
+     1.258
+    ],
+    [
+     "girl",
+     -49.33,
+     -120.12,
+     -0.6,
+     1.255
+    ],
+    [
+     "manincoat",
+     -46.21,
+     -120.01,
+     -0.6,
+     1.293
+    ],
+    [
+     "carpenter",
+     -44.44,
+     -120.2,
+     -0.6,
+     1.295
+    ],
+    [
+     "oldlady",
+     -41.31,
+     -120.27,
+     -0.6,
+     1.37
+    ],
+    [
+     "girl",
+     -38.52,
+     -120.11,
+     -0.6,
+     1.364
+    ],
+    [
+     "manincoat",
+     -36.12,
+     -119.79,
+     -0.6,
+     1.411
+    ],
+    [
+     "carpenter",
+     -33.32,
+     -120.28,
+     -0.6,
+     1.448
+    ],
+    [
+     "oldlady",
+     -30.86,
+     -120.38,
+     -0.6,
+     1.442
+    ],
+    [
+     "girl",
+     -28.83,
+     -120.33,
+     -0.6,
+     1.476
+    ],
+    [
+     "manincoat",
+     -26.67,
+     -120.13,
+     -0.6,
+     1.442
+    ],
+    [
+     "manincoat",
+     -95.22,
+     -121.6,
+     -0.6,
+     0.961
+    ],
+    [
+     "carpenter",
+     -92.52,
+     -121.56,
+     -0.6,
+     0.994
+    ],
+    [
+     "oldlady",
+     -90.15,
+     -121.59,
+     -0.6,
+     1.033
+    ],
+    [
+     "girl",
+     -86.56,
+     -121.83,
+     -0.6,
+     1.028
+    ],
+    [
+     "manincoat",
+     -83.03,
+     -121.61,
+     -0.6,
+     1.07
+    ],
+    [
+     "carpenter",
+     -79.64,
+     -121.55,
+     -0.6,
+     1.06
+    ],
+    [
+     "oldlady",
+     -76.73,
+     -121.93,
+     -0.6,
+     1.103
+    ],
+    [
+     "girl",
+     -74.37,
+     -121.92,
+     -0.6,
+     1.13
+    ],
+    [
+     "manincoat",
+     -70.63,
+     -121.97,
+     -0.6,
+     1.156
+    ],
+    [
+     "carpenter",
+     -53.34,
+     -121.59,
+     -0.6,
+     1.246
+    ],
+    [
+     "oldlady",
+     -50.28,
+     -121.5,
+     -0.6,
+     1.279
+    ],
+    [
+     "girl",
+     -47.24,
+     -121.58,
+     -0.6,
+     1.293
+    ],
+    [
+     "manincoat",
+     -44.03,
+     -122.02,
+     -0.6,
+     1.348
+    ],
+    [
+     "carpenter",
+     -40.65,
+     -121.87,
+     -0.6,
+     1.355
+    ],
+    [
+     "oldlady",
+     -38.34,
+     -121.71,
+     -0.6,
+     1.349
+    ],
+    [
+     "girl",
+     -36.07,
+     -122.12,
+     -0.6,
+     1.374
+    ],
+    [
+     "manincoat",
+     -32.46,
+     -121.8,
+     -0.6,
+     1.444
+    ],
+    [
+     "carpenter",
+     -28.82,
+     -121.51,
+     -0.6,
+     1.455
+    ],
+    [
+     "oldlady",
+     -25.72,
+     -121.71,
+     -0.6,
+     1.466
+    ],
+    [
+     "oldlady",
+     -92.84,
+     -124.41,
+     -0.6,
+     0.998
+    ],
+    [
+     "girl",
+     -89.43,
+     -124.44,
+     -0.6,
+     1.007
+    ],
+    [
+     "manincoat",
+     -86.67,
+     -124.49,
+     -0.6,
+     1.065
+    ],
+    [
+     "carpenter",
+     -83.01,
+     -124.01,
+     -0.6,
+     1.092
+    ],
+    [
+     "oldlady",
+     -79.43,
+     -124.52,
+     -0.6,
+     1.064
+    ],
+    [
+     "girl",
+     -76.55,
+     -124.45,
+     -0.6,
+     1.105
+    ],
+    [
+     "manincoat",
+     -73.67,
+     -124.54,
+     -0.6,
+     1.127
+    ],
+    [
+     "carpenter",
+     -70.4,
+     -124.33,
+     -0.6,
+     1.158
+    ],
+    [
+     "oldlady",
+     -52.86,
+     -124.1,
+     -0.6,
+     1.292
+    ],
+    [
+     "girl",
+     -49.99,
+     -124.49,
+     -0.6,
+     1.306
+    ],
+    [
+     "manincoat",
+     -47.1,
+     -123.91,
+     -0.6,
+     1.323
+    ],
+    [
+     "carpenter",
+     -43.48,
+     -124.17,
+     -0.6,
+     1.34
+    ],
+    [
+     "oldlady",
+     -39.98,
+     -124.36,
+     -0.6,
+     1.401
+    ],
+    [
+     "girl",
+     -36.55,
+     -124.03,
+     -0.6,
+     1.433
+    ],
+    [
+     "manincoat",
+     -32.35,
+     -124.36,
+     -0.6,
+     1.416
+    ],
+    [
+     "carpenter",
+     -28.37,
+     -123.96,
+     -0.6,
+     1.449
+    ],
+    [
+     "carpenter",
+     -94.04,
+     -126.11,
+     -0.6,
+     1.028
+    ],
+    [
+     "oldlady",
+     -90.7,
+     -126.27,
+     -0.6,
+     1.044
+    ],
+    [
+     "girl",
+     -86.97,
+     -126.68,
+     -0.6,
+     1.028
+    ],
+    [
+     "manincoat",
+     -83.52,
+     -126.24,
+     -0.6,
+     1.044
+    ],
+    [
+     "carpenter",
+     -79.16,
+     -126.65,
+     -0.6,
+     1.107
+    ],
+    [
+     "oldlady",
+     -75.53,
+     -126.59,
+     -0.6,
+     1.095
+    ],
+    [
+     "girl",
+     -72.24,
+     -126.16,
+     -0.6,
+     1.123
+    ],
+    [
+     "manincoat",
+     -68.29,
+     -126.53,
+     -0.6,
+     1.172
+    ],
+    [
+     "carpenter",
+     -64.58,
+     -126.35,
+     -0.6,
+     1.181
+    ],
+    [
+     "oldlady",
+     -60.28,
+     -126.19,
+     -0.6,
+     1.204
+    ],
+    [
+     "girl",
+     -56.61,
+     -126.27,
+     -0.6,
+     1.284
+    ],
+    [
+     "manincoat",
+     -52.43,
+     -126.64,
+     -0.6,
+     1.307
+    ],
+    [
+     "carpenter",
+     -49.09,
+     -126.62,
+     -0.6,
+     1.307
+    ],
+    [
+     "oldlady",
+     -45.31,
+     -126.65,
+     -0.6,
+     1.331
+    ],
+    [
+     "girl",
+     -40.77,
+     -126.25,
+     -0.6,
+     1.375
+    ],
+    [
+     "manincoat",
+     -36.25,
+     -126.13,
+     -0.6,
+     1.393
+    ],
+    [
+     "carpenter",
+     -32.65,
+     -126.41,
+     -0.6,
+     1.405
+    ],
+    [
+     "oldlady",
+     -29.12,
+     -126.3,
+     -0.6,
+     1.475
+    ],
+    [
+     "girl",
+     -25.81,
+     -126.74,
+     -0.6,
+     1.487
+    ]
+   ]
+  },
+  {
+   "name": "evening",
+   "element": "helpers",
+   "phases": [
+    "fire"
+   ],
+   "at": [
+    -72,
+    0
+   ],
+   "near": 190,
+   "who": [
+    [
+     "passer",
+     -67.4,
+     -0.5,
+     0.1,
+     -2.988
+    ],
+    [
+     "firefighter",
+     -68.9,
+     -1.5,
+     0,
+     1.373
+    ],
+    [
+     "manincoat",
+     -70.4,
+     -0.75,
+     0,
+     0.169
+    ],
+    [
+     "passer",
+     -72.2,
+     -1.7,
+     0,
+     -2.958
+    ],
+    [
+     "firewoman",
+     -73.9,
+     -0.9,
+     0,
+     -0.525
+    ],
+    [
+     "passer",
+     -75.6,
+     -2.3,
+     0,
+     -2.89
+    ],
+    [
+     "firefighter",
+     -77.2,
+     -3.4,
+     0,
+     0.432
+    ],
+    [
+     "firefighter",
+     -75.4,
+     12.2,
+     0,
+     0.052
+    ],
+    [
+     "firefighter",
+     -83.4,
+     14.6,
+     0,
+     -0.075
+    ],
+    [
+     "firewoman",
+     -85.2,
+     16.6,
+     0,
+     -0.154
+    ],
+    [
+     "firefighter",
+     -81.2,
+     17.3,
+     0,
+     -0.22
+    ],
+    [
+     "firefighter",
+     -69.4,
+     13.6,
+     0,
+     -0.021
+    ],
+    [
+     "firefighter",
+     -79.4,
+     -31.6,
+     0,
+     0.501
+    ],
+    [
+     "firefighter",
+     -83.6,
+     27.2,
+     0,
+     -0.519
+    ],
+    [
+     "firewoman",
+     -89.5,
+     -10.0,
+     0,
+     0.327
+    ],
+    [
+     "firefighter",
+     -96.5,
+     10.2,
+     0,
+     -0.142
+    ]
+   ]
+  },
+  {
+   "name": "evening",
+   "element": "wedding",
+   "phases": [
+    "after"
+   ],
+   "at": [
+    -72,
+    0
+   ],
+   "near": 90,
+   "who": [
+    [
+     "bride",
+     -70.6,
+     0.42,
+     0,
+     -3.069
+    ],
+    [
+     "carpenter",
+     -70.5,
+     -0.42,
+     0,
+     -3.112
+    ],
+    [
+     "friend",
+     -72.0,
+     -1.6,
+     0,
+     1.571
+    ],
+    [
+     "friend",
+     -72.0,
+     1.6,
+     0,
+     -1.571
+    ],
+    [
+     "friend",
+     -73.6,
+     -1.65,
+     0,
+     1.571
+    ],
+    [
+     "friend",
+     -73.6,
+     1.65,
+     0,
+     -1.571
+    ],
+    [
+     "friend",
+     -75.2,
+     -1.7,
+     0,
+     1.571
+    ],
+    [
+     "friend",
+     -75.2,
+     1.7,
+     0,
+     -1.571
+    ],
+    [
+     "girl",
+     -73.0,
+     -3.2,
+     0,
+     1.012
+    ],
+    [
+     "oldlady",
+     -71.6,
+     -3.3,
+     0,
+     1.249
+    ],
+    [
+     "manincoat",
+     -70.5,
+     -3.2,
+     0,
+     1.571
+    ],
+    [
+     "manincoat",
+     -73.2,
+     3.4,
+     0,
+     -0.996
+    ],
+    [
+     "oldlady",
+     -71.9,
+     3.5,
+     0,
+     -1.215
+    ],
+    [
+     "girl",
+     -74.8,
+     3.3,
+     0,
+     -0.715
+    ]
+   ]
+  }
+ ],
+ "guessed": [
+  "gardens",
+  "floor",
+  "old-church",
+  "scaffold",
+  "lodge",
+  "lodge-work",
+  "tracing",
+  "yard",
+  "crane",
+  "boats",
+  "altar",
+  "stalls-choir",
+  "candles",
+  "chapel-altars",
+  "graves",
+  "rushes",
+  "houses",
+  "cloister",
+  "stalls",
+  "ladder",
+  "south-bank",
+  "paris",
+  "churches",
+  "windmills",
+  "clergy",
+  "leaving",
+  "workers",
+  "people",
+  "animals",
+  "isabelle",
+  "judges",
+  "crowd",
+  "candle-woman",
+  "rescuers",
+  "helpers",
+  "watchers",
+  "wedding"
+ ],
+ "finds": [
+  {
+   "id": "inscription-text",
+   "kind": "text",
+   "name": "Read the inscription",
+   "phases": [
+    "complete",
+    "mother",
+    "after"
+   ],
+   "at": [
+    4.2,
+    -27.35,
+    1.55
+   ],
+   "face": [
+    0,
+    -1
+   ],
+   "reach": 9,
+   "label": "confirmed",
+   "lines": [
+    [
+     "ANNO DOMINI MCCLVII",
+     "In the year of the Lord 1257,",
+     "la"
+    ],
+    [
+     "MENSE FEBRUARIO IDUS SECUNDO",
+     "in the month of February, on the second day before the Ides,",
+     "la"
+    ],
+    [
+     "HOC FUIT INCEPTUM",
+     "this was begun",
+     "la"
+    ],
+    [
+     "CHRISTI GENITRICIS HONORE",
+     "in honour of the mother of Christ,",
+     "la"
+    ],
+    [
+     "KALLENSI LATHOMO VIVENTE JOHANNE MAGISTRO",
+     "while master Jean, the stonemason of Chelles, was living.",
+     "la"
+    ]
+   ],
+   "text": [
+    "The second day before the Ides of February is the twelfth. Their year began at Easter, so for us it was 1258.",
+    "The translation is ours. The letters on our wall are set from a free font."
+   ],
+   "sources": [
+    {
+     "id": "aubert",
+     "says": "The first stone was laid on Tuesday, 12 February 1258."
+    },
+    {
+     "id": "jean-de-chelles",
+     "says": "The inscription names master Jean and February 1257."
+    }
+   ]
+  },
+  {
+   "id": "cries-text",
+   "kind": "text",
+   "name": "Hear what the sellers call",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -98.4,
+    -9.2,
+    1.5
+   ],
+   "face": [
+    1,
+    0.2
+   ],
+   "reach": 11,
+   "label": "confirmed",
+   "lines": [
+    [
+     "Chaudes oublees renforcies",
+     "Hot wafers, good and thick!",
+     "fro"
+    ],
+    [
+     "Galetes chaudes, eschaudez",
+     "Hot cakes, and buns!",
+     "fro"
+    ],
+    [
+     "Or i a frommage de Brie",
+     "Here is cheese from Brie!",
+     "fro"
+    ],
+    [
+     "Au burre frés n’oublie mie",
+     "And don’t forget fresh butter!",
+     "fro"
+    ],
+    [
+     "Frés jonc",
+     "Fresh rushes!",
+     "fro"
+    ]
+   ],
+   "text": [
+    "A poet, Guillaume de la Villeneuve, wrote down what he heard in the streets of Paris in the 13th century. The language is Old French. The translation is ours."
+   ],
+   "sources": [
+    {
+     "id": "cries",
+     "says": "The poem of the cries of Paris."
+    }
+   ]
+  },
+  {
+   "id": "trades-text",
+   "kind": "text",
+   "name": "Read the rules of the masons",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -33,
+    -38.2,
+    1.5
+   ],
+   "face": [
+    0.2,
+    1
+   ],
+   "reach": 10,
+   "label": "confirmed",
+   "lines": [
+    [
+     "No one may have more than one apprentice in his business, and if he has one he must keep him for six years of service.",
+     "One apprentice at a time, for six years at least.",
+     "en"
+    ],
+    [
+     "No one may practice his craft after Nones have been rung at Notre-Dame on Saturdays.",
+     "On Saturday the work ends about three in the afternoon, when the bell of this church rings.",
+     "en"
+    ],
+    [
+     "Masons and plasterers must do guard duty.",
+     "They take their turn to watch the city at night, like the other trades.",
+     "en"
+    ],
+    [
+     "Mortarers have been exempt from guard duty since the time of Charles Martel.",
+     "The mortar makers stay at home. They said that a ruler five hundred years earlier had given them that right.",
+     "en"
+    ]
+   ],
+   "text": [
+    "The rules were written in Old French about 1268, ten years after this day. The lines are shortened from a modern English version. In Lent the Saturday work went on until the evening prayer.",
+    "Whoever mixed false matter into plaster paid a fine."
+   ],
+   "sources": [
+    {
+     "id": "statutes",
+     "says": "The statutes of the masons, stonecutters, plasterers and mortar makers."
+    },
+    {
+     "id": "metiers",
+     "says": "How the trades of Paris had their rules written down."
+    }
+   ]
+  },
+  {
+   "id": "organum-text",
+   "kind": "text",
+   "name": "What the singers have before them",
+   "phases": [
+    "choir",
+    "complete"
+   ],
+   "at": [
+    16.4,
+    0,
+    1.75
+   ],
+   "face": [
+    -1,
+    0
+   ],
+   "reach": 8,
+   "label": "debated",
+   "lines": [
+    [
+     "Viderunt omnes",
+     "They have all seen",
+     "la"
+    ],
+    [
+     "fines terre",
+     "the ends of the earth",
+     "la"
+    ],
+    [
+     "salutare Dei nostri",
+     "the salvation of our God.",
+     "la"
+    ]
+   ],
+   "text": [
+    "The words are from Psalm 98 and are sung at Christmas. In Pérotin’s setting for four voices the first syllable alone lasts for many bars.",
+    "The notes on our page are drawn by us and do not copy a manuscript."
+   ],
+   "sources": [
+    {
+     "id": "perotin",
+     "says": "“Viderunt omnes”, for four voices, probably for Christmas 1198."
+    }
+   ]
+  },
+  {
+   "id": "kings-head",
+   "name": "One of the heads",
+   "phases": [
+    "after"
+   ],
+   "at": [
+    -70.2,
+    3.4,
+    1.7
+   ],
+   "face": [
+    -1,
+    0
+   ],
+   "reach": 13,
+   "museum": {
+    "what": "Head of a king of Judah, limestone with traces of paint",
+    "date": "about 1220 to 1230",
+    "holder": "Musée de Cluny, Paris",
+    "credit": "From the gallery of kings, west front of Notre-Dame",
+    "rights": "Photo: Harmonia Amanda, CC BY-SA 3.0, Wikimedia Commons.",
+    "url": "https://commons.wikimedia.org/wiki/File:T%C3%AAte_roi_Juda001.JPG",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/T%C3%AAte_roi_Juda001.JPG/500px-T%C3%AAte_roi_Juda001.JPG",
+    "alt": "A bearded stone head with a crown; the nose is broken off"
+   },
+   "text": [
+    "This is one of the twenty-one stone heads that were found under the yard of a bank in 1977.",
+    "It was carved as a king from the Bible. In 1793 people took it for a king of France, and the head was knocked off the statue."
+   ],
+   "sources": [
+    {
+     "id": "cluny",
+     "says": "The kings that were taken down in the Revolution, and the find of 1977."
+    }
+   ]
+  },
+  {
+   "id": "paris-song",
+   "kind": "text",
+   "name": "Read the song of a good day",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -86.4,
+    20.2,
+    1.6
+   ],
+   "face": [
+    -0.6,
+    -1
+   ],
+   "reach": 12,
+   "label": "confirmed",
+   "lines": [
+    [
+     "A Paris soir et matin",
+     "In Paris, evening and morning,",
+     "fro"
+    ],
+    [
+     "truev’on bon pain et bon cler vin,",
+     "you find good bread and good clear wine,",
+     "fro"
+    ],
+    [
+     "bone char et bon poisson",
+     "good meat and good fish.",
+     "fro"
+    ],
+    [
+     "Frese nouvele! Muere france!",
+     "Fresh strawberries! Good blackberries!",
+     "fro"
+    ]
+   ],
+   "text": [
+    "It is sung by three voices at once. One praises the city and its friends, one tells of good company, and the lowest calls like a seller in the street: fresh strawberries, wild blackberries.",
+    "The song stands in a book of about 1300. The lines are shortened, and the translation is ours."
+   ],
+   "sources": [
+    {
+     "id": "song-paris",
+     "says": "The words and the music of the three voices."
+    }
+   ]
+  },
+  {
+   "id": "rutebeuf-poem",
+   "kind": "text",
+   "name": "Read Rutebeuf",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    -4.4,
+    27.6,
+    1.6
+   ],
+   "face": [
+    0,
+    1
+   ],
+   "reach": 10,
+   "label": "confirmed",
+   "lines": [
+    [
+     "Que sont mi ami devenu",
+     "What has become of my friends,",
+     "fro"
+    ],
+    [
+     "Que j’avoie si pres tenu",
+     "whom I had held so close,",
+     "fro"
+    ],
+    [
+     "Et tant amé?",
+     "and loved so much?",
+     "fro"
+    ],
+    [
+     "Ce sont ami que vens enporte",
+     "These are friends whom the wind takes away,",
+     "fro"
+    ],
+    [
+     "Et il ventoit devant ma porte",
+     "and it was windy at my door.",
+     "fro"
+    ]
+   ],
+   "text": [
+    "The poet Rutebeuf wrote in Paris in these years. He made plays, songs and prayers, and laughed at his own empty purse.",
+    "The language is Old French. The translation is ours."
+   ],
+   "sources": [
+    {
+     "id": "rutebeuf",
+     "says": "The complaint of Rutebeuf."
+    }
+   ]
+  },
+  {
+   "id": "petition-text",
+   "kind": "text",
+   "name": "Read what Isabelle asked",
+   "phases": [
+    "mother"
+   ],
+   "at": [
+    -5.9,
+    1.9,
+    1.6
+   ],
+   "face": [
+    -0.6,
+    -0.8
+   ],
+   "reach": 10,
+   "label": "confirmed",
+   "lines": [
+    [
+     "I had a daughter born in lawful wedlock, who grew up amid the fields and pastures.",
+     "She begins with the child, not with the war.",
+     "en"
+    ],
+    [
+     "I had her baptised and confirmed, and brought her up in the fear of God.",
+     "She says what she herself did, and can swear to.",
+     "en"
+    ],
+    [
+     "They condemned her in a shameful and criminal way, and put her to death most cruelly by fire.",
+     "She names the wrong.",
+     "en"
+    ],
+    [
+     "I demand that her name be restored.",
+     "This is what she wants. It is all that she wants.",
+     "en"
+    ]
+   ],
+   "text": [
+    "The petition was written down in Latin. The lines are shortened from English translations.",
+    "More than a hundred people were heard after this day. The judges answered on 7 July 1456."
+   ],
+   "sources": [
+    {
+     "id": "jeanne-petition",
+     "says": "The words of the petition."
+    },
+    {
+     "id": "murray",
+     "says": "The hearings of 1455 and 1456, in English."
+    }
+   ]
+  },
+  {
+   "id": "villon-poem",
+   "kind": "text",
+   "name": "Read the prayer for his mother",
+   "phases": [
+    "mother"
+   ],
+   "at": [
+    -19.6,
+    -18.4,
+    1.6
+   ],
+   "face": [
+    -0.3,
+    1
+   ],
+   "reach": 10,
+   "label": "confirmed",
+   "lines": [
+    [
+     "Femme je suis povrette et ancienne,",
+     "I am a woman, poor and old,",
+     "frm"
+    ],
+    [
+     "Qui riens ne sçay; oncques lettre ne lus.",
+     "who knows nothing; I never read a letter.",
+     "frm"
+    ],
+    [
+     "Au moustier voy dont suis paroissienne",
+     "In the church of my parish I see",
+     "frm"
+    ],
+    [
+     "Paradis paint, où sont harpes et lus,",
+     "a painted heaven, with harps and lutes,",
+     "frm"
+    ],
+    [
+     "Et ung enfer où dampnez sont boullus:",
+     "and a hell, where the damned are boiled.",
+     "frm"
+    ],
+    [
+     "L’ung me fait paour, l’autre joye et liesse.",
+     "One gives me fear, the other joy and gladness.",
+     "frm"
+    ],
+    [
+     "En ceste foy je vueil vivre et mourir.",
+     "In this faith I want to live and to die.",
+     "frm"
+    ]
+   ],
+   "text": [
+    "François Villon wrote it for his mother, in her voice. The last line comes back at the end of every verse.",
+    "The French is of the 15th century. The translation is ours."
+   ],
+   "sources": [
+    {
+     "id": "villon",
+     "says": "The ballade in full."
+    }
+   ]
+  },
+  {
+   "id": "screen-pieces",
+   "kind": "text",
+   "name": "What lay under the floor",
+   "phases": [
+    "complete"
+   ],
+   "at": [
+    4.6,
+    2.2,
+    1.4
+   ],
+   "face": [
+    -1,
+    0
+   ],
+   "reach": 10,
+   "label": "confirmed",
+   "lines": [
+    [
+     "Carved faces, hands, and folded robes",
+     "Pieces of the statues on this very wall, broken up about 1700.",
+     "en"
+    ],
+    [
+     "Blue, red and gold",
+     "The paint of the 13th century was still on them.",
+     "en"
+    ],
+    [
+     "A hand’s width under the paving",
+     "They lay close together, in the place where the wall had stood.",
+     "en"
+    ]
+   ],
+   "text": [
+    "Archaeologists found them in 2022, before the scaffold for the new spire could be set up here. The canons of the time around 1700 had not thrown the statues away. They had laid them in the ground of their own church.",
+    "The words on the left are our short list of the find, after the ministry of culture."
+   ],
+   "sources": [
+    {
+     "id": "screen-finds",
+     "says": "The find of 2022 at the crossing."
+    }
+   ]
+  }
+ ],
+ "path": {
+  "choir": [
+   {
+    "id": "half-church",
+    "title": "Half a church",
+    "at": [
+     -46.5,
+     1.6
+    ],
+    "look": [
+     -8,
+     0,
+     15
+    ],
+    "via": [],
+    "elements": [
+     "nave-rising",
+     "choir"
+    ],
+    "text": "This is Paris, on its island in the Seine, on the nineteenth of May 1182. You are standing in the middle of a church that is not there yet. It will be called Notre-Dame, Our Lady, and it will be the largest for a long way round. Nineteen years ago the work began, at the far end, behind that wall of boards. That is how you do it. First you build the part where the priests sing. As soon as it has a roof, they move in, and you build on towards the west, for as long as it takes. The man who set all this going is the bishop, Maurice de Sully. His parents were poor people in the country. As a student in Paris, it is told, he begged for his bread. Today is his great day.",
+    "know": "The work began about 1160 to 1163. How far the nave had come on this day is our guess. That Maurice begged as a student is an old story, not proved.",
+    "shows": [
+     {
+      "on": "Nineteen years ago the work began",
+      "look": [
+       -7,
+       0,
+       12
+      ],
+      "lens": 1.0
+     }
+    ],
+    "sure": "Documented building · Its state on this day estimated · Imagined people"
+   },
+   {
+    "id": "stone-drums",
+    "title": "Drum upon drum",
+    "at": [
+     -28.4,
+     -3.4
+    ],
+    "look": [
+     -24.4,
+     -7.2,
+     3.4
+    ],
+    "via": [],
+    "elements": [
+     "nave-rising",
+     "workers"
+    ],
+    "text": "Look at how a column grows. Drum upon drum: one round of stone is laid on the next, with a thin bed of mortar, and each is turned until it sits. Between the stones there is something new: staples of iron, set in lead. Nobody has put so much iron in a church before, and nobody will know until a fire lays it bare in 2019. Who pays for all this? The bishop, out of his own income. The king, nobles and merchants. And the farmers on the church’s land, who are not asked. Some churchmen are against it. One of them, Peter the Chanter, teaches that the money belongs to the poor. He says so openly, and he keeps his place in this very church. They argue, and they go on building.",
+    "know": "Iron from the 1160s was found after the fire of 2019. Peter the Chanter belonged to the chapter of this cathedral and wrote against costly building.",
+    "shows": [
+     {
+      "on": "Who pays for all",
+      "look": [
+       -34,
+       -19.6,
+       3
+      ],
+      "lens": 1.0
+     },
+     {
+      "on": "Drum upon drum",
+      "look": [
+       -24.4,
+       -7.2,
+       3
+      ],
+      "lens": 1.0
+     }
+    ],
+    "lens": 1.2,
+    "sure": "Documented methods · Reconstructed yard · Imagined masons"
+   },
+   {
+    "id": "altar-hallowed",
+    "title": "A great day",
+    "at": [
+     1.4,
+     1.1
+    ],
+    "look": [
+     30,
+     0,
+     9
+    ],
+    "via": [],
+    "elements": [
+     "choir",
+     "altar",
+     "clergy"
+    ],
+    "text": "You have come through the door in the boards, and into another world. The choir is finished. Today, in the week of Pentecost, the high altar is made holy. A cardinal has come from the pope to do it, together with bishop Maurice. The canons and their boys walk round the choir and sing. The way round is double, two rows of vaults, so that pilgrims can pass while the others pray. Think of the oldest mason here. He was a young man when they dug the first trench. Today, for the first time, he hears singing in the thing that he has made. This is one of the good mornings. In forty years other builders will come back and make the upper windows longer, because they want more light. This church never stops being changed.",
+    "know": "The date and the names of the cardinal, Henri de Château-Marçay, and the bishop are recorded. The procession and the old mason are ours. The upper windows were made longer from the 1220s on.",
+    "shows": [
+     {
+      "on": "The way round",
+      "look": [
+       14,
+       -11,
+       6
+      ],
+      "lens": 1.0
+     },
+     {
+      "on": "In forty years",
+      "look": [
+       26,
+       -6,
+       24
+      ],
+      "lens": 1.0
+     }
+    ],
+    "sure": "Documented day · Imagined procession and faces"
+   },
+   {
+    "id": "making-room",
+    "title": "What else ended that spring",
+    "at": [
+     -57,
+     1.2
+    ],
+    "look": [
+     -88,
+     0,
+     2.5
+    ],
+    "via": [],
+    "elements": [
+     "old-church",
+     "houses",
+     "leaving",
+     "workers"
+    ],
+    "text": "Now look west. Those walls are the old cathedral, Saint Stephen’s. Its stones go into the new one. And something else ends this spring. A few steps down the road the Jews of Paris have their synagogue. Their families lived here before this cathedral was begun. In April King Philip ordered them all to leave his lands by the end of June, and he keeps their houses. It is not the building that drives them out. It is the king. That is a wrong, and we do not want to walk past it. Sixteen years later some of them come back, and build a new life in the city. Their scholars, with their books, make Paris a great place of learning for the whole Jewish world.",
+    "know": "The order of 1182 and what became of the synagogue are recorded; it was given to the bishop in 1183 or before. The Jewish school of Paris was famous again by about 1200 to 1240. How much of Saint Stephen’s still stood is not known.",
+    "shows": [
+     {
+      "on": "And something else",
+      "look": [
+       -130,
+       0,
+       4
+      ],
+      "lens": 1.0
+     },
+     {
+      "on": "A few steps",
+      "look": [
+       -140,
+       8,
+       5
+      ],
+      "lens": 1.4
+     },
+     {
+      "on": "In April King Philip",
+      "look": [
+       -72.6,
+       5.2,
+       1.0
+      ],
+      "lens": 1.7
+     }
+    ],
+    "sure": "Documented order of the king · Estimated ruins of the old church"
+   },
+   {
+    "id": "first-two-lines",
+    "title": "One line, then two",
+    "at": [
+     13.4,
+     1.35
+    ],
+    "look": [
+     16.6,
+     0,
+     1.6
+    ],
+    "via": [
+     [
+      1.4,
+      1.1
+     ]
+    ],
+    "elements": [
+     "stalls-choir",
+     "clergy",
+     "voice-choir"
+    ],
+    "text": "Come back in, for the evening. Somewhere among these men sits a singer called Léonin. We know next to nothing about him. But in these years, and in this new building, he begins to write songs in two lines. One voice holds the old tune, very slowly. The other one moves above it, freely, like a bird over a roof. Why here? Perhaps the building had a part in it. A note stays in the air for seconds under a vault like this, and meets the next one. So the masons made something that they never planned: a place where a new kind of music could be heard. Half a century later people will still sing from his book. They will call it the great book. Nobody in this choir knows yet what has begun.",
+    "know": "Léonin’s name comes from one writer about a hundred years later. That the building shaped the music is an idea of today, not a report.",
+    "shows": [],
+    "sure": "Documented music · Its link to the building is an idea of today"
+   }
+  ],
+  "complete": [
+   {
+    "id": "why-begin",
+    "title": "Why begin it at all?",
+    "at": [
+     -100,
+     3
+    ],
+    "look": [
+     -62,
+     0,
+     24
+    ],
+    "via": [],
+    "elements": [
+     "facade",
+     "towers",
+     "square"
+    ],
+    "text": "This is Paris, on an island in the river Seine, on a June afternoon in 1258. The church in front of you is Notre-Dame, Our Lady: the church of the bishop, built for Mary, the mother of Jesus. It is the tallest thing that anyone here has ever seen. Paris is becoming the largest city in this part of Europe, and a bishop called Maurice, the son of poor country people, wanted a church to match. He began it about ninety-five years ago. He never saw this front. And on the other side, right now, somebody is starting again. So take one question with you on this walk. Why would anyone begin a thing that they will never see finished?",
+    "know": "The work began about 1160 to 1163. Bishop Maurice de Sully died in 1196. The north tower was finished about 1250. The month and the hour are our choice.",
+    "shows": [
+     {
+      "on": "He never saw this front",
+      "look": [
+       -62,
+       0,
+       40
+      ],
+      "lens": 1.0
+     }
+    ],
+    "sure": "Documented building · Chosen hour · Imagined people"
+   },
+   {
+    "id": "books-and-bread",
+    "title": "Bread, wine and books",
+    "at": [
+     -88.6,
+     14.2
+    ],
+    "look": [
+     -90.2,
+     18.6,
+     1.2
+    ],
+    "via": [],
+    "elements": [
+     "stalls",
+     "people"
+    ],
+    "text": "First, the good things. Warm bread, eggs, cheese from Brie, and books. That is no joke of ours: the tax lists of this century put the booksellers of the square next to the sellers of eggs. Students come from all over Europe to this city, and buy here. Every book is written by hand, on the skin of calves and sheep. Most students borrow one part at a time, and copy it at night. They also sing. One song from this Paris says that here, evening and morning, you find good bread and good clear wine, good meat and fish, and friends of every kind. In the middle of it a street seller calls: fresh strawberries! Eight hundred years later it still sounds like a good day.",
+    "know": "The sellers of the square are recorded, some in lists from later in the century. The song about the good life in Paris, evening and morning, stands in a songbook of about 1300. That it was already sung on this day is not known.",
+    "shows": [
+     {
+      "on": "Warm bread",
+      "look": [
+       -79.2,
+       18.4,
+       1.1
+      ],
+      "lens": 1.3
+     },
+     {
+      "on": "Every book is written",
+      "look": [
+       -91.6,
+       18.4,
+       1.0
+      ],
+      "lens": 2.0
+     }
+    ],
+    "sure": "Documented trades and song · Reconstructed square · Imagined people"
+   },
+   {
+    "id": "stone-kings",
+    "title": "Kings of stone",
+    "at": [
+     -76.4,
+     2.2
+    ],
+    "look": [
+     -66.6,
+     0,
+     7.6
+    ],
+    "via": [],
+    "elements": [
+     "portals",
+     "kings"
+    ],
+    "text": "Today we think of old churches as grey. This one is as bright as a book. Specks of the paint were found on the stones. Few people here can read words, but they can read this. Over the middle door the dead wake up, an angel weighs them, and the good are led away by the hand. Now look up, above the doors. There stand twenty-eight statues, kings carved in stone, each taller than two men. They are kings from the Bible, the forefathers of Mary and Jesus. But most people take them for the kings of France. Remember that mistake about the statues. In five hundred years, in a revolution, people will pull these stone kings down and knock their heads off, because they think they are looking at the kings of France.",
+    "know": "Paint is proved on the carvings of the doors. Which colour was where is our choice, and none of our figures copies a real one. The statues were taken down in 1793 and 1794.",
+    "shows": [
+     {
+      "on": "Over the middle door",
+      "look": [
+       -66.8,
+       0,
+       6.4
+      ],
+      "lens": 1.7
+     },
+     {
+      "on": "There stand twenty-eight",
+      "look": [
+       -67,
+       0,
+       18.6
+      ],
+      "lens": 1.5
+     }
+    ],
+    "sure": "Documented statues · Colours and faces are ours"
+   },
+   {
+    "id": "high-vault",
+    "title": "Thirty-three metres",
+    "at": [
+     -41.5,
+     0.4
+    ],
+    "look": [
+     4,
+     0,
+     17
+    ],
+    "via": [],
+    "elements": [
+     "nave",
+     "vaults",
+     "rushes"
+    ],
+    "text": "Come in, and let your eyes get used to it. There are no benches. People stand, walk about, meet friends, talk business. In churches of the time some even brought their dogs and hawks, and preachers complained about it. The stone roof over your head is thirty-three metres high. When it was closed, no church in France had one so high. Stone that high wants to push the walls apart, so the builders set arches outside, in the open air, to push back. They had no word for what they were doing. They tried, and looked, and tried again. A hundred years ago this was a street with houses. Now a baker’s child can stand where you stand, in more light and colour than any king had at home.",
+    "know": "The height is measured. Dogs and hawks in church are known from complaints in France and England, not from Notre-Dame itself. A street and an older church lay here before.",
+    "shows": [
+     {
+      "on": "The stone roof",
+      "look": [
+       -24,
+       0,
+       33
+      ],
+      "lens": 1.0
+     },
+     {
+      "on": "Stone that high",
+      "look": [
+       -30,
+       14,
+       20
+      ],
+      "lens": 1.0
+     }
+    ],
+    "sure": "Measured height · Reconstructed inside · Imagined visitors"
+   },
+   {
+    "id": "stone-screen",
+    "title": "A picture book of stone",
+    "at": [
+     1.6,
+     2.4
+    ],
+    "look": [
+     8.4,
+     0,
+     2.8
+    ],
+    "via": [],
+    "elements": [
+     "screen",
+     "chapel-altars"
+    ],
+    "text": "A wall cuts the church in two. On this side are the people. Behind it the canons, the priests of the cathedral, sing day and night. It is covered with small painted statues that tell the last days of Jesus: a supper, a betrayal, a mother at the foot of the cross. About 1700 a king wanted a modern choir, and this wall was broken up. But nobody threw the statues away. The canons laid the pieces in the earth, close together, just here, under the floor. In 2022, after the great fire, workers lifted the paving where you stand. A hand’s width down lay the carved faces and folded robes, and the blue and the red were still on them.",
+    "know": "Built about 1230. The ministry of culture describes the find: carved faces, hands, clothes and leaves, still painted. The order of the scenes here is ours. That the pieces were buried with care is how the diggers explain the pit.",
+    "shows": [
+     {
+      "on": "It is covered with",
+      "look": [
+       8,
+       -3.4,
+       3.5
+      ],
+      "lens": 2.0
+     },
+     {
+      "on": "The canons laid",
+      "look": [
+       4.2,
+       0.6,
+       0.0
+      ],
+      "lens": 1.2
+     },
+     {
+      "on": "A hand’s width",
+      "look": [
+       4.2,
+       0.6,
+       0.0
+      ],
+      "lens": 1.5
+     }
+    ],
+    "sure": "Real pieces found in 2022 · The order of the scenes is ours"
+   },
+   {
+    "id": "four-voices",
+    "title": "Four voices",
+    "at": [
+     13.4,
+     1.35
+    ],
+    "look": [
+     16.6,
+     0,
+     1.6
+    ],
+    "via": [
+     [
+      11.6,
+      0.4
+     ]
+    ],
+    "elements": [
+     "stalls-choir",
+     "clergy",
+     "voice-choir"
+    ],
+    "text": "Listen. Most church song in Europe is one line, sung together. Singers have long known how to add a second voice. Here they go further. One group holds a long note, and above it another voice begins to dance. A student from England has left us two names: Léonin, who made a great book of such songs, and Pérotin, who made them bolder. For Christmas 1198, it seems, Pérotin wrote for four voices. To write it, they needed signs for how long a note lasts. Every orchestra that plays from a page still uses that idea. A handful of singers gave us this, just to hear what would happen.",
+    "know": "The oldest piece in two voices found so far was written down about the year 900. Both names come from one writer, whom we call Anonymous IV, late in the 13th century. The link to Christmas 1198 is likely, not proved. What you hear is ours, made in that manner.",
+    "shows": [
+     {
+      "on": "One group holds",
+      "look": [
+       16.4,
+       0,
+       1.7
+      ],
+      "lens": 1.6
+     },
+     {
+      "on": "Listen",
+      "look": [
+       20,
+       -4.5,
+       1.8
+      ],
+      "lens": 1.0
+     }
+    ],
+    "sure": "Documented music · Newly made sound · Imagined singers"
+   },
+   {
+    "id": "theophilus-paper",
+    "title": "The man who got his name back",
+    "at": [
+     -1.6,
+     33.4
+    ],
+    "look": [
+     0,
+     25.6,
+     7.6
+    ],
+    "via": [
+     [
+      11.6,
+      0.4
+     ],
+     [
+      0,
+      0.9
+     ]
+    ],
+    "elements": [
+     "rose-north",
+     "cloister"
+    ],
+    "text": "We are outside again, on the north side. This front is about ten years old, the work of master Jean de Chelles. In the middle of the door stands a statue of Mary. Above her, in small figures of stone, runs a story that everybody loves. A good man called Theophilus loses his post by a lie. He is so bitter that he signs a paper with the devil to get it back. Then he is ashamed, and cannot undo it. So Mary goes to the devil herself, and takes the paper out of his hand. In these years the poet Rutebeuf makes a play of it, here in Paris. He was a poor man, always cold, and he wrote one of the saddest lines in French: what has become of my friends? Perhaps that is why he liked a story in which somebody comes back for you.",
+    "know": "Rutebeuf’s play is from about 1261. The figures here are ours. The statue of Mary on the real door is one of very few large ones that were left in place in the Revolution.",
+    "shows": [
+     {
+      "on": "In the middle of the door",
+      "look": [
+       0,
+       25.4,
+       3.0
+      ],
+      "lens": 1.8
+     },
+     {
+      "on": "A good man called",
+      "look": [
+       0,
+       25.4,
+       7.6
+      ],
+      "lens": 2.2
+     }
+    ],
+    "sure": "Documented carving and play · Our own figures"
+   },
+   {
+    "id": "broken-door",
+    "title": "The door that a queen broke",
+    "at": [
+     -16.5,
+     31.6
+    ],
+    "look": [
+     -27.6,
+     37.2,
+     1.9
+    ],
+    "via": [],
+    "elements": [
+     "cloister",
+     "houses"
+    ],
+    "text": "This is the canons’ own quarter. They own whole villages, with the people on them. Seven years ago the farmers of Orly and Châtenay said no to a new demand, and the canons locked them up. The king was away, and his mother, Blanche of Castile, ruled. She asked the canons to let them go. They refused. So she came with her guards, and, the story says, struck the first blow at the door with her stick. The men and women came out. They save, coin by coin. In five years the people of Orly will buy their freedom. More than two thousand people do it.",
+    "know": "It was in 1251. The scene at the door was probably made more dramatic by the writer, who did not love the canons. Orly became free in May 1263; 2,033 people were freed between 1242 and 1323. The money went to the church, and could be used for building. Nobody can follow it to one stone.",
+    "shows": [
+     {
+      "on": "Seven years ago",
+      "look": [
+       -30.4,
+       35,
+       1.5
+      ],
+      "lens": 1.5
+     },
+     {
+      "on": "So she came",
+      "look": [
+       -28,
+       37.7,
+       1.9
+      ],
+      "lens": 2.2
+     }
+    ],
+    "sure": "Documented quarrel · The scene at the door is one writer’s story"
+   },
+   {
+    "id": "first-stone",
+    "title": "The first stone, last February",
+    "at": [
+     -0.4,
+     -32.6
+    ],
+    "look": [
+     4.6,
+     -27.3,
+     1.5
+    ],
+    "via": [
+     [
+      -1,
+      24.6
+     ]
+    ],
+    "elements": [
+     "inscription",
+     "south-front",
+     "scaffold",
+     "workers"
+    ],
+    "text": "Now the south side, and the reason why we came in this year. In front of the old wall a new one is growing. Go close, and find the row of raised letters. It says that this was begun in the year 1257, in February, on the second day before the Ides, in honour of the mother of Christ, while master Jean, the stonemason of Chelles, was living. Their year changed at Easter, so for us that was the twelfth of February 1258, a Tuesday, four months ago. Bishops and kings have their names on many walls. Here a man who worked with his hands has his, in letters almost eight metres long. But it is a strange way to say who made it. While he was living. Keep those four words. We will need them.",
+    "know": "The inscription still runs along the foot of this front. Whether it was already in place in June, and how high the wall stood, is not known.",
+    "shows": [
+     {
+      "on": "Go close",
+      "look": [
+       5.6,
+       -27.3,
+       1.55
+      ],
+      "lens": 2.6
+     },
+     {
+      "on": "In front of the old",
+      "look": [
+       7.4,
+       -27,
+       3.5
+      ],
+      "lens": 1.0
+     }
+    ],
+    "sure": "Real words, still there · Estimated height of the wall"
+   },
+   {
+    "id": "drawn-window",
+    "title": "A window lies on the floor",
+    "at": [
+     -30.2,
+     -40.2
+    ],
+    "look": [
+     -28.0,
+     -42.0,
+     0.2
+    ],
+    "via": [],
+    "elements": [
+     "lodge",
+     "lodge-work",
+     "tracing",
+     "workers"
+    ],
+    "text": "This is the lodge, the workshop of the masons. In the plaster at your feet somebody has scratched half a rose, with a compass as long as a man. That is how you build a window that no one has ever seen. You draw it, and from the drawing you cut moulds of thin board. They hang on the wall. Each stonecutter puts a mould on his block, and cuts along it. So a hundred people make pieces that fit, high up, to the width of a finger. Look at the leaves on that capital. Real leaves, from real hedges: oak, ivy, hawthorn. It will stand so high that nobody can see from below how good it is. He carves it well all the same. And beside him stands a boy who will learn here for six years, and then he will know it too.",
+    "know": "A lodge at Notre-Dame is named in old papers. The tracing floor is our addition, after floors that survive at other cathedrals. The six years are in the book of trades of about 1268.",
+    "shows": [
+     {
+      "on": "They hang on the wall",
+      "look": [
+       -34,
+       -44.6,
+       2
+      ],
+      "lens": 1.2
+     },
+     {
+      "on": "Look at the leaves",
+      "look": [
+       -31.5,
+       -41.5,
+       1.0
+      ],
+      "lens": 1.8
+     },
+     {
+      "on": "And beside him",
+      "look": [
+       -33.8,
+       -41,
+       1.1
+      ],
+      "lens": 1.4
+     }
+    ],
+    "sure": "Documented lodge · Imagined tracing floor"
+   },
+   {
+    "id": "walking-wheel",
+    "title": "Walking to the top",
+    "at": [
+     -18.8,
+     -26.9
+    ],
+    "look": [
+     -13.2,
+     -30.2,
+     3
+    ],
+    "via": [
+     [
+      -23.7,
+      -35.7
+     ]
+    ],
+    "elements": [
+     "crane",
+     "yard",
+     "workers"
+    ],
+    "text": "Two men are walking, and they will not get anywhere all day. As they walk, the wheel turns, and the rope winds up, and a block as heavy as a cow goes up like a basket of apples. Behind the crane they beat the mortar: burnt lime, sand and water. Women work on such sites too. In forty years the tax lists of Paris will name two women who are masons, a tiler, and a plasterer. In winter the walls are covered with straw and dung against the frost, and most of the workers are sent home until spring. On Saturdays they stop in the afternoon, when the bell of Notre-Dame rings.",
+    "know": "Cranes with treadwheels are drawn in books of the 13th century. None is recorded by name at this church. The women masons stand in the tax lists of 1296 and 1313; that women worked here is likely, not recorded. The Saturday rule is in the book of trades.",
+    "shows": [
+     {
+      "on": "Two men are walking",
+      "look": [
+       -14,
+       -30.6,
+       2
+      ],
+      "lens": 1.6
+     },
+     {
+      "on": "Behind the crane",
+      "look": [
+       -3.4,
+       -38.4,
+       0.5
+      ],
+      "lens": 1.5
+     }
+    ],
+    "sure": "Known kind of crane · Its place here is imagined"
+   },
+   {
+    "id": "stone-boats",
+    "title": "The mountain comes by boat",
+    "at": [
+     -22.6,
+     -66.4
+    ],
+    "look": [
+     -26,
+     -79,
+     -4
+    ],
+    "via": [
+     [
+      -22.8,
+      -30
+     ],
+     [
+      -21.8,
+      -50.4
+     ],
+     [
+      -20.3,
+      -53.9
+     ],
+     [
+      -23.4,
+      -60
+     ]
+    ],
+    "elements": [
+     "boats",
+     "river",
+     "small-bridge"
+    ],
+    "text": "Every stone of this church was once under a hill. Paris stands on good limestone, and the old quarries are close, most of them on that bank over there. A stone that travels by cart costs more with every hour. A stone that travels by water costs almost nothing. So the boats come in here, at the foot of the yard, with stone, oak, sand and hay, and the river smells of tar and wet rope. The carriers take over. We know the names of kings, bishops and four or five master masons. Of the thousands who carried, we do not know one. But we know what they made. Everything you have seen today went over somebody’s shoulder, on this path.",
+    "know": "Quarries on the left bank are named in the records. Some vault stones seem to have come down river from the Vexin. This landing place is ours.",
+    "shows": [
+     {
+      "on": "So the boats",
+      "look": [
+       -9.5,
+       -80,
+       -4
+      ],
+      "lens": 1.3
+     },
+     {
+      "on": "Of the thousands",
+      "look": [
+       -23.4,
+       -60,
+       0
+      ],
+      "lens": 1.2
+     }
+    ],
+    "sure": "Documented quarries · Imagined landing place and boats"
+   },
+   {
+    "id": "open-hospital",
+    "title": "The house with an open door",
+    "at": [
+     -67.5,
+     -46.5
+    ],
+    "look": [
+     -79,
+     -49,
+     2.6
+    ],
+    "via": [],
+    "elements": [
+     "hospital",
+     "people"
+    ],
+    "text": "Enjoy the sun. This year it is rare. All over western Europe people write of cold and rain. On the other side of the earth a volcano called Samalas blew up last year, and its dust hangs over the whole world. Where people were hungry before, it gets harder. And whoever has nothing can come here. These long halls are the Hôtel-Dieu, the house of God. The sick and the poor may come in, and women about to have a child. The sisters wash the sheets in the river. This hospital has cared for people beside this church for more than a thousand years. It is still open.",
+    "know": "The eruption is dated to 1257, and the bad weather of 1258 is well recorded. A study of 2017 finds that it made hunger worse where it had already begun, and did not start it. Only people with leprosy were sent on, to houses of their own. The hospital moved to the other side of the square in the 1870s.",
+    "shows": [
+     {
+      "on": "On the other side",
+      "look": [
+       -80,
+       -120,
+       16
+      ],
+      "lens": 1.0
+     },
+     {
+      "on": "And whoever has nothing",
+      "look": [
+       -77,
+       -50.4,
+       1.2
+      ],
+      "lens": 1.5
+     },
+     {
+      "on": "These long halls",
+      "look": [
+       -79,
+       -47,
+       5
+      ],
+      "lens": 1.0
+     }
+    ],
+    "sure": "Documented hospital and weather · Reconstructed halls"
+   },
+   {
+    "id": "while-living",
+    "title": "While he was living",
+    "at": [
+     -45.5,
+     -35.5
+    ],
+    "look": [
+     -8,
+     -12,
+     33
+    ],
+    "via": [],
+    "elements": [
+     "flyers",
+     "spire",
+     "roofs",
+     "transept"
+    ],
+    "text": "From here you see all of it: the arches that hold up the vault, the small spire with its bells, and at the end the wall that has just begun. Master Jean will not finish it. He dies soon, perhaps this very year. Another mason, Pierre de Montreuil, takes over. He makes a great rose of glass, and it could have been his alone. But he leaves these words for the other man: begun while master Jean was living. So here is a first answer to our question. Why begin a thing that you will never see finished? Because somebody will go on with it, and will remember you. None of those who began this church saw it done. They built it all the same, a little better every year, for people they would never meet. That is you.",
+    "know": "Jean de Chelles died about 1258; some writers say 1265. That Pierre de Montreuil had the words carved is the usual reading, not a report.",
+    "shows": [
+     {
+      "on": "From here you see",
+      "look": [
+       2,
+       -27,
+       4
+      ],
+      "lens": 1.6
+     }
+    ],
+    "sure": "Real words · Who had them carved is an old reading"
+   }
+  ],
+  "mother": [
+   {
+    "id": "mother-arrives",
+    "title": "An old woman comes to church",
+    "at": [
+     -100,
+     3
+    ],
+    "look": [
+     -62,
+     0,
+     24
+    ],
+    "via": [],
+    "elements": [
+     "facade",
+     "towers",
+     "square"
+    ],
+    "text": "This is Notre-Dame in Paris, on the seventh of November 1455. A war of a hundred years is just over. An old woman from the country crosses this square, with two of her sons and friends who have come all the way from Orléans. Her name is Isabelle. She had a daughter, Jeanne, who grew up in the fields. At seventeen the girl put on armour and led the soldiers of France. We call her Joan of Arc. At nineteen she was burned alive, after a trial run by her enemies. That was twenty-four years ago. The judges wrote that she was a liar and a heretic. Her mother has never accepted it. Today she has come to say so, in the greatest church of the kingdom.",
+    "know": "The day, the place and the family are recorded. Joan of Arc died on 30 May 1431. Her age is about right; she did not know it exactly herself. The weather is our choice.",
+    "shows": [
+     {
+      "on": "Today she has come",
+      "look": [
+       -62,
+       0,
+       3
+      ],
+      "lens": 1.3
+     }
+    ],
+    "sure": "Documented day and family · Imagined faces"
+   },
+   {
+    "id": "i-had-a-daughter",
+    "title": "“I had a daughter”",
+    "at": [
+     -7.9,
+     -2.7
+    ],
+    "look": [
+     -4.0,
+     0.1,
+     1.2
+    ],
+    "via": [
+     [
+      -20,
+      -0.1
+     ],
+     [
+      -9.8,
+      -0.1
+     ]
+    ],
+    "elements": [
+     "isabelle",
+     "judges",
+     "nave"
+    ],
+    "text": "Here, before three bishops, she goes down on her knees. She holds a letter from the pope, who has allowed the case to be opened again. She weeps, but she speaks. I had a daughter, she says, born in a true marriage. She grew up among the fields and the animals. I had her baptised, and I taught her to honour God. She never thought or did anything against the faith. And yet they took her, and burned her, without helping her in anything. She does not ask for money. She does not ask for revenge. She asks for the truth about her child. It took courage. The men who had judged Jeanne were powerful men of the church and of this very university. And Isabelle, as far as we know, could not even write her name.",
+    "know": "Her words are shortened from the petition, which lawyers wrote down in Latin. That she could not write is likely, but not recorded. The faces of the bishops, and that they stood, are ours.",
+    "shows": [
+     {
+      "on": "She holds a letter",
+      "look": [
+       -4.7,
+       0.05,
+       1.0
+      ],
+      "lens": 2.0
+     },
+     {
+      "on": "She asks for the truth",
+      "look": [
+       -1.7,
+       0,
+       1.5
+      ],
+      "lens": 1.4
+     }
+    ],
+    "sure": "Her words, shortened from the record · Imagined faces"
+   },
+   {
+    "id": "one-great-cry",
+    "title": "One great cry",
+    "at": [
+     -9.2,
+     0.3
+    ],
+    "look": [
+     -13.6,
+     0.75,
+     1.5
+    ],
+    "via": [],
+    "elements": [
+     "isabelle",
+     "crowd",
+     "nave"
+    ],
+    "text": "And then something happens that nobody had planned. The people standing here, in this nave, begin to speak with her. First a few, then many, all aloud. A writer says that at last it seemed as if one great cry for justice broke from the crowd. The bishops are shaken. They lead her aside, into the sacristy, where it is quiet, and speak with her. They warn her too: it may go against you, and it will be long. She stays with it. More than a hundred people are asked. Farmers who had played with Jeanne as children, soldiers who had slept beside her in the straw, women who had made beds with her. They say what they saw: a good girl. She liked to spin. She gave her bed to the poor.",
+    "know": "The crowd and the room at the side are in the reports of the day. About 115 witnesses were heard in 1455 and 1456, at Domrémy, Orléans, Paris and Rouen. Where each person stood is ours.",
+    "shows": [
+     {
+      "on": "First a few",
+      "look": [
+       -13.4,
+       -2.8,
+       1.5
+      ],
+      "lens": 1.4
+     },
+     {
+      "on": "They lead her aside",
+      "look": [
+       -4.8,
+       0,
+       1.1
+      ],
+      "lens": 1.2
+     }
+    ],
+    "sure": "Documented crowd and cry · Where each person stood is imagined"
+   },
+   {
+    "id": "villon-mother",
+    "title": "Another mother, another candle",
+    "at": [
+     -20.5,
+     -13.2
+    ],
+    "look": [
+     -17.6,
+     -17.2,
+     1.5
+    ],
+    "via": [
+     [
+      -9.8,
+      -0.1
+     ],
+     [
+      -19,
+      -0.2
+     ]
+    ],
+    "elements": [
+     "chapel-altars",
+     "candle-woman"
+    ],
+    "text": "Now leave Isabelle for a moment. In the same city lives another mother with a child in trouble. We know her only from a poem. Her son is a young man of the university, called François Villon. This summer he killed a priest in a street fight, and ran away. He will become a great poet. He once wrote a prayer for her, in her own voice, to Our Lady. I am a woman, poor and old, it says. I never read a letter. In my church I see a painted heaven, with harps and lutes, and a hell, where the damned are boiled. One gives me fear, the other joy. And her son, who had given her so much grief, found the words that she could not write.",
+    "know": "Villon killed Philippe Sermoise on 5 June 1455 and was pardoned in January 1456. The poem is in his Testament, of about 1461. Which church she went to is not known; she probably had her own parish. The woman you see is ours.",
+    "shows": [
+     {
+      "on": "I am a woman",
+      "look": [
+       -18.2,
+       -16.2,
+       1.1
+      ],
+      "lens": 1.8
+     }
+    ],
+    "sure": "Real poem · Imagined woman and place"
+   },
+   {
+    "id": "judgment",
+    "title": "She lived to see it",
+    "at": [
+     -60,
+     1.4
+    ],
+    "look": [
+     -100,
+     0,
+     3
+    ],
+    "via": [
+     [
+      -41.5,
+      0.4
+     ]
+    ],
+    "elements": [
+     "facade",
+     "square",
+     "crowd"
+    ],
+    "text": "Eight months later, on the seventh of July 1456, the judges read out their answer in Rouen, the town where Jeanne had died. The first trial was full of lies, they said, and it counts for nothing. Its false charges were torn up, there and then. The next day they went to the place of the fire, and set up a cross. Isabelle lived two more years, in a house in Orléans. The city paid for it, and looked after her until the end. Most of the people we meet in this church began a thing that they never saw finished. Isabelle did see it. She walked in through this door as the mother of a heretic. She walked out as Isabelle, who had a daughter, and was believed.",
+    "know": "The judgment and the cross are recorded. Isabelle died on 28 November 1458. The church made Joan of Arc a saint in 1920, in a ceremony in Rome; a statue of her stands in Notre-Dame today.",
+    "shows": [
+     {
+      "on": "She walked in",
+      "look": [
+       -62,
+       0,
+       3
+      ],
+      "lens": 1.0
+     }
+    ],
+    "sure": "Documented judgment · Imagined faces"
+   }
+  ],
+  "fire": [
+   {
+    "id": "burning-roof",
+    "title": "Monday evening",
+    "at": [
+     -59,
+     -119.5
+    ],
+    "look": [
+     -22,
+     0,
+     38
+    ],
+    "via": [],
+    "elements": [
+     "towers",
+     "burning",
+     "watchers",
+     "river"
+    ],
+    "text": "This is Notre-Dame in Paris, on the fifteenth of April 2019, a little before nine in the evening. You are standing across the river, among the people who have come to look. Two hours ago somebody saw smoke. Under the lead roof there was a forest of oak: more than a thousand beams, put up by carpenters in the 1200s. It burned like a forest. Ten minutes before eight the spire broke, and fell through the vault. People came running from the whole city. Some cry. Some pray, and some never pray, and stand beside them. Nobody here built this church, and nobody here owns it. They find out tonight that it is theirs. About four hundred firefighters are at work. Look at the two towers. If they fall, everything falls.",
+    "know": "The hours are from the reports. The cause of the fire has not been found; an accident is thought most likely. What people felt is taken from what many of them said that night.",
+    "shows": [
+     {
+      "on": "Two hours ago",
+      "look": [
+       -14,
+       0,
+       42
+      ],
+      "lens": 1.2
+     },
+     {
+      "on": "People came running",
+      "look": [
+       -66,
+       -119,
+       1.0
+      ],
+      "lens": 1.0
+     },
+     {
+      "on": "Look at the two",
+      "look": [
+       -60,
+       0,
+       56
+      ],
+      "lens": 1.3
+     }
+    ],
+    "sure": "Documented fire · Estimated flames · Imagined watchers"
+   },
+   {
+    "id": "hand-chain",
+    "title": "Hand to hand",
+    "at": [
+     -78.5,
+     4.2
+    ],
+    "look": [
+     -68,
+     0,
+     2.2
+    ],
+    "via": [],
+    "elements": [
+     "portals",
+     "helpers",
+     "rescuers",
+     "burning"
+    ],
+    "text": "While the roof burns, people are going in. Firefighters, guards, people who work for the city, and a priest who serves with the fire brigade. Water runs down the walls, and hot lead drips from the vault. They make a chain, and pass things out from hand to hand. A circle of rushes that kings believed to be the crown of thorns. A linen shirt that is said to have belonged to Saint Louis, the king who ruled in 1258. Candlesticks, books, paintings. A few days before, sixteen copper statues had been lifted off the spire by a crane, for cleaning. So they were not there when it fell. The great organ, with its eight thousand pipes, gets dust and water, but no fire.",
+    "know": "The chain and what was saved are in the reports. The crown came to Paris in 1239, and Saint Louis carried it barefoot. That it is older than the Middle Ages is a matter of faith. People in our picture are nobody’s portrait.",
+    "shows": [
+     {
+      "on": "They make a chain",
+      "look": [
+       -72.4,
+       0.6,
+       1.3
+      ],
+      "lens": 1.4
+     }
+    ],
+    "sure": "Documented rescue · Imagined faces"
+   },
+   {
+    "id": "north-tower",
+    "title": "The north tower",
+    "at": [
+     -90,
+     21
+    ],
+    "look": [
+     -62,
+     13.4,
+     50
+    ],
+    "via": [],
+    "elements": [
+     "towers",
+     "burning",
+     "helpers",
+     "rescuers"
+    ],
+    "text": "Now look up at the tower on the left. Behind those openings hang eight bells, in a frame of wood. The fire has reached the frame. The generals fear that if it burns through, the bells will fall and break the tower. Then the other tower could go too, and the front. They ask for people who will go up. One group says no, because there may be no way back, and nobody can blame them. Another group says yes. About twenty climb the narrow stair, in the dark, and drag their hoses behind them. Parts of a wall and of the floor are burning. A step cracks, and one of them almost falls through. They reach the height of the bells, and stand there, with the fire in front and nothing behind, and they do not move. By a quarter to ten the flames begin to sink. Before morning the fire is out. Nobody has died.",
+    "know": "The number and the climb are from newspapers that spoke with the crew. One firefighter and two police officers were hurt.",
+    "shows": [
+     {
+      "on": "Behind those openings",
+      "look": [
+       -62,
+       13.4,
+       56
+      ],
+      "lens": 1.7
+     },
+     {
+      "on": "They reach the height",
+      "look": [
+       -62,
+       13.4,
+       50
+      ],
+      "lens": 1.6
+     }
+    ],
+    "sure": "Documented climb · Reported by those who were there"
+   },
+   {
+    "id": "river-song",
+    "title": "A song by the river",
+    "at": [
+     -66,
+     -122.5
+    ],
+    "look": [
+     -30,
+     0,
+     30
+    ],
+    "via": [
+     [
+      -56,
+      -64
+     ],
+     [
+      -63.5,
+      -118
+     ]
+    ],
+    "elements": [
+     "watchers",
+     "burning",
+     "river"
+    ],
+    "text": "And here is the thing that many remember best. We are back among the people by the river. Some young ones kneel down on the stones. One begins to sing, very softly, an old song to Mary. The others join in. Then strangers join in. They sing for hours, while the sparks go up. They cannot hold a hose. They cannot save a beam. They do what people have done at this place since 1182. A note goes up, and another voice joins it. The night goes by. In the morning somebody opens the great door and looks in. There is a hill of black beams on the floor, and a hole full of sky. And behind it, at the far end, the golden cross is still standing in the light.",
+    "know": "The singing was filmed by many people. It was heard on several bridges and banks; this spot is our choice. We made the soft voices you hear with a computer; they follow the old melody of the Ave Maria, which is centuries old.",
+    "shows": [
+     {
+      "on": "Some young ones",
+      "look": [
+       -63.2,
+       -119.6,
+       -0.1
+      ],
+      "lens": 1.3
+     },
+     {
+      "on": "There is a hill",
+      "look": [
+       -60,
+       0,
+       5
+      ],
+      "lens": 1.0
+     }
+    ],
+    "sure": "Documented singing · Imagined faces · Newly made voices"
+   }
+  ],
+  "after": [
+   {
+    "id": "five-years",
+    "title": "Five years",
+    "at": [
+     -100,
+     3
+    ],
+    "look": [
+     -62,
+     0,
+     24
+    ],
+    "via": [],
+    "elements": [
+     "facade",
+     "towers",
+     "today"
+    ],
+    "text": "This is Notre-Dame in Paris, today. On the evening of the fifteenth of April 2019 its roof burned, and the spire fell. The president said: we will build it up again in five years. Many said that it could not be done. It took five years and eight months. Three hundred and forty thousand people from a hundred and fifty countries gave money, most of them a little. About two thousand people worked on it, masons, carpenters, roofers, painters, organ builders, and the people who drove a crane taller than the towers. Come and see what they did, and what they found.",
+    "know": "Numbers as published for the opening on 7 and 8 December 2024.",
+    "shows": [
+     {
+      "on": "On the evening",
+      "look": [
+       0,
+       0,
+       50
+      ],
+      "lens": 1.0
+     }
+    ],
+    "sure": "Documented numbers · The church as it stands"
+   },
+   {
+    "id": "buried-heads",
+    "title": "The stone heads under the bank",
+    "at": [
+     -87,
+     8.5
+    ],
+    "look": [
+     -67,
+     1.5,
+     18.6
+    ],
+    "via": [],
+    "elements": [
+     "kings",
+     "portals"
+    ],
+    "text": "Do you see the row of statues over the doors, the twenty-eight kings of stone? They are not the first ones. In the Revolution, in 1793, people thought that the old statues were kings of France, and had them pulled down. The heads of the statues were knocked off, and the stone was sold for building. They were in fact kings from the Bible. For almost two hundred years nobody knew where the old heads were. Then, in 1977, workers repaired a bank in another part of the city. Under its yard lay pieces of Notre-Dame, and among them twenty-one of the stone heads. Somebody had laid them there. A man who could not save the statues had, it seems, saved what he could. You can meet them today in the Cluny museum. Open the mark, and look one of them in the face.",
+    "know": "The heads were found in the rue de la Chaussée-d’Antin. Who put them there, and why, is told in several ways and not proved.",
+    "shows": [
+     {
+      "on": "Do you see the row",
+      "look": [
+       -67,
+       0,
+       18.6
+      ],
+      "lens": 2.0
+     }
+    ],
+    "sure": "Real heads, found in 1977 · Our own copies in their style"
+   },
+   {
+    "id": "white-stone",
+    "title": "White again",
+    "at": [
+     -41.5,
+     0.4
+    ],
+    "look": [
+     0,
+     0,
+     18
+    ],
+    "via": [
+     [
+      -76.4,
+      2.2
+     ]
+    ],
+    "elements": [
+     "nave",
+     "vaults",
+     "glass"
+    ],
+    "text": "Eight hundred years of candles, breath and dust had made these walls dark. Then the fire covered them with lead. So they were cleaned, every hand’s breadth. Nobody alive had seen the stone so pale. In three places the vault had fallen in. Stonecutters built it again, rib by rib, over arches of wood, as in 1200. And for the roof they chose oaks from all over France, and shaped the beams with axes. Why with axes? Because the first carpenters did, and because a beam that is cut along its own grain is stronger. They had to learn it from the marks on the burned wood. So the old carpenters were the teachers after all, eight hundred years later. If you look up now, nearly everything over your head was made by hand, twice.",
+    "know": "About 1,500 to 2,000 oaks were used, by different counts. We leave out the new altar, the chairs and the works of living artists.",
+    "shows": [
+     {
+      "on": "In three places",
+      "look": [
+       0,
+       0,
+       33
+      ],
+      "lens": 1.0
+     }
+    ],
+    "sure": "The church as it stands · Works of living artists left out"
+   },
+   {
+    "id": "carpenter-wedding",
+    "title": "A wedding",
+    "at": [
+     -79.5,
+     -3.6
+    ],
+    "look": [
+     -68,
+     0,
+     2.6
+    ],
+    "via": [],
+    "elements": [
+     "wedding",
+     "facade",
+     "portals"
+    ],
+    "text": "One more thing happened at this door. On the twenty-fifth of October 2025 a young carpenter came here in his best clothes. He had been one of those who shaped the new beams with an axe. Now he was to marry the woman he loved, under the roof that he had helped to make. There had been no wedding in this cathedral for thirty years. When the two came out, his friends from the workshop stood on both sides, and held up their axes to make a roof of their own. In the Middle Ages people married in front of the church door, where everyone could see it, with a ring that went from finger to finger. So perhaps this is the oldest sight on this square: two people at a door, and their friends shouting.",
+    "know": "The wedding was reported by newspapers and agencies. We do not show the couple’s real faces, and we leave out their names. The custom of marrying at the church door is known from service books of the time.",
+    "shows": [
+     {
+      "on": "When the two came",
+      "look": [
+       -71.6,
+       0,
+       1.4
+      ],
+      "lens": 1.6
+     }
+    ],
+    "sure": "Documented wedding · Imagined faces"
+   },
+   {
+    "id": "rooster-names",
+    "title": "The names in the rooster",
+    "at": [
+     -0.4,
+     -33.4
+    ],
+    "look": [
+     4.6,
+     -27.3,
+     1.5
+    ],
+    "via": [
+     [
+      -78,
+      -15
+     ],
+     [
+      -65,
+      -22.5
+     ]
+    ],
+    "elements": [
+     "inscription",
+     "rose-south",
+     "spire"
+    ],
+    "text": "Here are the letters, low on the wall. More than seven hundred and sixty years of rain, and you can still read them: begun while master Jean, the stonemason of Chelles, was living. He was one man with a name, among thousands without. Now look up, all the way to the top of the new spire. There sits a golden rooster. Inside it lies a sheet with the names of about two thousand people of our own time, who worked for this church or gave to it. So, why begin a thing that you will never see finished? You have met many people here, and each had a reason of their own. If you could bring one of them back, to see the church tonight, who would it be? And where would you take them first?",
+    "know": "The inscription is still there, behind a fence. The sheet of names was put into the rooster in December 2023, with three relics, while the work was still going on. We do not know who is on it and who is missing. Our rooster is a plain old kind, not a copy.",
+    "shows": [
+     {
+      "on": "Here are the letters",
+      "look": [
+       5.6,
+       -27.3,
+       1.55
+      ],
+      "lens": 2.6
+     },
+     {
+      "on": "Now look up",
+      "look": [
+       0,
+       0,
+       98.4
+      ],
+      "lens": 1,
+      "from": [
+       -5.2,
+       -6.6,
+       97.5
+      ],
+      "by": [
+       [
+        -15,
+        -36,
+        88
+       ],
+       [
+        -12,
+        -66,
+        42
+       ],
+       [
+        -5,
+        -47,
+        11
+       ]
+      ],
+      "secs": 15,
+      "offer": "Follow the names up"
+     }
+    ],
+    "sure": "Real inscription and list of names · Our own rooster"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "mcid",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Mapping Gothic / Media Center for Art History, Columbia University, “Paris, Cathédrale Notre-Dame”",
+   "url": "https://mcid.mcah.columbia.edu/node/64284",
+   "note": "The order of the work from about 1160 to the 14th century, with the masters of the transept."
+  },
+  {
+   "id": "paving-1186",
+   "tier": "reference",
+   "opened": "excerpt",
+   "cite": "Colin Jones on Paris under Philip Augustus (teaching text, Indiana University)",
+   "url": "https://paris10.sitehost.iu.edu/ParisOSS/Day_1_Early_Paris/Medieval/Jones_Paris_Philip_Auguste.html",
+   "note": "The paving of the first streets of Paris from about 1186."
+  },
+  {
+   "id": "aubert",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Marcel Aubert, La cathédrale Notre-Dame de Paris, Paris (public domain)",
+   "url": "https://archive.org/download/lacathdraleno00aube/lacathdraleno00aube.pdf",
+   "note": "The first stone of the south front on 12 February 1258, the lodge of the masons, the choir, its altar and its screen."
+  },
+  {
+   "id": "wiki-fr",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Wikipédia, “Cathédrale Notre-Dame de Paris” (in French)",
+   "url": "https://fr.wikipedia.org/wiki/Cath%C3%A9drale_Notre-Dame_de_Paris",
+   "note": "Measures of each part, the bells, the portals and the later repairs."
+  },
+  {
+   "id": "wiki-en",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Wikipedia, “Notre-Dame de Paris”",
+   "url": "https://en.wikipedia.org/wiki/Notre-Dame_de_Paris",
+   "note": "Overview of the building and its repairs."
+  },
+  {
+   "id": "nd-portals",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Notre-Dame de Paris, official site: the west front and its portals",
+   "url": "https://www.notredamedeparis.fr/en/?p=3428",
+   "note": "The three doors, the gallery of kings and the rose."
+  },
+  {
+   "id": "nd-neighbourhood",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Notre-Dame de Paris, official site: “The Neighborhood”",
+   "url": "https://www.notredamedeparis.fr/en/?p=3417",
+   "note": "The old church, the new street, the hospital, the palace and the cloister."
+  },
+  {
+   "id": "nd-transept",
+   "tier": "reference",
+   "opened": "excerpt",
+   "cite": "Notre-Dame de Paris, official site: the transept fronts",
+   "url": "https://www.notredamedeparis.fr/en/?p=3425",
+   "note": "Jean de Chelles, Pierre de Montreuil and the south front."
+  },
+  {
+   "id": "jean-de-chelles",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Wikipedia, “Jean de Chelles”",
+   "url": "https://en.wikipedia.org/wiki/Jean_de_Chelles",
+   "note": "The inscription, and another date for his death: 1265."
+  },
+  {
+   "id": "cloitre",
+   "tier": "reference",
+   "opened": "excerpt",
+   "cite": "Guilhermy and Viollet-le-Duc, Description de Notre-Dame, cathédrale de Paris: the door of the cloister (Wikisource, in French)",
+   "url": "https://fr.wikisource.org/wiki/Description_de_Notre-Dame,_cath%C3%A9drale_de_Paris/Porte_du_Clo%C3%AEtre",
+   "note": "The carvings of the north door."
+  },
+  {
+   "id": "parvis",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "FranceArchives, “A l’ombre de Notre-Dame : le parvis, un lieu de vie” (in French)",
+   "url": "https://francearchives.gouv.fr/article/213604643",
+   "note": "The square: its size, its sellers, the fountain and the ladder of justice."
+  },
+  {
+   "id": "metiers",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Fred B. Millett, Craft-guilds of the thirteenth century in Paris, 1915 (on Étienne Boileau’s Livre des métiers), Project Gutenberg 78623",
+   "url": "https://www.gutenberg.org/ebooks/78623",
+   "note": "The rules of the trades of Paris: masons, mortar makers, bakers."
+  },
+  {
+   "id": "statutes",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Étienne Boileau, Le livre des métiers (about 1268), the statutes of the masons, in English in Guy Chassagnard, The Old Charges",
+   "url": "https://theoldcharges.com/chapter-2.html",
+   "note": "Apprentices, Saturday work, false plaster and guard duty."
+  },
+  {
+   "id": "cries",
+   "tier": "primary",
+   "opened": "excerpt",
+   "cite": "Guillaume de la Villeneuve, Les crieries de Paris (13th century), edited by Martha Carlin",
+   "url": "https://sites.uwm.edu/carlin/",
+   "note": "What the sellers of Paris called in the street."
+  },
+  {
+   "id": "screen-finds",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "French Ministry of Culture, “Deux découvertes archéologiques majeures à Notre-Dame de Paris”, 2022 (in French)",
+   "url": "https://www.culture.gouv.fr/Regions/DRAC-Ile-de-France/Actualites/Actualite-a-la-une/Deux-decouvertes-archeologiques-majeures-a-Notre-Dame-de-Paris",
+   "note": "The painted pieces of the choir screen found under the floor of the crossing."
+  },
+  {
+   "id": "serfs",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Lindsay S. Cook, “Traces of the Medieval Working Class in the Land of the Paris Cathedral Chapter”, Different Visions",
+   "url": "https://differentvisions.org/traces-of-the-medieval-working-class/",
+   "note": "The men of Orly and Châtenay in 1251, and the serfs who bought their freedom."
+  },
+  {
+   "id": "iron",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "CNRS on L’Héritier and others, PLOS ONE, 2023: iron in Notre-Dame",
+   "url": "https://www.cnrs.fr/en/notre-dame-first-gothic-cathedral-make-massive-use-iron",
+   "note": "Iron staples from the 1160s onward."
+  },
+  {
+   "id": "polychromy",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "“Notre Dame in Color”, project on the paint of the portals",
+   "url": "https://adhc1.ua.edu/notre_dame_in_color/",
+   "note": "Azurite, yellow ochre and lead white on the stone figures."
+  },
+  {
+   "id": "cluny",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Medieval.eu, “Medieval Sculpture from Notre-Dame de Paris at Cluny”",
+   "url": "https://medieval.eu/medieval-sculpture-from-notre-dame-de-paris-at-cluny",
+   "note": "The kings taken down in the Revolution and their heads found in 1977."
+  },
+  {
+   "id": "chanter",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "HistPhil, on the long history of doubts about gifts to Notre-Dame, 2019",
+   "url": "https://histphil.org/2019/06/07/plus-ca-change-the-long-history-of-questioning-charitable-giving-to-notre-dame/",
+   "note": "Peter the Chanter against costly churches."
+  },
+  {
+   "id": "heads-paris",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "City of Paris, “Notre-Dame de Paris : des rois sans tête à Philippe Petit” (in French)",
+   "url": "https://www.paris.fr/pages/notre-dame-de-paris-des-rois-sans-tete-a-philippe-petit-une-histoire-qui-donne-le-tournis-29389",
+   "note": "The kings of the front and where their heads were found in 1977."
+  },
+  {
+   "id": "perotin",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Wikipedia, “Pérotin”",
+   "url": "https://en.wikipedia.org/wiki/P%C3%A9rotin",
+   "note": "Léonin, Pérotin, the music in four voices and the bishop’s order of 1198."
+  },
+  {
+   "id": "samalas",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Guillet and others, “Climate response to the Samalas volcanic eruption in 1257 revealed by proxy records”, Nature Geoscience, 2017",
+   "url": "https://www.nature.com/articles/ngeo2875",
+   "note": "Late grape harvests, rain and dark skies in 1258."
+  },
+  {
+   "id": "samalas-earth",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Earth Magazine, on the same study",
+   "url": "https://www.earthmagazine.org/article/grapes-reveal-impacts-sulfur-rich-samalas-eruption-13th-century-climate/",
+   "note": "Thirty-five written reports of rain, clouds and cold."
+  },
+  {
+   "id": "samalas-wiki",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Wikipedia, “1257 Samalas eruption”",
+   "url": "https://en.wikipedia.org/wiki/1257_Samalas_eruption",
+   "note": "What is debated about its effect in Europe."
+  },
+  {
+   "id": "jews-1182",
+   "tier": "primary",
+   "opened": "excerpt",
+   "cite": "Rigord, Gesta Philippi Augusti, on the expulsion of 1182 (Fordham Jewish History Sourcebook)",
+   "url": "https://fordham.edu/Halsall/jewish/1182-jewsfrance1.asp",
+   "note": "The king’s order and what became of the synagogues."
+  },
+  {
+   "id": "jews-paris",
+   "tier": "reference",
+   "opened": "excerpt",
+   "cite": "Jewish Encyclopedia, “Paris”",
+   "url": "https://www.jewishencyclopedia.com/articles/11912-paris",
+   "note": "The synagogue on the island that became a church."
+  },
+  {
+   "id": "restoration",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Artnet, “Notre-Dame Rises Again: The Stats Behind the Cathedral’s Remarkable Restoration”, 2024",
+   "url": "https://news.artnet.com/art-world/notre-dame-restoration-stats-2578291",
+   "note": "The fire of 2019 by the hour, the people, oaks and stone of the repair."
+  },
+  {
+   "id": "delagrive",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Jean Delagrive, Plan détaillé de la Cité, 1754 (Wikimedia Commons)",
+   "url": "https://commons.wikimedia.org/wiki/File:Plan_detaill%C3%A9_de_la_Cit%C3%A9_by_Jean_de_Lagrive_-_UM_Clark_Library.jpg",
+   "note": "The streets, the hospital, Saint-Jean-le-Rond and the cloister before the 19th century."
+  },
+  {
+   "id": "plan-fr",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Wikimedia Commons, plan and section of Notre-Dame",
+   "url": "https://commons.wikimedia.org/wiki/File:Plan.cathedrale.Paris.png",
+   "note": "Plan of the church."
+  },
+  {
+   "id": "osm",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "OpenStreetMap contributors, through Overture Maps (ODbL 1.0)",
+   "url": "https://www.openstreetmap.org/#map=18/48.85299/2.34996",
+   "note": "The outline of the church, and the city and river of today."
+  },
+  {
+   "id": "copernicus",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Copernicus DEM GLO-30, European Space Agency",
+   "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+   "note": "Heights of the land."
+  },
+  {
+   "id": "jeanne-petition",
+   "tier": "reference",
+   "opened": "excerpt",
+   "cite": "The rehabilitation of Joan of Arc: the opening at Notre-Dame, 7 November 1455",
+   "url": "https://www.jeanne-darc.info/?p=2144",
+   "note": "The hearing, the crowd, the sacristy and the judgment at Rouen."
+  },
+  {
+   "id": "murray",
+   "tier": "primary",
+   "opened": "excerpt",
+   "cite": "T. Douglas Murray (ed.), Jeanne d’Arc, Maid of Orleans: the trials in English, 1902 (public domain)",
+   "url": "https://www.gutenberg.org/ebooks/57389",
+   "note": "The words of the petition and of the witnesses."
+  },
+  {
+   "id": "isabelle-wiki",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Wikipedia, “Isabelle Romée”",
+   "url": "https://en.wikipedia.org/wiki/Isabelle_Rom%C3%A9e",
+   "note": "Her life in Orléans and her death in 1458."
+  },
+  {
+   "id": "villon",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "François Villon, “Ballade pour prier Nostre Dame” (public domain)",
+   "url": "https://oxfordsong.org/song/ballade-que-villon-feit-%C3%A0-la-requeste-de-sa-m%C3%A8re-pour-prier-nostre-dame",
+   "note": "The prayer that he wrote for his mother."
+  },
+  {
+   "id": "villon-life",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Wikipedia, “François Villon”",
+   "url": "https://en.wikipedia.org/wiki/Fran%C3%A7ois_Villon",
+   "note": "The fight of 5 June 1455 and the pardon of January 1456."
+  },
+  {
+   "id": "fire-2019",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Wikipedia, “Notre-Dame fire”",
+   "url": "https://en.wikipedia.org/wiki/Notre-Dame_fire",
+   "note": "The hours of the evening, the north tower, what was saved."
+  },
+  {
+   "id": "minutes",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Aleteia, “Notre Dame was minutes away from collapsing when firefighters risked all to save her”",
+   "url": "https://aleteia.org/2019/07/17/notre-dame-was-minutes-away-from-collapsing-when-firefighters-risked-all-to-save-her/",
+   "note": "The climb into the north tower."
+  },
+  {
+   "id": "chain",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "BuzzFeed News on the human chain that saved the relics, April 2019",
+   "url": "https://www.buzzfeednews.com/article/ellievhall/heroic-priest-human-chain-saved-holy-relics-notre-dame",
+   "note": "How the treasures were carried out."
+  },
+  {
+   "id": "singing",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Global News, “Crowds sing Ave Maria as Notre Dame burns”",
+   "url": "https://globalnews.ca/news/5172175/notre-dame-crowds-ave-maria/amp",
+   "note": "People kneeling and singing."
+  },
+  {
+   "id": "wedding-2025",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "AOL, “Notre-Dame Cathedral hosts first wedding” (October 2025)",
+   "url": "https://www.aol.com/articles/notre-dame-cathedral-hosts-first-021631049.html",
+   "note": "The carpenter’s wedding and the roof of axes."
+  },
+  {
+   "id": "song-paris",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Choral Public Domain Library, “On parole / A Paris / Frese nouvele”",
+   "url": "https://www1.cpdl.org/wiki/index.php/On_parole_-_A_Paris_-_Frese_nouvele_(Anonymous)",
+   "note": "The song of good bread, good wine and good friends."
+  },
+  {
+   "id": "rutebeuf",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Rutebeuf, “La complainte Rutebeuf” (13th century, public domain)",
+   "url": "https://www.laculturegenerale.com/la-complainte-poeme-rutebeuf/",
+   "note": "“Que sont mi ami devenu”."
+  },
+  {
+   "id": "women-sites",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Medievalists.net on women workers on medieval building sites",
+   "url": "https://www.medievalists.net/2010/07/women-workers-could-be-found-on-the-medieval-construction-site-study-finds/",
+   "note": "Women named in tax lists and accounts."
+  },
+  {
+   "id": "rooster",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Aleteia, “Rooster-shaped reliquary once again atop Notre Dame in Paris”, 19 December 2023",
+   "url": "https://aleteia.org/2023/12/19/rooster-shaped-reliquary-once-again-atop-notre-dame-in-paris/",
+   "note": "What lies in the golden rooster: three relics, and the names of about two thousand people."
+  },
+  {
+   "id": "polyphony",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "University of Cambridge, “Earliest known piece of polyphonic music discovered”",
+   "url": "https://www.cam.ac.uk/research/news/earliest-known-piece-of-polyphonic-music-discovered",
+   "note": "A song in two voices, written down about the year 900."
+  },
+  {
+   "id": "hotel-dieu",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "On the history of the Hôtel-Dieu of Paris (PubMed Central)",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5212799/",
+   "note": "Who was taken in, and how the hospital worked."
+  }
+ ],
+ "guide": {
+  "voice": "af_heart",
+  "pace": 0.84,
+  "reader": "sentence",
+  "credit": "Read by a computer voice (Kokoro, Apache 2.0).",
+  "respell": {
+   "1230": "twelve thirty",
+   "1239": "twelve thirty nine",
+   "1296": "twelve ninety six",
+   "1300": "thirteen hundred",
+   "1313": "thirteen thirteen",
+   "1431": "fourteen thirty one",
+   "1455": "fourteen fifty five",
+   "1456": "fourteen fifty six",
+   "1458": "fourteen fifty eight",
+   "1461": "fourteen sixty one",
+   "1700": "seventeen hundred",
+   "1794": "seventeen ninety four",
+   "1870s": "eighteen seventies",
+   "1920": "nineteen twenty",
+   "2025": "twenty twenty five",
+   "1240": "twelve forty",
+   "2,000": "two thousand",
+   "1,500": "fifteen hundred",
+   "Anonymous IV": "Anonymous Four",
+   "Chaussée-d'Antin": "Chaussée Dantin",
+   "Notre-Dame": "Notre Dahm",
+   "1258": "twelve fifty eight",
+   "1257": "twelve fifty seven",
+   "1198": "eleven ninety eight",
+   "1251": "twelve fifty one",
+   "1263": "twelve sixty three",
+   "1182": "eleven eighty two",
+   "1183": "eleven eighty three",
+   "1163": "eleven sixty three",
+   "1160": "eleven sixty",
+   "1160s": "eleven sixties",
+   "1196": "eleven ninety six",
+   "1200": "twelve hundred",
+   "1200s": "twelve hundreds",
+   "1220s": "twelve twenties",
+   "1250": "twelve fifty",
+   "1261": "twelve sixty one",
+   "1265": "twelve sixty five",
+   "1268": "twelve sixty eight",
+   "1242": "twelve forty two",
+   "1323": "thirteen twenty three",
+   "1793": "seventeen ninety three",
+   "1977": "nineteen seventy seven",
+   "2019": "twenty nineteen",
+   "2022": "twenty twenty two",
+   "2023": "twenty twenty three",
+   "2024": "twenty twenty four",
+   "2,033": "two thousand and thirty three"
+  }
+ },
+ "music": [
+  {
+   "file": "music.mp3",
+   "element": "music",
+   "volume": 0.24,
+   "phases": [
+    "choir",
+    "complete",
+    "mother",
+    "after"
+   ]
+  }
+ ],
+ "voices": [
+  {
+   "file": "voice-town.mp3",
+   "element": "voice-town",
+   "at": [
+    [
+     -88,
+     17
+    ],
+    [
+     -98,
+     10
+    ],
+    [
+     -97,
+     -9
+    ],
+    [
+     -84,
+     -10
+    ]
+   ],
+   "reach": 34,
+   "volume": 0.05,
+   "pause": -1.6,
+   "phases": [
+    "complete",
+    "mother"
+   ]
+  },
+  {
+   "file": "voice-hammers.mp3",
+   "element": "voice-hammers",
+   "at": [
+    [
+     -37,
+     -41
+    ],
+    [
+     -33,
+     -41
+    ],
+    [
+     5.6,
+     -29
+    ],
+    [
+     -14,
+     -30
+    ]
+   ],
+   "reach": 50,
+   "volume": 0.07,
+   "pause": 4,
+   "phases": [
+    "complete"
+   ]
+  },
+  {
+   "file": "voice-hammers.mp3",
+   "element": "voice-hammers",
+   "at": [
+    [
+     -32,
+     4
+    ],
+    [
+     -41,
+     -3
+    ],
+    [
+     -46,
+     10
+    ],
+    [
+     -25,
+     -7
+    ]
+   ],
+   "reach": 44,
+   "volume": 0.07,
+   "pause": 4,
+   "phases": [
+    "choir"
+   ]
+  },
+  {
+   "file": "voice-choir.mp3",
+   "element": "voice-choir",
+   "at": [
+    [
+     16,
+     0
+    ]
+   ],
+   "reach": 62,
+   "volume": 0.3,
+   "pause": 6,
+   "phases": [
+    "choir",
+    "complete"
+   ]
+  },
+  {
+   "file": "voice-ave.mp3",
+   "element": "voice-ave",
+   "at": [
+    [
+     -64,
+     -120.5
+    ]
+   ],
+   "reach": 46,
+   "volume": 0.26,
+   "pause": 3,
+   "phases": [
+    "fire"
+   ]
+  },
+  {
+   "file": "voice-fire.mp3",
+   "element": "voice-fire",
+   "at": [
+    [
+     -20,
+     0
+    ],
+    [
+     20,
+     0
+    ],
+    [
+     -57,
+     13
+    ]
+   ],
+   "reach": 190,
+   "volume": 0.14,
+   "pause": -1,
+   "phases": [
+    "fire"
+   ]
+  },
+  {
+   "file": "voice-bell.mp3",
+   "element": "voice-bell",
+   "at": [
+    [
+     -60,
+     13
+    ]
+   ],
+   "reach": 170,
+   "volume": 0.16,
+   "pause": 95,
+   "phases": [
+    "complete",
+    "mother",
+    "after"
+   ]
+  }
+ ]
+}

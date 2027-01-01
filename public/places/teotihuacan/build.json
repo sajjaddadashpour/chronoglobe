@@ -1,28 +1,44 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/teotihuacan/place.json": "b20c45392b5a46b9372500960dc59545feeadf20ca5874e85bc4db62312ea7be",
+  "public/places/teotihuacan/place.json": "edbbd813188c4c545e2233c4086acf49a897fa17bb0195f24e1bb8f219532ffc",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/teotihuacan/model.mjs": "be9edb500060e9d0431d46aaa30646fc7a48d2440bca81d7206f1028378ad599",
+  "tools/places/teotihuacan/model.mjs": "cb9c6992c231db4e5bc379bebfc8f958037d3384ca6441481d5df17fbfb49f2a",
   "tools/places/teotihuacan/terrain.json": "5ff6e9b474c36094733c87de3c5dddd039085f0f9aadd86b86a9bcce56aec013",
   "public/places/teotihuacan/reliefs.json": "b07eafd0e5b16d8b1a13c5a6727ba3788248b4dde8d449ab296c08c1428e7925",
-  "tools/places/teotihuacan/afar.mjs": "e4c3af2e17498e3e81a9d34ee20e8282d0d096b995db1f520a13389571807979",
+  "tools/places/nature.mjs": "29b22a2bfa3fed574c4b62c9294c7adfbb5a68857a01c7510d88287ac1443b6c",
+  "tools/places/teotihuacan/afar.mjs": "214bac522f75efb809304edf2c119c2a87462d091fc7df0e0367215a5a2a1c21",
+  "tools/places/teotihuacan/before.mjs": "887b15a8e69c525792d77937b8672557f073a1456a0e5826bc0b85d17113aba5",
+  "tools/places/teotihuacan/city.json": "19ad2a7f1ba02a89b77ca69e0a2b5361e0a601215b3ecd28b9ad3c7a034231e2",
   "tools/places/teotihuacan/hand.mjs": "96da1618af0633b421b5e45200456cdf21a9c7d24f57bcb737597c631d792a1a",
+  "tools/places/teotihuacan/houses.mjs": "8bf5d8dd6f811c8e3319a35b3d75060e1910f10bafb73f387f83dcc31c54b154",
   "tools/places/teotihuacan/people.json": "c52040b1c0b12b2373d4815bc6df354a502b26d2177653350a640fa06d7fcc2c",
-  "tools/places/teotihuacan/plan.json": "47861dd51bb1b9860b90d0764bdec3929b2f57191a3e9bc7344c9056daf6f828"
+  "tools/places/teotihuacan/plan.json": "47861dd51bb1b9860b90d0764bdec3929b2f57191a3e9bc7344c9056daf6f828",
+  "tools/places/teotihuacan/sun.mjs": "874d08835be2857bca344313c6f9c8e7d97107da5f527a9cdc9dd2c4e0800270"
  },
  "phases": {
   "before": {
    "elements": [
-    "ground"
+    "court",
+    "field",
+    "first-temple",
+    "first-town",
+    "ground",
+    "home-things",
+    "hut",
+    "mountains",
+    "newhut",
+    "stone-shop",
+    "trees"
    ],
-   "triangles": 8712,
-   "bytes": 43120,
-   "shape": "04c0da71b8884286b4b2ff41f2f6697d1485150710c69b05d2838d2fa27f0723",
+   "triangles": 14867163,
+   "bytes": 2526032,
+   "shape": "d10d0a61de3e062273f753a71ddb864c47a94fb875e05c3bf048109287fce88e",
    "files": {
-    "model-before.glb": "5adab51a7293ca5a520774fe48990ded56aebfb10f034ed946e530bf29323abf",
-    "walk-before.json": "f126bd777381fda1211673028c7b84f339cc7cce4a0c0d10fe9cf7cfe859e79f"
+    "model-before.glb": "2cac6280356ba6150afe75247825a4fa74a3e2cc669c7a1dddf24280f80c16bc",
+    "walk-before.json": "c54f30fe9d7a46ee15033a7b5e23466a6c4d165983e09ebb5a0c696bb98b93a0",
+    "nature-before.bin.gz": "95ebc80b8faf039d246ba8029c5bed84fe9373ef1b077e8f613ba31e747e0e31"
    }
   },
   "complete": {
@@ -40,16 +56,18 @@
     "people",
     "platform",
     "roofs",
+    "square-people",
     "sun-pyramid",
+    "sun-top",
     "temple"
    ],
-   "triangles": 452034,
-   "bytes": 1624580,
-   "shape": "f12119086b8dd956bd8d9150b1c0195df66e419842814158e6d073a10e326dbd",
+   "triangles": 696636,
+   "bytes": 1882260,
+   "shape": "3c1889deb444d6e9f037d924a0c30a4091276d10291f839d519b8b5fe787aab5",
    "files": {
-    "model-complete.glb": "1fed6d99da48126099800b14b148cec7dbeb9998ba394cf8191f93d8d2d4c85f",
-    "walk-complete.json": "dfa9c99f49a89e35f74d38af34793774c418dde5dbf823edd44f33a7cbeba5b7",
-    "afar-complete.glb": "bb6c6270dd0e3b16afe6141cf91c6706d55791614c6f7e0f0d302e6bf17edc7d"
+    "model-complete.glb": "28de1429b6f5ff33338d92da0094daf39f2346b15b8e2753b0ba003fddbbc3bf",
+    "walk-complete.json": "eba878d9294e12dde02d1be5ff82535cb7c0d4e3193686dc66294951b21ad22f",
+    "afar-complete.glb": "6b90116b0af0a416002d7a4341117d96385ce6bfce7ea64a9ca02a4c074bb9a2"
    }
   },
   "after": {
@@ -66,10 +84,10 @@
     "sun-pyramid"
    ],
    "triangles": 87806,
-   "bytes": 414380,
-   "shape": "99eaf113d95b85645d8c83cc4f0ae3d80803c0665c138f5de58fdb917697ca74",
+   "bytes": 414556,
+   "shape": "46fc6f65a75078ecc03bb4713ffff442f0777248d2b60a0218f0623e0bd10983",
    "files": {
-    "model-after.glb": "87f58e4b0cbd3fd8916e073285ad5f50e4dbde254ae7d731da1c96d32581a7c4",
+    "model-after.glb": "f049c4f6a1d300a48462491a944b7afec6fcd0c37d6fa04142e47443c0a73079",
     "walk-after.json": "4f9661d775b02cf3c9a380bc49c72fc9901e6ee4878e4d62c88937d6ff11f6a9"
    }
   }

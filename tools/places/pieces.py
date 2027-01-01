@@ -96,12 +96,12 @@ def light(folder, phase, piece, meshes):
         save(np.round(np.clip(L / bake.SCALE, 0, 1) ** .25 * 255).astype(np.uint8), folder, f'piece-{n}-light-{phase}.webp', 88)
 
 
-def thin(mesh, most):
+def thin(mesh, most, off=.04):
     """The same shape with fewer triangles; corners no longer used go."""
     with tempfile.TemporaryDirectory() as d:
         mesh['POSITION'].astype('<f4').tofile(f'{d}/p')
         mesh['index'].astype('<u4').tofile(f'{d}/t')
-        subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'thin.mjs'), f'{d}/p', f'{d}/t', str(most), f'{d}/o'], check=True)
+        subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'thin.mjs'), f'{d}/p', f'{d}/t', str(most), f'{d}/o', str(off)], check=True)
         used, index = np.unique(np.fromfile(f'{d}/o', '<u4'), return_inverse=True)
     return {**{k: v[used] for k, v in mesh.items() if k != 'index'}, 'index': index.astype(np.uint32).reshape(-1, 1)}
 
@@ -179,12 +179,19 @@ def main(slug, raw, only=''):
             copied(folder, raw, piece, meshes)
             continue
         if only != 'light':
-            write_glb(f"{folder}/piece-{piece['name']}.glb", [(a, dict(b)) for a, b in meshes])
+            most, few = piece.get('triangles', (None, None))  # a wall or rock: how many triangles at most for each group, and how many for a phone
+            write_glb(f"{folder}/piece-{piece['name']}.glb", [(a, thin(b, most, .015) if most else dict(b)) for a, b in meshes])
+            if few:
+                write_glb(f"{folder}/small/piece-{piece['name']}.glb", [(a, thin(b, few, .05)) for a, b in meshes])
+            good = piece.get('quality', {})
             for n, _ in meshes:
                 px = piece['pixels']
-                save(np.array(Image.open(f'{raw}/{n}-colour.webp').convert('RGB').resize((px, px), Image.LANCZOS)), folder, f'piece-{n}-colour.webp', 84)
+                save(np.array(Image.open(f'{raw}/{n}-colour.webp').convert('RGB').resize((px, px), Image.LANCZOS)), folder, f'piece-{n}-colour.webp', good.get('colour', 84))
+                px = good.get('pixels', px)
                 f = np.array(Image.open(f'{raw}/{n}-normal.png').convert('RGB').resize((px, px), Image.LANCZOS))
-                save(np.concatenate([f[..., k] for k in range(3)]), folder, f'piece-{n}-form.webp', 72)
+                wet = f'{raw}/{n}-wet.png'  # a fourth layer, if there is one: dry (255) or wet (0)
+                more = [255 - np.array(Image.open(wet).resize((px, px), Image.LANCZOS))] if os.path.exists(wet) else []
+                save(np.concatenate([f[..., k] for k in range(3)] + more), folder, f'piece-{n}-form.webp', good.get('form', 72))
         for ph in piece['phases']:
             light(folder, ph, piece, meshes)
 
