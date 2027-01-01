@@ -856,6 +856,9 @@ More that other places may borrow, all in `tools/places/ayutthaya/`:
 - `thai.mjs`: `planks()` (a wall of single boards, each with its own grain), `scrolls()` (carved tendrils on a gable), `slope()` (a curved roof in overlapping layers; `skirt` closes the gap to the roof below), `capital()`.
 - Polished metal: give a small statue `bump: .06`. With the usual bump it looks like marble. Take its normals from the fine figure (`sculptures.py`, `both`), not from the light mesh.
 - `town.mjs`: today's houses from real outlines. Windows, frames and rails are copies of one shape, which brought one date from 22 MB down to 6.
+- `tools/places/lighter.py <place> <triangles>`: thins the figures that stand near in `people.glb` by no more than 4 mm. For a place that is over the size limit.
+- The scene does not work out world matrices by itself. A part that is moved in the browser needs `updateMatrixWorld(true)`, or it stays where it was while everything else says it moved.
+- Try the guide from the very spot where the last stop ends, leg by leg. Ways found from a nearby point can be barred.
 
 ## Ayutthaya: sources and what still needs checking
 
