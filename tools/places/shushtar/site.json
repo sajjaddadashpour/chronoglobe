@@ -46,7 +46,7 @@
   ],
   "fine": 256
  },
- "view": {
+ "view": { "sky": {"kind": "high"},
   "aloft": {
    "farms": 2,
    "clouds": 0.8,

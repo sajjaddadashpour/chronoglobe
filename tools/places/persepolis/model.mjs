@@ -2,6 +2,7 @@
 // here that no source gives is listed there under "assumed". Positions, wall lines and floor levels are measured from
 // the terrace plan 1:1000 in Schmidt, Persepolis I (1953), fig. 21, turned so that its walls run along the axes.
 import { readFileSync } from 'node:fs';
+import { chart } from '../nature.mjs';
 import { Geo, carve, random } from '../lib.mjs';
 import { gardens, materials as garden } from './garden.mjs';
 import { before, materials as early } from './before.mjs';
@@ -257,6 +258,7 @@ export function build(S, place) {
   }
 
   // ---------- the place ----------
+  S.nature = chart([-700, -1100, 700, 1100], 100, () => [1, 0, 0, 0]); // only the water is alive here (nature.only in site.json), so the map of the ground is a stub
   ground(); const tools = gardens(S, { terrain, phase, PLAIN, LOW, FLOOR, HIGH, person }); if (phase === 'before') { S.sheetOf = sheet; return before(S, { ...tools, spread }); }
 
   // The platform: the low south court, the north court, and the palace level, each with its own edge.
