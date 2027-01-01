@@ -2,6 +2,24 @@
  "_doc": "Dated change log of Chronoglobe's data. Hand-edited; order does not matter (pages sort by date). Each entry: id (permanent anchor, YYYY-MM-DD-short-name), date (UTC day the change merged), kind (correction | addition | removal), summary, places (map names exactly as on the map), years (snapshot years), sites (site titles), sources (as cited in the pull request), pr (pull request number). Shown at /changes and on each place and year page. Every pull request that changes the history the site shows must add an entry (tools/cite/changelog_check.py). Backfilled with corrections only: PRs 3, 6 and 8, merged since 2026-11-14. The additions merged in that time (PRs 2, 4, 5, 13, 15, 16) and everything earlier are only in the git history. See docs/citing.md.",
  "entries": [
   {
+   "id": "2027-01-01-hampi",
+   "date": "2027-01-01",
+   "kind": "addition",
+   "summary": "Hampi, the capital of the Vijayanagara empire in southern India, is on the map. Its 3D walk opens about 1520, on the last of the nine nights of the festival of the Goddess, in the court of King Krishnadevaraya. Then it goes back to the bare hill before the city, about 1336, and on to the lake whose bank kept breaking, the empty court after the battle of 1565, and the hill today. What people wore and did that night comes from a visitor, Domingo Paes, in the translation of 1900. The cloths, towers and crowd are reconstructions. The founding story with the hare is a legend, and is told as one.",
+   "places": [],
+   "years": [],
+   "sites": [
+    "Hampi"
+   ],
+   "sources": [
+    "Domingo Paes and Fernão Nuniz, about 1520 to 1537, in Robert Sewell, A Forgotten Empire (1900), opened 2027-01-01: https://www.gutenberg.org/ebooks/3310",
+    "Archaeology Magazine, 2009, on the unfinished dam near Hampi, opened 2027-01-01: https://archive.archaeology.org/0909/features/india.html",
+    "Candis Haak on Pampa and the Hemakuta hill before the empire, Religions 13 (2022), excerpt read 2027-01-01: https://mdpi.com/2077-1444/13/6/569",
+    "A. H. Longhurst, Hampi Ruins, opened 2027-01-01: https://archive.org/details/in.ernet.dli.2015.536410"
+   ],
+   "pr": null
+  },
+  {
    "id": "2026-11-17-afsharid-1740-durrani-1783",
    "date": "2026-11-17",
    "kind": "correction",

@@ -17,7 +17,7 @@ A 3D place is a walkable model of a historical site. It opens from the site's ca
 | `public/places/<slug>/fine-<phase>.webp` | the same light, stored for every spot on walls, floors and columns. Optional. Built by `fine.py` |
 | `public/places/<slug>/sculptures.glb` | guardians, capitals and other statues, each in a near and a far version. Built by `sculptures.py` |
 | `public/places/<slug>/piece-*` | showpieces sculpted finer than the rest. Optional. Built by `pieces.py` from `pieces.json` |
-| `public/places/<slug>/crew-*` | figures that belong to one building, with pictures of their own. Optional. Listed as `crews` in place.json and fetched when a visitor is within `near` metres: `who` holds shape, x, y, z, turn and size, `things` the shapes that are no people, `solids` what blocks the way. The model and its stored light stay as they are. Example: `persepolis/treasury_people.py` In the colour picture, alpha says what the surface is: 255 cloth and coat, about 180 skin, about 105 an eye, about 38 polished metal (`tools/places/amarna/royal.py`) |
+| `public/places/<slug>/crew-*` | figures that belong to one building, with pictures of their own. Optional. Listed as `crews` in place.json and fetched when a visitor is within `near` metres: `who` holds shape, x, y, z, turn and size, `things` the shapes that are no people, `solids` what blocks the way. The model and its stored light stay as they are. A crew may also have `troupes` (written as `S.troupes`), so that its figures walk, dance or look about, and `painted: true` with a `material` for shapes that carry their own colours and need no pictures, such as animals. Several entries may share one file: it is fetched once. In a time with fine light, crews wait for `fine-<phase>.webp`. Examples: `persepolis/treasury_people.py`, and `companies` in `hampi/model.mjs`, which takes them out of the model. In the colour picture, alpha says what the surface is: 255 cloth and coat, about 180 skin, about 105 an eye, about 38 polished metal (`tools/places/amarna/royal.py`) |
 | `public/places/<slug>/people.glb`, `people-*.webp` | the people, near and far, with one picture for their colours and one for their folds. Built by `people.py` |
 | `public/places/<slug>/relief-*.webp`, `reliefs.json` | carved and painted panels. Built by `reliefs.py`: figures are shaped in 3D (`relief_people.py`, `relief_court.py`, `relief_furniture.py`, `relief_beasts.py`), then pressed flat (`press.py`) |
 | `public/places/surfaces/` | stone, plaster, brick, wood, earth and cloth, for every place. Made by `tools/places/textures.py` from CC0 scans |
@@ -838,6 +838,23 @@ on 7 November 1455, when Joan of Arc's mother stood before the bishops (5 stops)
 - The sheet with about two thousand names in the rooster of the new spire, and its three relics: Aleteia, 19 December 2023. That singing in two voices is older than this church: University of Cambridge, on a piece written down about 900. The weathercock (`rooster()` in `church.mjs`) is our own, not a copy.
 - The music and singing are computed by us (`music.py`) in the manner of the time. No old piece is copied. The murmur (`voices.py`) is everyday French in an order without sense; it speaks as people do now.
 - To check: no specialist has read the texts, no French speaker has heard the names, nobody has listened to the whole guide, and no real phone was used.
+
+## Hampi: sources and what still needs checking
+
+Five times, 24 stops. The walk opens on the ninth night of the festival of the Goddess at the great platform, about 1520 (8 stops). Then come the bare Hemakuta hill about 1336 (3), the lake works near Hospet about 1521 (7), the same court empty about 1567 (3), and the hill today (3).
+
+- The opening was changed on purpose. The first version began at the dam, and a visitor could not see why the place matters. Open on the most glorious day, and let the hard work come as a later chapter.
+- The court: size and shape of the platform from Longhurst and the survey's description, the feast from Paes. Cloth halls, towers, the order of the crowd and every face are reconstructions. `festival.mjs`, `court.mjs`, `cast.mjs` and `court_people.py` build it, `ruin.mjs` breaks the same court for 1567.
+- The hill is a shelf of bare granite (Haak 2022). `hill.mjs` lays it as a sheet with its own surface, `bedrock`.
+- The city in the flight (`city.mjs`) keeps the real places of the great temple, its street and the river. The houses between them are filled in, not surveyed.
+- Main sources: Domingo Paes and Fernão Nuniz in Robert Sewell's translation; Archaeology Magazine (2009) for the measures of the bank; Longhurst for lime and brick; the Porumamilla inscription of 1369 for how such lakes were built; Esha Shah (an excerpt) and Anirudh Kanisetti for the songs of the Voddas, who built them and still work on building sites. All are in `place.json`.
+- Land: Copernicus DEM GLO-30 (`terrain.py`), which also shows the bank itself, 15.2465 N 76.3605 E to 15.2520 N 76.3690 E.
+- Everything is modelled by us (`land.mjs`, `bank.mjs`, `sluice.mjs`, `life.mjs`, `afar.mjs`, `people.py`, `sculptures.py`, `surfaces.py`). No photograph, drawing or scan is in the model. The dancers, elephants, lions, geese and lotus on the pillars are ours, in the manner of the time, and copy no real relief.
+- Debated, and said so: that this bank is the one Paes saw (Sewell: "I think"), and the killings that both visitors tell of. They are told as a claim and never shown.
+- Guesses at the lake: how wide the gap was, how far the work had come, where each gang stood, the shrine, the camp, clothes and colours, and every face.
+- Left out because they are later: the Narasimha statue, the Achyutaraya temple and the stone bridge.
+- **`dug: [r, g, b, amount]`** in `view.nature` turns bare ground into earth that is being dug and carried, with clods, gravel, footprints and dust. It is off unless a place asks for it. Put the works in `aloft.town` as well, or the painted fields of the opening flight cover the red earth until the visitor comes down.
+- To check: no specialist and nobody from the Vodda community has read the texts, no Kannada or Telugu speaker has heard the names, and no real phone was used.
 
 ## Animals and people that stand a close look
 `tools/places/amarna/stallions.py` and `royal.py` hold the horses, the king and the skin of the chariot. What they taught:

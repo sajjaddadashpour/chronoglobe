@@ -1116,5 +1116,18 @@
 "url": "https://en.wikipedia.org/wiki/Notre-Dame_de_Paris",
 "desc": "Cathedral of Paris, on an island in the Seine, France",
 "curated": "Notre-Dame de Paris"
+},
+{
+"title": "Hampi",
+"qid": "Q26732",
+"lat": 15.33444,
+"lng": 76.46222,
+"start": 1336,
+"end": 2026,
+"approx": true,
+"img": "Hampi, India, Granite boulders of Matanga Hill.jpg",
+"url": "https://en.wikipedia.org/wiki/Hampi",
+"desc": "capital of the Vijayanagara empire, in Karnataka, India",
+"curated": "Hampi"
 }
 ]

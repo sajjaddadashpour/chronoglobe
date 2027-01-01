@@ -1061,13 +1061,13 @@ def light(name, parts):
     # colour and direction: each part from its own full shape, or skin takes the colour of the sleeve that lies on it
     for kind, spp, kw in (('NORMAL', 4, dict(normal_space='OBJECT')), ('DIFFUSE', 4, dict(pass_filter={'COLOR'})), ('EMIT', 2, {})):
         bake(kind, spp, [(o, q) for o, q in zip(fulls, lows)], **kw)
-    bake('AO', 48, [(*fulls, q) for q in lows if q['cage'] > .010]) if (deep := [q for q in lows if q['cage'] > .010]) else None  # shade: everyone's parts darken each other
+    bake('AO', int(os.environ.get('PEOPLE_AO', 48)), [(*fulls, q) for q in lows if q['cage'] > .010]) if (deep := [q for q in lows if q['cage'] > .010]) else None  # shade: everyone's parts darken each other
     shade = shots.get('AO')
     rest = [q for q in lows if q not in deep]
     only(*rest)
     bpy.ops.object.join()
     lo = bpy.context.view_layer.objects.active
-    bake('AO', 48, [(*fulls, lo)])
+    bake('AO', int(os.environ.get('PEOPLE_AO', 48)), [(*fulls, lo)])
     if deep:
         shots['AO'] = np.maximum(shots['AO'], shade)
         only(*deep, lo)
