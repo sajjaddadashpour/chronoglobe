@@ -790,6 +790,23 @@
    "pr": null
   },
   {
+   "id": "2026-12-30-todaiji",
+   "date": "2026-12-30",
+   "kind": "addition",
+   "summary": "Todaiji in Nara is on the map with a 3D walk: the casting of the Great Buddha in 748, the day his eyes were painted in 752, and today. It is the first 3D walk in Japan.",
+   "places": [],
+   "years": [],
+   "sites": [
+    "Tōdai-ji"
+   ],
+   "sources": [
+    "Study of the eye-opening ceremony, with the counts of people, opened 2026-12-30: https://tsurumi-u.repo.nii.ac.jp/record/314/files/B24_02_04.pdf",
+    "Todaiji, pamphlet of the temple, opened 2026-12-30: https://www.todaiji.or.jp/pdf/panflet.pdf",
+    "Wikipedia, the Great Buddha Hall, opened 2026-12-30: https://ja.wikipedia.org/wiki/東大寺大仏殿"
+   ],
+   "pr": null
+  },
+  {
    "id": "2026-12-29-hwaseong",
    "date": "2026-12-29",
    "kind": "addition",

@@ -230,7 +230,16 @@ the rest of the menu steps aside so the change can be seen.
   Phases therefore stand in that order in `place.json`.
 - A date without guided stops of its own still belongs to the story: it gets one stop, with the words of its date.
 - A date left behind goes out of memory (`free()` in `render.mjs`): a phone keeps one, a computer two.
-- **Hide the text** leaves the picture alone, with one button (or Escape) to bring everything back.
+- **Listen, Read, Look** stand in every caption, always in sight. Listen: the words pass by as captions. Read: the whole text. Look: one line with the title, the voice goes on and the picture is free; from there
+  "Hide everything" leaves the picture alone, with one button (or Escape) to bring all back. The line above the title counts: part 1 of 4, stop 3 of 12.
+- **`sure` on a stop**: one short line under the title that says what is written down, what is rebuilt and what is imagined, such as "Documented event · Reconstructed hall · Imagined figure". A tap opens the `know` of the stop.
+- **`welcome`** in place.json: `{text, guide, begin, free}`, the words of the first card and of its three buttons (the guide, all dates in order of time, walking freely).
+- **`stay: true`** in place.json: who walks freely and taps another date stays on the spot and keeps the direction, and the old time melts into the new one. `Walk.kept(…, loose)` finds the ground of that date, at most six metres aside.
+- **People who stay where they are but are alive**: `S.troupes.push({ path: [[x, y, z], [a step ahead]], speed: 0, idle, who: [[shape, 0, 0]] })`. idle 1: looks about; 2: treads a board; 3: works, bending; 4: dances. See `lively` in `todaiji/life.mjs`.
+  They are drawn again in every frame: use it for those near the way, not for a crowd of hundreds.
+- **Painted timber**: `wood: [...]` together with `paint: .34` on a material. The grain of the solid wood, along each beam, stands through the paint; `paint` says how strongly.
+- **Smoothness while turning** (render.mjs, `draw`): a moving picture is blended with the one before it, moved to where it now belongs; near shadows are drawn round the visitor, not in front of the view, so that turning never draws them again; on a slow
+  device the view first drops its costliest finish (`lean`) and only then its sharpness.
 - The last stop (`cg_walk_<slug>`) and the wish to read rather than listen (`cg_read`) are kept on the visitor's device and nowhere else. The start card then
   offers to go on from there, and the menu can forget it.
 
@@ -799,3 +808,23 @@ The first stops say where this is, who built it and why.
 - Loose hair, threads and feathers need a smooth shape for the light figure (`under`, made by `wrap()`), or the picture breaks up into thousands of scraps.
 - Points that lie on each other must be made one (`whole()`) before a shape is made lighter.
 - A thin collar or cloth on skin needs its light shape a centimetre out, or the lighter body hides it.
+
+## Todaiji: sources and what still needs checking
+
+Todaiji in Nara, Japan, and its Great Buddha: the casting yard on an autumn morning of 748 (9 stops), the day the eyes were painted, 26 May 752 (12 stops), the first snow of winter 1689, when the statue sat without a roof (7 stops), and today (7 stops).
+Each date opens with a flight over the wooded hills, with the capital Heijo (or the Nara of today) on the plain. It is told through the people of Japan who made it: Emperor Shomu's
+letter that asks for "one twig, one handful of earth", the monk Gyoki, the master Kuninaka no Kimimaro and the casters, after the smallpox of 735 to 737; then through the monk Kokei, who promised as a boy to build the statue a roof, and the poet Basho, who saw it in the snow.
+
+- Size and shape of the first Buddha and the columns of the hall: the study of the Ikeuchi laboratory, University of Tokyo. The hall: the old tablet as printed in later studies (29 by 17 jo). How high it was is debated: about 37 or about 47 metres. We show the second and say so.
+- The day of 752 (order, counts, cord, brush, seats): a Japanese study of the ceremony, linked in `place.json`. The casting in eight rings behind a bank of earth: a study of the University of Tokyo. We read these in Japanese ourselves; no specialist has checked it.
+- The winter of 1689: Japanese reference pages on Kokei, the hall and its fires, two studies of Basho's snow verses, and the temple's own pages, all linked in `place.json`. What started the fire of 1567 is not certain, and the guide does not name a culprit. The verses and Komyo's snow poem are in our own translation.
+- Heights: Copernicus DEM GLO-30, smoothed. The capital: the published plan, squares of about 533 metres; every house is a guess.
+- Everything is modelled by us (`buddha.py` the figure in clay, new bronze and as it is now; `hall.mjs` both halls; `court.mjs` corridors, gates, stage, towers; `yard.mjs` the casting; `things.mjs` lotus, lantern, banners; `paint.py` the engraved petals; `winter.mjs` the ruin, the repairs and the begging booth of 1689; `people.py` 32 people; `life.mjs` who is where; `afar.mjs` city and woods; `sounds.py` and `music.py`). No photograph or scan is in the model, and no mask, lantern or petal is a copy of a real one.
+- The temple's own site says that images of Todaiji may not be used commercially. This walk uses none, and it holds for a free site. It is our reading, not legal advice.
+- Guesses: the place of furnaces, sheds and people, how the eyes were reached, how the cord ran and that it had four ends, colours of robes, how full the court was (the record counts about 10,000, we show some hundreds), which petals were engraved in 752, how far the gilding was; the table with medicine and the three empty seats in 752; the workers' meal; in 1689 the workshop, the booth, how far the repairs had come (we show the head as it is today) and that people stood there that morning.
+- Not shown, out of respect or because nobody knows: the old emperor, the empress and their daughter (three empty seats stand for them), the monk with the brush, Kokei.
+- The chant and the song of the bellows have no words and are ours. Nobody who knows Buddhist chant has judged them, and no speaker of Japanese has heard the names in the guide.
+- To check: no specialist has read the texts, and no real phone was used.
+- New in the shared tools: `aloft.land` may now lie below nought (`render.mjs`), so that hills above a plain keep free of fields. `clump()` in `todaiji/afar.mjs` draws woods as a bird sees them. `seated()` and `kesa()` in `todaiji/people.py` sit a figure down and lay a sewn mantle over one shoulder.
+- Shared, new with the second version: `nature.swept: [r, g, b, amount]` rakes pale gravel over bare, dry ground (a temple court); `ground.woods: [x, y, clear radius, height]` paints crowns of trees on far hills; `view.snow: [amount, on the ground]` lays snow on whatever faces up, and `view.drift` lets flakes or petals fall; while the guide speaks, animals call less often and at a third of the loudness (`sound.mjs`). `light.beacons` for one date only (`hours.after`) gives the hall of today its lamps by the post with the hole. A part of a figure may have `cage` (how far outside the light shape its picture is taken): deep folds came out with dark patches without it.
+- If `people.py` stops with "free(): invalid next size", a draped cloth in the cache no longer fits a changed figure: delete that figure's `-gown.npy`.

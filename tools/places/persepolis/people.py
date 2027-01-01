@@ -27,7 +27,7 @@ from sculpt import write  # noqa: E402
 
 OUT = os.path.join(HERE, '..', '..', '..', 'public', 'places', 'persepolis')
 WORK = os.environ.get('PEOPLE_WORK') or os.path.join(os.path.expanduser('~'), '.cache', 'chronoglobe-places', 'people')
-PX = 1024
+PX, SHARP = 1024, (86, 80)  # SHARP: how finely the pictures are stored, colours and folds
 STEM = 'people'  # how the written files begin; another company of figures gives its own
 AVG = 'male-young-averagemuscle-averageweight'
 
@@ -1000,6 +1000,7 @@ def light(name, parts):
             uv[..., 1] += p['cut'](uv)[:, None]
             me.uv_layers.active.data.foreach_set('uv', uv.ravel())
         q['fine'] = FINE.get(p.get('name'), 1.0)
+        q['cage'] = p.get('cage', .010)  # how far outside the light shape the pictures are taken from: deep folds need more
         lows.append(q)
     for q in lows:  # unwrap each part, then pack all with the wanted sizes
         if not q['laid']:
@@ -1052,7 +1053,7 @@ def light(name, parts):
             for o in fulls:
                 o.hide_render = o not in pair
             only(*pair)
-            bpy.ops.object.bake(type=kind, use_selected_to_active=True, cage_extrusion=.010, max_ray_distance=.03, margin=0, use_clear=i == 0, **kw)
+            bpy.ops.object.bake(type=kind, use_selected_to_active=True, cage_extrusion=pair[-1].get('cage', .010), max_ray_distance=3 * pair[-1].get('cage', .010), margin=0, use_clear=i == 0, **kw)
         a = np.empty(PX * PX * 4, np.float32)
         im.pixels.foreach_get(a)
         shots[kind] = a.reshape(PX, PX, 4)[::-1, :, :3].copy()
@@ -1060,10 +1061,18 @@ def light(name, parts):
     # colour and direction: each part from its own full shape, or skin takes the colour of the sleeve that lies on it
     for kind, spp, kw in (('NORMAL', 4, dict(normal_space='OBJECT')), ('DIFFUSE', 4, dict(pass_filter={'COLOR'})), ('EMIT', 2, {})):
         bake(kind, spp, [(o, q) for o, q in zip(fulls, lows)], **kw)
-    only(*lows)
+    bake('AO', 48, [(*fulls, q) for q in lows if q['cage'] > .010]) if (deep := [q for q in lows if q['cage'] > .010]) else None  # shade: everyone's parts darken each other
+    shade = shots.get('AO')
+    rest = [q for q in lows if q not in deep]
+    only(*rest)
     bpy.ops.object.join()
     lo = bpy.context.view_layer.objects.active
-    bake('AO', 48, [(*fulls, lo)])  # shade: everyone's parts darken each other
+    bake('AO', 48, [(*fulls, lo)])
+    if deep:
+        shots['AO'] = np.maximum(shots['AO'], shade)
+        only(*deep, lo)
+        bpy.ops.object.join()
+        lo = bpy.context.view_layer.objects.active
     # the shape itself
     me = lo.data
     me.calc_loop_triangles()
@@ -1149,8 +1158,8 @@ def main(names):
     if kind.any():  # how much of the picture is skin (alpha 180) or eye (alpha 105)
         soft = np.asarray(Image.fromarray((np.clip(kind, 0, 1) * 255).astype(np.uint8)).resize((cols * PX // 4, rows * PX // 4), Image.BOX).resize((cols * PX, rows * PX), Image.BILINEAR)).astype(float) / 255
         rgb = np.dstack([rgb, (255 - 150 * soft + .5).astype(np.uint8)])
-    Image.fromarray(rgb).save(os.path.join(OUT, f'{STEM}-colour.webp'), quality=86, alpha_quality=40, exact=True, method=6)
-    Image.fromarray((np.clip(form, 0, 1) * 255 + .5).astype(np.uint8)).save(os.path.join(OUT, f'{STEM}-form.webp'), quality=80, method=6)
+    Image.fromarray(rgb).save(os.path.join(OUT, f'{STEM}-colour.webp'), quality=SHARP[0], alpha_quality=40, exact=True, method=6)
+    Image.fromarray((np.clip(form, 0, 1) * 255 + .5).astype(np.uint8)).save(os.path.join(OUT, f'{STEM}-form.webp'), quality=SHARP[1], method=6)
     write(os.path.join(OUT, f'{STEM}.glb'), shapes, 'Chronoglobe, CC BY-SA 4.0; bodies from the MakeHuman base mesh, CC0')
 
 

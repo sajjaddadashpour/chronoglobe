@@ -71,7 +71,9 @@ export class Walk {
   to(p, dx, dy) { const x = p.x + dx, y = p.y + dy, z = this.floor(x, y, p.z); return z === null || p.z - z > STEP || this.blocked(x, y, z) ? null : { x, y, z }; }
   // The same spot in this date for a visitor who comes from another one at p, or null when it is no place to stand: far from everything this date shows (`near`: its start
   // and its stops), inside a wall, under the earth, or on ground that lies much higher or lower than before.
-  kept(p, near) {
+  // `loose`: the place says that one stands still while the date changes; then one is set on whatever ground lies there now, and at most a few steps aside.
+  kept(p, near, loose = false) {
+    if (loose) { if (!near.some(([x, y]) => Math.hypot(x - p.x, y - p.y) < 150)) return null; for (const r of [0, .6, 1.2, 2, 3, 4.5, 6]) for (let k = 0; k < (r ? 12 : 1); k++) { const x = p.x + Math.cos(k * Math.PI / 6) * r, y = p.y + Math.sin(k * Math.PI / 6) * r, g = this.ground(x, y); let s = this.start(x, y, Math.max(p.z, g) + 2); if (s.z === null || g > s.z + STEP) s = this.start(x, y); if (s.z !== null && !this.blocked(s.x, s.y, s.z)) return s; } return null; }
     const s = this.start(p.x, p.y, p.z + 2); if (s.z === null || Math.abs(s.z - p.z) >= 4 || this.ground(p.x, p.y) > s.z + STEP + 2) return null;
     return near.some(([x, y]) => Math.hypot(x - p.x, y - p.y) < 150) && !this.blocked(s.x, s.y, s.z) ? s : null;
   }

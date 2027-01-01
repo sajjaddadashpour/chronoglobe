@@ -1,0 +1,3632 @@
+{
+ "_doc": "DRAFT, not reviewed. Shared place file: one record of dates, phases, elements and sources for the 3D place and for stories about it. Format: docs/places.md. Hand-edited; rebuild the models with node tools/places/build.mjs todaiji after a change.",
+ "format": "chronoglobe-place",
+ "format_version": 1,
+ "slug": "todaiji",
+ "name": "Todaiji",
+ "site": "Tōdai-ji",
+ "summary": "Japan, 752. After years of sickness an emperor asked his people for one twig or one handful of earth, and made a bronze Buddha with them. Be there on the day his eyes are opened, in the yard where he was cast, and in the snow of 1689, when he had no roof.",
+ "reviewed": "2026-12-31",
+ "stay": true,
+ "welcome": {
+  "text": "Japan, 752. Thousands of people have gathered round a statue that took years to make. In a few moments, a monk will paint its eyes. Many of those standing outside will never see the brush. But they are holding something that ties them to it.",
+  "guide": "Witness the ceremony",
+  "begin": "Discover how it was built",
+  "free": "Explore freely"
+ },
+ "frame": {
+  "_doc": "Plan axes in metres: x to the east, y to the north, z up from about 102 m above the sea. The zero point is the middle of the Great Buddha Hall.",
+  "origin": {
+   "lat": 34.68898,
+   "lng": 135.83985
+  },
+  "plan_north_west_of_true_north_deg": 0,
+  "placement": {
+   "label": "confirmed",
+   "why": "The hall of today stands on the terrace of the first one, and the Buddha has never been moved.",
+   "sources": [
+    "todaiji-hall",
+    "pamphlet"
+   ]
+  }
+ },
+ "phases": [
+  {
+   "id": "building",
+   "name": "The casting",
+   "from": null,
+   "to": 751,
+   "year": 748,
+   "invite": "the yard where the Buddha was cast",
+   "date": "an autumn morning in 748",
+   "text": "Nara, the capital of Japan. At the foot of the hills a Buddha of bronze is being cast, ring by ring.",
+   "start": {
+    "at": [
+     -4,
+     -80
+    ],
+    "look": [
+     0,
+     -2,
+     15
+    ],
+    "above": {
+     "from": [
+      560,
+      90,
+      300
+     ],
+     "look": [
+      -700,
+      -300,
+      -40
+     ],
+     "by": [
+      [
+       330,
+       -190,
+       190
+      ],
+      [
+       90,
+       -260,
+       92
+      ],
+      [
+       -6,
+       -170,
+       34
+      ]
+     ],
+     "secs": 19,
+     "r": 420
+    }
+   },
+   "sources": [
+    "casting-study",
+    "pref-nara"
+   ]
+  },
+  {
+   "id": "complete",
+   "name": "The day the eyes open",
+   "from": 752,
+   "to": 1179,
+   "year": 752,
+   "invite": "the day the Buddha’s eyes were painted",
+   "date": "a morning in early summer in 752",
+   "text": "Nara, the capital of Japan. Today the eyes of the Great Buddha are painted.",
+   "start": {
+    "at": [
+     0,
+     -99
+    ],
+    "look": [
+     0,
+     -10,
+     17
+    ],
+    "above": {
+     "from": [
+      640,
+      120,
+      330
+     ],
+     "look": [
+      -700,
+      -260,
+      -40
+     ],
+     "by": [
+      [
+       430,
+       -200,
+       215
+      ],
+      [
+       170,
+       -310,
+       125
+      ],
+      [
+       14,
+       -200,
+       66
+      ],
+      [
+       4,
+       -132,
+       40
+      ],
+      [
+       1,
+       -108,
+       24
+      ]
+     ],
+     "secs": 20,
+     "r": 460
+    }
+   },
+   "sources": [
+    "ceremony",
+    "shomu-exhibit"
+   ]
+  },
+  {
+   "id": "snow",
+   "name": "The first snow",
+   "from": 1180,
+   "to": 1708,
+   "year": 1689,
+   "invite": "the Buddha in the snow, without a roof",
+   "date": "a winter day in 1689",
+   "text": "Nara, Japan. The hall has burned twice. The Great Buddha sits under the open sky, and it is snowing.",
+   "start": {
+    "at": [
+     0,
+     -92
+    ],
+    "look": [
+     0,
+     0,
+     13.5
+    ],
+    "above": {
+     "from": [
+      430,
+      -40,
+      210
+     ],
+     "look": [
+      -500,
+      -260,
+      -30
+     ],
+     "by": [
+      [
+       250,
+       -230,
+       120
+      ],
+      [
+       90,
+       -210,
+       50
+      ],
+      [
+       10,
+       -150,
+       18
+      ]
+     ],
+     "secs": 19,
+     "r": 380
+    }
+   },
+   "sources": [
+    "kokei-wiki",
+    "basho-snow"
+   ]
+  },
+  {
+   "id": "after",
+   "name": "Today",
+   "from": 1709,
+   "to": null,
+   "year": 2026,
+   "invite": "the Buddha and his visitors today",
+   "date": "today",
+   "text": "Nara, Japan. The hall has burned twice. The Buddha still sits where he was cast.",
+   "start": {
+    "at": [
+     9,
+     -152
+    ],
+    "look": [
+     0,
+     -118,
+     9
+    ],
+    "above": {
+     "from": [
+      600,
+      -60,
+      300
+     ],
+     "look": [
+      -700,
+      -300,
+      -40
+     ],
+     "by": [
+      [
+       400,
+       -330,
+       190
+      ],
+      [
+       150,
+       -360,
+       90
+      ],
+      [
+       30,
+       -250,
+       34
+      ]
+     ],
+     "secs": 18,
+     "r": 420
+    }
+   },
+   "sources": [
+    "todaiji-hall",
+    "pamphlet"
+   ]
+  }
+ ],
+ "evidence_kinds": {
+  "survives": "Survives today",
+  "excavated": "Known from excavation",
+  "reconstructed": "Reconstructed",
+  "disagree": "Specialists disagree",
+  "illustration": "Illustration"
+ },
+ "buildings": {
+  "land": "Land and trees",
+  "yard": "The casting yard",
+  "temple": "The temple of 752",
+  "winter": "The winter of 1689",
+  "today": "The temple today",
+  "people": "People",
+  "sound": "Sound"
+ },
+ "elements": [
+  {
+   "id": "land",
+   "building": "land",
+   "name": "The ground and the hills",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "A shelf cut into the foot of the eastern hills of Nara, with the plain to the west and wooded hills to the east.",
+   "assumed": [
+    "The heights before today. The satellite saw roofs and trees too.",
+    "The level court and the slopes at its edge."
+   ],
+   "sources": [
+    {
+     "id": "copernicus",
+     "says": "Heights today."
+    },
+    {
+     "id": "todaiji-hall",
+     "says": "The hall stands where the first one stood."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "standing",
+    "snow": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "planting",
+   "building": "land",
+   "name": "Cedars, pines and shade trees",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Cedars and pines on the slopes, round trees at the edge of the temple.",
+   "assumed": [
+    "Every tree: its kind, its place and its age."
+   ],
+   "sources": [
+    {
+     "id": "copernicus",
+     "says": "Wooded hills stand here today."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "standing",
+    "snow": "standing",
+    "after": "standing"
+   },
+   "why": "We found no list of the trees of the eighth century."
+  },
+  {
+   "id": "hokkedo",
+   "building": "temple",
+   "name": "The Hokke-do, the hall on the slope",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "A hall on the eastern slope, older than the Great Buddha Hall. It is one of the few parts of the temple that never burned.",
+   "assumed": [
+    "Its look in the eighth century. A front hall was joined to it later, and we do not show that.",
+    "Its exact place, set by us from the map."
+   ],
+   "sources": [
+    {
+     "id": "stories-temple",
+     "says": "The Hokke-do is among the oldest buildings of Todaiji."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "standing",
+    "snow": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "bank",
+   "building": "yard",
+   "name": "The bank of earth round the figure",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "After each pour the workers heaped earth against the mould, up to its rim, and worked from the top of the heap. After four pours the Buddha is buried to the chest.",
+   "assumed": [
+    "Its size, its slopes and the way up. We made it wide enough for furnaces and people.",
+    "That four of the eight pours are done on this day."
+   ],
+   "sources": [
+    {
+     "id": "casting-study",
+     "says": "Eight pours from the bottom up, with earth heaped round the mould and furnaces set on it."
+    },
+    {
+     "id": "pref-nara",
+     "says": "Cast from 747 to 749."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "absent",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "buddha-clay",
+   "building": "yard",
+   "name": "The figure of clay",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A full-size Buddha of clay over a frame of wood and bamboo. The mould is taken from it. Then its skin is scraped away by the thickness of the metal, and bronze fills the gap.",
+   "assumed": [
+    "Its colour, its cracks and the marks of tools.",
+    "The face. The first face is lost, and ours follows statues of the same age and the old measures."
+   ],
+   "sources": [
+    {
+     "id": "casting-study",
+     "says": "A figure of earth on a frame, made in about fifteen months, and how the mould was taken from it."
+    },
+    {
+     "id": "ikeuchi",
+     "says": "The old measures: 15.85 m high, the face 4.74 m long."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "absent",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "mould",
+   "building": "yard",
+   "name": "The outer mould",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Thick plates of clay, pressed on the figure, taken off, dried, burned hard and set up again with a gap. The bright line in the gap is the top of the fourth pour.",
+   "assumed": [
+    "The size and number of the plates, and how they were held."
+   ],
+   "sources": [
+    {
+     "id": "casting-study",
+     "says": "The outer mould was made in pieces, tier by tier."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "absent",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "furnaces",
+   "building": "yard",
+   "name": "Furnaces and treadle bellows",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Shafts of clay, fed with charcoal and copper from above. Men tread a rocking board to blow air into the fire. The metal runs down a gutter into the mould.",
+   "assumed": [
+    "How many there were, their shape and where they stood. We show a few of what may have been dozens.",
+    "Treadle bellows of this kind in 748."
+   ],
+   "sources": [
+    {
+     "id": "casting-study",
+     "says": "Furnaces stood on the bank round the figure, with channels to the mould."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "absent",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "scaffold",
+   "building": "yard",
+   "name": "Scaffolds and shear legs",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Round poles tied together, ladders and a three-legged lift for the heavy plates.",
+   "assumed": [
+    "All of it. No scaffold is described."
+   ],
+   "sources": [
+    {
+     "id": "casting-study",
+     "says": "The plates were lifted off and set back."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "absent",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "why": "Something like it must have stood here. Its form is ours."
+  },
+  {
+   "id": "stores",
+   "building": "yard",
+   "name": "Copper, charcoal and clay",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Bars of copper, bales of charcoal, a pit of clay. About five hundred tonnes of copper went into the Buddha.",
+   "assumed": [
+    "The shape of the bars and the bales, and where they lay."
+   ],
+   "sources": [
+    {
+     "id": "casting-study",
+     "says": "About 500 tonnes of copper."
+    },
+    {
+     "id": "nara-wu",
+     "says": "Another reckoning gives 241 tonnes."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "absent",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "timber-yard",
+   "building": "yard",
+   "name": "A post for the hall to come",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A trunk on trestles, half still square and half already round. The hall will need eighty-four posts.",
+   "assumed": [
+    "That posts were cut here and in this year."
+   ],
+   "sources": [
+    {
+     "id": "hall-wiki",
+     "says": "The first hall had 84 posts."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "absent",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "why": "The hall was built after the casting. When the first trunks came, we do not know."
+  },
+  {
+   "id": "sheds",
+   "building": "yard",
+   "name": "Sheds and stores",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Plain roofs of bark over workshops, stores and tools.",
+   "assumed": [
+    "All of them."
+   ],
+   "sources": [
+    {
+     "id": "casting-study",
+     "says": "The work took years and hundreds of hands."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "absent",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "why": "We found no plan of the yard."
+  },
+  {
+   "id": "workers",
+   "building": "yard",
+   "name": "The people of the yard",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Founders, porters, carpenters, potters, monks and cooks.",
+   "assumed": [
+    "Each person, their clothes and where they stand.",
+    "We show a few dozen. On many days there were far more."
+   ],
+   "sources": [
+    {
+     "id": "nara-wu",
+     "says": "Labour of more than two million man-days is recorded."
+    },
+    {
+     "id": "goodwin",
+     "says": "Whether such numbers can be true is doubted."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "absent",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "why": "No picture of the work survives."
+  },
+  {
+   "id": "hall",
+   "building": "temple",
+   "name": "The first Great Buddha Hall",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Eleven bays wide, about 86 by 50 metres, two roofs of tiles, posts painted red. It burned in 1180.",
+   "assumed": [
+    "All above the ground. The parts follow the golden hall of Toshodaiji, a smaller hall of the same century.",
+    "The colours and the painted ceiling.",
+    "That plan and roof were just finished on this day."
+   ],
+   "sources": [
+    {
+     "id": "hall-wiki",
+     "says": "A stone tablet of the temple gave 29 by 17 jo and 84 posts."
+    },
+    {
+     "id": "ikeuchi",
+     "says": "A digital model of the first hall, made in the same way after Toshodaiji."
+    },
+    {
+     "id": "pref-nara",
+     "says": "88 by 52 metres and 47 metres high."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "hall-height",
+   "building": "temple",
+   "name": "How high was the first hall?",
+   "evidence": "disagree",
+   "label": "debated",
+   "what": "We show about 47 metres to the ridge.",
+   "assumed": [
+    "The height we chose. It leaves room for the Buddha and for the ceiling above him."
+   ],
+   "sources": [
+    {
+     "id": "hall-wiki",
+     "says": "The tablet gave 12.6 jo, about 37 metres."
+    },
+    {
+     "id": "pref-nara",
+     "says": "About 47 metres."
+    },
+    {
+     "id": "todaiji-hall",
+     "says": "The temple says that today’s hall, 48.7 metres high, has the height of the first."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "readings": [
+    {
+     "text": "About 37 metres, as the old tablet says.",
+     "sources": [
+      "hall-wiki"
+     ]
+    },
+    {
+     "text": "About 47 metres or a little more, near to the hall of today.",
+     "sources": [
+      "pref-nara",
+      "todaiji-hall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "buddha",
+   "building": "temple",
+   "name": "The Great Buddha on his first day",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Rushana, the Buddha whose light reaches every world. Seated, 15.85 metres high, new bronze. Only the face is gilded.",
+   "assumed": [
+    "The face and the folds of the robe, shaped by us after statues of the same age.",
+    "How far the gilding had come. It had begun only weeks before.",
+    "The number of curls: 966 is an old record, and today’s head has half as many."
+   ],
+   "sources": [
+    {
+     "id": "ikeuchi",
+     "says": "The old measures of the whole figure and its parts."
+    },
+    {
+     "id": "casting-study",
+     "says": "Gilding began in the third month of 752, after which the eyes were opened."
+    },
+    {
+     "id": "curls",
+     "says": "966 curls in the old record, 492 counted today."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "lotus",
+   "building": "temple",
+   "name": "The lotus under him",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "A seat of bronze petals. Each large petal is engraved with a whole universe: a Buddha teaching, and below him many worlds, one above the other.",
+   "assumed": [
+    "The petals may not have been in place on this day. Some scholars date them to the years after 752.",
+    "The lines on our petals. They are our own drawing after descriptions, not a copy."
+   ],
+   "sources": [
+    {
+     "id": "jaanus",
+     "says": "Petals about two metres tall. Some are left from about 750."
+    },
+    {
+     "id": "todaiji-hall",
+     "says": "The petals show the World of the Lotus Treasury."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "snow": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "banners",
+   "building": "temple",
+   "name": "Banners, canopies and high seats",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The hall was decked with banners of embroidery and with flowers made by hand. Canopies hung over the monks who read and explained the sutra.",
+   "assumed": [
+    "Their colours, their patterns and where each one hung."
+   ],
+   "sources": [
+    {
+     "id": "ceremony",
+     "says": "Banners, canopies and artificial flowers decked the hall and the court."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "brush",
+   "building": "temple",
+   "name": "The brush and its platform",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A high platform before the face. From here a monk painted the pupils with a large brush.",
+   "assumed": [
+    "The platform and the gangway. Nobody says how the monk came up to the eyes.",
+    "Where the cord was tied."
+   ],
+   "sources": [
+    {
+     "id": "ceremony",
+     "says": "The monk took the brush and painted the eyes."
+    },
+    {
+     "id": "shosoin",
+     "says": "Brush and cord are kept in the Shosoin store."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "cord",
+   "building": "temple",
+   "name": "The blue cord",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "A cord of blue silk was tied to the brush. People in the crowd held it, so that all of them painted the eyes together.",
+   "assumed": [
+    "The way it ran, and how many cords hung from the brush. Ours are three."
+   ],
+   "sources": [
+    {
+     "id": "ceremony",
+     "says": "The cord, about 197 metres long, was held by those who were there."
+    },
+    {
+     "id": "shosoin",
+     "says": "It still exists."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "snow": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "altar",
+   "building": "temple",
+   "name": "The altar",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A table with incense, lamps and vases.",
+   "assumed": [
+    "Its form and what stood on it."
+   ],
+   "sources": [
+    {
+     "id": "ceremony",
+     "says": "Offerings were made before the Buddha."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "why": "The gifts are recorded, but not this table."
+  },
+  {
+   "id": "lantern",
+   "building": "temple",
+   "name": "The bronze lantern",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Eight sides, 4.6 metres high. Heavenly musicians play on four of them and lions run on the doors.",
+   "assumed": [
+    "Our musicians and lions are simpler than the real ones.",
+    "That it stood here on this very day."
+   ],
+   "sources": [
+    {
+     "id": "nippon-lantern",
+     "says": "Thought to have been given at the ceremony of 752."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "snow": "absent",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "stage",
+   "building": "temple",
+   "name": "The stage and the drums",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Dancers from many lands and families performed before the hall: songs of the court, warriors’ dances, music from Tang China, Korea and Lin-yi in today’s Vietnam.",
+   "assumed": [
+    "The size of the stage and its place.",
+    "The drums, drawn after later ones."
+   ],
+   "sources": [
+    {
+     "id": "ceremony",
+     "says": "The order of music and dance."
+    },
+    {
+     "id": "pref-nara",
+     "says": "Dances of Japan, Tang, Korea and Champa."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "offerings",
+   "building": "temple",
+   "name": "Gifts of the temples",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The four great temples of the capital brought rare gifts. We show trees of silk flowers.",
+   "assumed": [
+    "Their form."
+   ],
+   "sources": [
+    {
+     "id": "ceremony",
+     "says": "Daianji, Yakushiji, Gangoji and Kofukuji gave offerings."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "corridors",
+   "building": "temple",
+   "name": "The corridors round the court",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Roofed walks with green lattice windows close the court on all sides and join the hall.",
+   "assumed": [
+    "Their size, which we took from a figure we could not check at its source.",
+    "That all of them were finished on this day."
+   ],
+   "sources": [
+    {
+     "id": "hall-wiki",
+     "says": "Corridors ran round the court."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "middle-gate",
+   "building": "temple",
+   "name": "The middle gate",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The gate between the court and the world outside.",
+   "assumed": [
+    "Its size and its roofs, after gates of the same age."
+   ],
+   "sources": [
+    {
+     "id": "hall-wiki",
+     "says": "A middle gate stood in the south."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "west-tower",
+   "building": "temple",
+   "name": "The west pagoda, half built",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Two pagodas of seven storeys were planned. One is growing behind its scaffold.",
+   "assumed": [
+    "How far it had come on this day."
+   ],
+   "sources": [
+    {
+     "id": "pagoda",
+     "says": "The pagodas were finished after the ceremony. They may have been about 70 or about 100 metres high."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "started",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "monks",
+   "building": "people",
+   "name": "The monks",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The record counts 10,026 people, nearly all of them monks and novices. We show a few hundred.",
+   "assumed": [
+    "Each face, and the place of each one.",
+    "The colours of the robes."
+   ],
+   "sources": [
+    {
+     "id": "ceremony",
+     "says": "The numbers of readers, chanters, scatterers of flowers and others."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "people",
+   "building": "people",
+   "name": "Court and guests",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Officials and ladies of the court, musicians, guards.",
+   "assumed": [
+    "Each person and where they stand.",
+    "We do not draw the old emperor or the empress."
+   ],
+   "sources": [
+    {
+     "id": "ceremony",
+     "says": "The court sat in the eastern hall, and officials stood in the court."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "why": "The record names groups. It does not say how they looked."
+  },
+  {
+   "id": "painter",
+   "building": "people",
+   "name": "The monk who paints the eyes",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Bodhisena, a monk from India. The old emperor was too weak to hold the brush, so Bodhisena did it.",
+   "assumed": [
+    "His face, his robe, the way he stood. We show him from behind."
+   ],
+   "sources": [
+    {
+     "id": "ceremony",
+     "says": "The monk Bodhisena took the brush and painted the eyes."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "why": "That he did it is on record. No picture of him from his own time is known to us."
+  },
+  {
+   "id": "dancers",
+   "building": "people",
+   "name": "The dancers with masks",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A masked play called gigaku. Its masks from this very day are still kept, with the date written inside.",
+   "assumed": [
+    "Our masks are simple shapes, not copies."
+   ],
+   "sources": [
+    {
+     "id": "gigaku",
+     "says": "Masks dated the ninth day of the fourth month of 752."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "hall-now",
+   "building": "today",
+   "name": "The hall of 1709",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Seven bays wide, 57 metres. The first had eleven. The monk Kokei gathered the money for it, and it was not enough for more.",
+   "assumed": [
+    "Small parts and the inside of the roof."
+   ],
+   "sources": [
+    {
+     "id": "todaiji-hall",
+     "says": "57.012 by 50.480 metres, 48.742 metres high, built under the monk Kokei."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "snow": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "buddha-now",
+   "building": "today",
+   "name": "The Great Buddha today",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "14.98 metres high. The head was cast around 1690, and the eyes were opened in 1692. The hands are older repairs. Parts of the legs and of the seat are still from the eighth century.",
+   "assumed": [
+    "Our shape is not a scan. It follows the published measures."
+   ],
+   "sources": [
+    {
+     "id": "ikeuchi",
+     "says": "14.98 metres, the face 5.33 metres long."
+    },
+    {
+     "id": "pamphlet",
+     "says": "The head fell in 855. The hall burned in 1180 and in 1567. The eyes were opened again in 861, 1185 and 1692."
+    },
+    {
+     "id": "curls",
+     "says": "492 curls."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "snow": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "lotus-now",
+   "building": "today",
+   "name": "The petals that came through",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "Some petals are still the first ones. On them the old lines can be read.",
+   "assumed": [
+    "The lines, which are our own drawing.",
+    "Which petal is old and which is a repair."
+   ],
+   "sources": [
+    {
+     "id": "jaanus",
+     "says": "Some petals are from about 750."
+    },
+    {
+     "id": "todaiji-hall",
+     "says": "They show the World of the Lotus Treasury."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "snow": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "halo",
+   "building": "today",
+   "name": "The great halo",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Gilded wood with small Buddhas in it. It was made after the hall.",
+   "assumed": [
+    "Its pattern is simplified.",
+    "The two seated figures beside the Buddha are not shown."
+   ],
+   "sources": [
+    {
+     "id": "hall-wiki",
+     "says": "Halo and side figures of the Edo period."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "snow": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "lantern-now",
+   "building": "today",
+   "name": "The same lantern",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "It has stood before the hall since the eighth century, through two fires.",
+   "assumed": [
+    "Our musicians and lions are simpler than the real ones.",
+    "What was repaired."
+   ],
+   "sources": [
+    {
+     "id": "nippon-lantern",
+     "says": "The oldest and largest of its kind in Japan."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "snow": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "corridors-now",
+   "building": "today",
+   "name": "Today’s corridors",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Corridors of the eighteenth century and later.",
+   "assumed": [
+    "Drawn like the older ones. The court of today is smaller in places."
+   ],
+   "sources": [
+    {
+     "id": "hall-wiki",
+     "says": "Corridors and gate of the Edo period."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "snow": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "gate-now",
+   "building": "today",
+   "name": "Today’s middle gate",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "The gate of the eighteenth century. Visitors usually come in at its side.",
+   "assumed": [
+    "Its details."
+   ],
+   "sources": [
+    {
+     "id": "hall-wiki",
+     "says": "Corridors and gate of the Edo period."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "snow": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "altar-now",
+   "building": "today",
+   "name": "Incense and flowers",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "What stands before the Buddha today.",
+   "assumed": [
+    "Simplified by us."
+   ],
+   "sources": [
+    {
+     "id": "todaiji-hall",
+     "says": "The hall is in use."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "snow": "absent",
+    "after": "standing"
+   },
+   "why": "The real table holds more and other things."
+  },
+  {
+   "id": "visitors",
+   "building": "today",
+   "name": "Visitors and two monks",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "People who came to see the Buddha, children at the post with the hole, two monks on their way.",
+   "assumed": [
+    "All of them."
+   ],
+   "sources": [
+    {
+     "id": "pamphlet",
+     "says": "The hall is open every day."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "snow": "absent",
+    "after": "standing"
+   },
+   "why": "They only show the scale."
+  },
+  {
+   "id": "animals",
+   "building": "land",
+   "name": "Deer",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "More than a thousand wild deer live around the temple. They count as messengers of the gods of the Kasuga shrine.",
+   "assumed": [
+    "Where these ones stand."
+   ],
+   "sources": [
+    {
+     "id": "deer",
+     "says": "1,465 deer in 2025."
+    },
+    {
+     "id": "deer-mlit",
+     "says": "About 1,300 wild deer live in Nara Park; they are messengers of a god of the Kasuga shrine."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "snow": "standing",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "capital",
+   "building": "land",
+   "name": "Heijo, the capital",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "The capital of Japan, laid out like a chessboard in the plain west of the temple.",
+   "assumed": [
+    "Every house. Only the grid, the palace and the great temples follow the digs.",
+    "The lines are rounded to some tens of metres."
+   ],
+   "sources": [
+    {
+     "id": "nabunken",
+     "says": "The plan of the city as it was dug."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "standing",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "afar": true
+  },
+  {
+   "id": "city-now",
+   "building": "land",
+   "name": "The city of today",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Roofs of modern Nara, only to show that a city lies there.",
+   "assumed": [
+    "Every house."
+   ],
+   "sources": [
+    {
+     "id": "copernicus",
+     "says": "The plain is built over."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "snow": "absent",
+    "after": "standing"
+   },
+   "afar": true,
+   "why": "We did not draw the real streets."
+  },
+  {
+   "id": "clutter",
+   "building": "yard",
+   "name": "Brushwood, shards and straw",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "What lies about where hundreds of people work: bundles of brushwood, broken pieces of the mould, straw.",
+   "assumed": [
+    "All of it."
+   ],
+   "sources": [
+    {
+     "id": "casting-study",
+     "says": "The outer mould was broken off after each pour."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "absent",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "why": "A yard like this was not tidy. What lay where is ours."
+  },
+  {
+   "id": "meal",
+   "building": "yard",
+   "name": "The kitchen",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Hearths of clay, iron pots, bowls of rice, jars of salty paste.",
+   "assumed": [
+    "All of it. The food follows lists from another workplace in Nara."
+   ],
+   "sources": [
+    {
+     "id": "rations",
+     "says": "What the scribes of the sutra office ate, about 760."
+    },
+    {
+     "id": "food-751",
+     "says": "The offerings and meals of 751 and after, from documents of the Shosoin."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "absent",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "why": "We found no list of meals from the casting yard."
+  },
+  {
+   "id": "eaters",
+   "building": "people",
+   "name": "People at their meal",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Men who rest and eat, a cook, a girl.",
+   "assumed": [
+    "Each of them."
+   ],
+   "sources": [
+    {
+     "id": "rations",
+     "says": "Daily rice, seaweed and hishio."
+    },
+    {
+     "id": "lowe",
+     "says": "Scribes asked for leave, and for wine as medicine."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "absent",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "why": "The lists give food, not faces."
+  },
+  {
+   "id": "chairs",
+   "building": "temple",
+   "name": "Three empty seats",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Seats for Shomu, Komyo and Koken, the family that began the work.",
+   "assumed": [
+    "Their form and their place."
+   ],
+   "sources": [
+    {
+     "id": "ceremony",
+     "says": "The retired emperor, his wife and the empress their daughter came to the hall."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "why": "That the three were present is recorded. Where they sat is not known to us."
+  },
+  {
+   "id": "medicine",
+   "building": "temple",
+   "name": "The empress’s medicines",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Jars, chests and silk bags with labels.",
+   "assumed": [
+    "That medicines were given out in this court on this day.",
+    "The shape of each thing."
+   ],
+   "sources": [
+    {
+     "id": "komyo-sogo",
+     "says": "A house for medicines in 730, a house for the poor and orphans, and sixty medicines given in 756."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "why": "The houses and the gift are recorded. This table is our way to show them."
+  },
+  {
+   "id": "healers",
+   "building": "people",
+   "name": "A lady of the empress’s household, and those who are ill",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "They stand for the people whom the two houses helped.",
+   "assumed": [
+    "Each of them. The empress herself is not drawn."
+   ],
+   "sources": [
+    {
+     "id": "komyo-sogo",
+     "says": "Komyo’s care for the ill and the poor."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "why": "No list of those who were helped survives."
+  },
+  {
+   "id": "buddha-snow",
+   "building": "winter",
+   "name": "The Great Buddha under the open sky",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "The statue in the winter of 1689, while it was being mended.",
+   "assumed": [
+    "The head. We show the one that is there today. How far it was done in this winter is not known to us.",
+    "The colour, and every patch."
+   ],
+   "sources": [
+    {
+     "id": "daibutsu-wiki",
+     "says": "Damage of 1567, the head patched with sheets of copper, the shed that fell in 1610, repairs from 1686, eyes opened in 1692."
+    },
+    {
+     "id": "kokei-wiki",
+     "says": "Work began in 1686."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "snow": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "lotus-snow",
+   "building": "winter",
+   "name": "The petals in the snow",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "The seat of the statue. Some of its petals are from the eighth century.",
+   "assumed": [
+    "The lines, which are our own drawing."
+   ],
+   "sources": [
+    {
+     "id": "jaanus",
+     "says": "Petals of about 750 are left."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "snow": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "old-base",
+   "building": "winter",
+   "name": "The platform and the stones of the burned hall",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The terrace of the hall, with the stones that carried its posts.",
+   "assumed": [
+    "How much of it could be seen in 1689. The stones follow the plan of the first hall.",
+    "The burned stumps and the broken tiles."
+   ],
+   "sources": [
+    {
+     "id": "hall-wiki",
+     "says": "The hall of 1195 stood on the place of the first and burned in 1567."
+    },
+    {
+     "id": "daibutsu-wiki",
+     "says": "No hall stood from 1567 to 1709."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "snow": "standing",
+    "after": "absent"
+   },
+   "dates": "reconstructed"
+  },
+  {
+   "id": "lantern-snow",
+   "building": "winter",
+   "name": "The lantern in the snow",
+   "evidence": "survives",
+   "label": "confirmed",
+   "what": "It came through both fires and stood here all the time.",
+   "assumed": [
+    "Our musicians and lions are simpler than the real ones."
+   ],
+   "sources": [
+    {
+     "id": "nippon-lantern",
+     "says": "The oldest and largest of its kind in Japan."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "snow": "standing",
+    "after": "absent"
+   }
+  },
+  {
+   "id": "repair-yard",
+   "building": "winter",
+   "name": "The founders’ workshop and scaffold",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A furnace under a roof, bars of copper, new plates of bronze, a scaffold behind the statue.",
+   "assumed": [
+    "All of it."
+   ],
+   "sources": [
+    {
+     "id": "kokei-wiki",
+     "says": "The repair of the statue, 1686 to 1691, and a gift of copper from Osaka."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "snow": "standing",
+    "after": "absent"
+   },
+   "why": "That the statue was mended is on record. What the workshop looked like, and where it stood, is not known to us."
+  },
+  {
+   "id": "huts",
+   "building": "winter",
+   "name": "Huts and logs",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Houses with roofs of straw, for the monks and the workers.",
+   "assumed": [
+    "All of them."
+   ],
+   "sources": [
+    {
+     "id": "kokei-wiki",
+     "says": "The work went on for years."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "snow": "standing",
+    "after": "absent"
+   },
+   "why": "We found no picture of this place from 1689."
+  },
+  {
+   "id": "gifts",
+   "building": "winter",
+   "name": "The place for gifts",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A roof on four posts, a box for coins, papers with names.",
+   "assumed": [
+    "All of it. The marks on the papers are not real writing."
+   ],
+   "sources": [
+    {
+     "id": "kokei-wiki",
+     "says": "He asked for “one sheet of paper, half a coin”."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "snow": "standing",
+    "after": "absent"
+   },
+   "why": "He collected in many places. This one is ours."
+  },
+  {
+   "id": "beggars",
+   "building": "people",
+   "name": "Monks who collect, and people who give",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Kokei’s helpers, a few townspeople, a child.",
+   "assumed": [
+    "Each of them. Kokei himself is not drawn. Some wear clothes of an older cut."
+   ],
+   "sources": [
+    {
+     "id": "kokei-wiki",
+     "says": "Gifts from all over the country."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "snow": "standing",
+    "after": "absent"
+   },
+   "why": "Their names are not known to us."
+  },
+  {
+   "id": "founders",
+   "building": "people",
+   "name": "The founders of 1689",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Men at the furnace and on the scaffold.",
+   "assumed": [
+    "Each of them."
+   ],
+   "sources": [
+    {
+     "id": "daibutsu-wiki",
+     "says": "The statue was ready in 1691."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "snow": "standing",
+    "after": "absent"
+   },
+   "why": "Their faces are not known to us."
+  },
+  {
+   "id": "poet",
+   "building": "people",
+   "name": "A traveller",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "He stands for the poet Matsuo Basho, who saw the Buddha in the snow this winter.",
+   "assumed": [
+    "His face, his clothes and the spot."
+   ],
+   "sources": [
+    {
+     "id": "basho-snow",
+     "says": "The poem and its two forms."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "snow": "standing",
+    "after": "absent"
+   },
+   "why": "We draw a traveller, not a portrait."
+  },
+  {
+   "id": "town-snow",
+   "building": "land",
+   "name": "Nara, a small town",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Houses close under the temples, fields where the palace stood.",
+   "assumed": [
+    "Every house."
+   ],
+   "sources": [
+    {
+     "id": "kokei-wiki",
+     "says": "Nara in the Edo period."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "snow": "standing",
+    "after": "absent"
+   },
+   "afar": true,
+   "why": "We did not draw the real streets."
+  },
+  {
+   "id": "hole",
+   "building": "today",
+   "name": "The post with a hole",
+   "evidence": "survives",
+   "label": "unchecked",
+   "what": "A hole of about 37 by 30 centimetres goes through the foot of a post behind the Buddha. People crawl through it for luck.",
+   "assumed": [
+    "Which post it is. We put it to the right behind the figure."
+   ],
+   "sources": [
+    {
+     "id": "hole-news",
+     "says": "The hole, its size, and that it was opened again in June 2023."
+    },
+    {
+     "id": "hole-atlas",
+     "says": "The custom."
+    },
+    {
+     "id": "hall-wiki",
+     "says": "A post in the hall has a hole, said to be as large as the nostril of the Great Buddha; to crawl through it is said to bring a good year or a clear head."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "snow": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "nigatsudo",
+   "building": "today",
+   "name": "The Nigatsu-do",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "The Hall of the Second Month, on the hill. It burned in 1667 and was built again in 1669.",
+   "assumed": [
+    "Small parts, and its exact height above the court."
+   ],
+   "sources": [
+    {
+     "id": "shuni-e-2",
+     "says": "The rite of March in this hall."
+    },
+    {
+     "id": "shuni-e",
+     "says": "What the temple says about it."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "absent",
+    "snow": "absent",
+    "after": "standing"
+   }
+  },
+  {
+   "id": "voice-yard",
+   "building": "sound",
+   "name": "Hammers, bellows and a work song",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Blows, breath of the bellows and voices.",
+   "assumed": [
+    "Made by us with a computer, the singing too. It has no words."
+   ],
+   "sources": [
+    {
+     "id": "casting-study",
+     "says": "Bellows and furnaces stood here."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "absent",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "why": "Nobody wrote down how it sounded."
+  },
+  {
+   "id": "voice-chant",
+   "building": "sound",
+   "name": "Chanting",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Many voices singing together, far off.",
+   "assumed": [
+    "A computer made these voices. They sing one slow line of ours and no words. How the sutra was sung in 752 is not known."
+   ],
+   "sources": [
+    {
+     "id": "ceremony",
+     "says": "Two hundred chanters took part."
+    }
+   ],
+   "phases": {
+    "building": "absent",
+    "complete": "standing",
+    "snow": "absent",
+    "after": "absent"
+   },
+   "why": "The melody of that day is lost."
+  },
+  {
+   "id": "music",
+   "building": "sound",
+   "name": "Music",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A slow piece for flute, mouth organ and drum.",
+   "assumed": [
+    "Composed for this walk and played by a computer. It is not an old piece."
+   ],
+   "sources": [
+    {
+     "id": "pref-nara",
+     "says": "Music of several lands was played at the ceremony."
+    }
+   ],
+   "phases": {
+    "building": "standing",
+    "complete": "standing",
+    "snow": "standing",
+    "after": "standing"
+   },
+   "why": "Court music of today grew out of such music, but it has changed."
+  }
+ ],
+ "not_shown": [
+  {
+   "name": "Emperor Shomu, Empress Komyo, their daughter Koken, Gyoki, Bodhisena and Kokei",
+   "why": "They were real people whose faces we cannot know. The guide tells where they were.",
+   "sources": [
+    "ceremony"
+   ]
+  },
+  {
+   "name": "The two great figures beside the Buddha",
+   "why": "Two seated bodhisattvas stood with him in the eighth century, and two later ones sit there today. We did not have measures good enough to shape them.",
+   "sources": [
+    "hall-wiki"
+   ]
+  },
+  {
+   "name": "Most of the ten thousand monks",
+   "why": "We show a few hundred. The rest would not fit on a phone.",
+   "sources": [
+    "ceremony"
+   ]
+  },
+  {
+   "name": "The Great South Gate and the Shosoin",
+   "why": "They stand outside this walk.",
+   "sources": [
+    "stories-temple"
+   ]
+  }
+ ],
+ "marks": [],
+ "guessed": [
+  "planting",
+  "painter",
+  "sheds",
+  "scaffold",
+  "timber-yard",
+  "stores",
+  "furnaces",
+  "workers",
+  "people",
+  "monks",
+  "dancers",
+  "offerings",
+  "visitors",
+  "animals",
+  "capital",
+  "clutter",
+  "meal",
+  "eaters",
+  "chairs",
+  "medicine",
+  "healers",
+  "repair-yard",
+  "huts",
+  "gifts",
+  "beggars",
+  "founders",
+  "poet",
+  "town-snow"
+ ],
+ "finds": [],
+ "guide": {
+  "voice": "af_heart",
+  "pace": 0.84,
+  "reader": "sentence",
+  "credit": "Read by a computer voice (Kokoro, Apache 2.0).",
+  "respell": {
+   "752": "seven fifty two",
+   "748": "seven forty eight",
+   "743": "seven forty three",
+   "1180": "eleven eighty",
+   "1567": "fifteen sixty seven",
+   "1684": "sixteen eighty four",
+   "1610": "sixteen ten",
+   "1689": "sixteen eighty nine",
+   "1705": "seventeen oh five",
+   "1709": "seventeen oh nine",
+   "2023": "twenty twenty three",
+   "1690": "sixteen ninety",
+   "1692": "sixteen ninety two",
+   "855": "eight fifty five",
+   "2015": "twenty fifteen"
+  }
+ },
+ "music": [
+  {
+   "file": "music.mp3",
+   "element": "music",
+   "volume": 0.24,
+   "phases": [
+    "building",
+    "complete",
+    "snow",
+    "after"
+   ]
+  }
+ ],
+ "voices": [
+  {
+   "file": "voice-yard.mp3",
+   "element": "voice-yard",
+   "at": [
+    [
+     4.4,
+     -14.6,
+     14
+    ],
+    [
+     12,
+     9,
+     14
+    ],
+    [
+     -25,
+     -66
+    ]
+   ],
+   "reach": 55,
+   "volume": 0.12,
+   "pause": 3,
+   "phases": [
+    "building"
+   ]
+  },
+  {
+   "file": "voice-chant.mp3",
+   "element": "voice-chant",
+   "at": [
+    [
+     0,
+     -30,
+     3
+    ],
+    [
+     -16,
+     -60
+    ],
+    [
+     16,
+     -60
+    ]
+   ],
+   "reach": 75,
+   "volume": 0.12,
+   "pause": 2,
+   "phases": [
+    "complete"
+   ]
+  }
+ ],
+ "path": {
+  "complete": [
+   {
+    "id": "great-buddha-hall",
+    "title": "The day the eyes open",
+    "at": [
+     0,
+     -99
+    ],
+    "look": [
+     0,
+     -10,
+     17
+    ],
+    "via": [],
+    "elements": [
+     "hall",
+     "monks",
+     "banners"
+    ],
+    "text": "This is Nara, in Japan, on a morning in early summer in the year 752. Nara is the capital. You are standing in the court of a new temple called Todaiji, the Great Eastern Temple. That hall is the largest building in the country. The paint is hardly dry. Inside sits a statue of a Buddha, made of bronze, as high as a house of five floors. For the people here a statue is only metal until its eyes are painted. This morning that will happen. Ten thousand people have come to see it. Come a little closer, and I will tell you why they made it.",
+    "know": "The date is in the old chronicle: the ninth day of the fourth month of 752. It was planned for the day before.",
+    "shows": [
+     {
+      "on": "That hall",
+      "look": [
+       0,
+       -26,
+       20
+      ],
+      "lens": 1.0
+     },
+     {
+      "on": "Inside sits",
+      "look": [
+       0,
+       -26,
+       9
+      ],
+      "lens": 1.8
+     }
+    ],
+    "sure": "Documented day · Reconstructed temple · Imagined faces"
+   },
+   {
+    "id": "smallpox",
+    "title": "After the sickness",
+    "at": [
+     0.6,
+     -74.4
+    ],
+    "look": [
+     -6.4,
+     -79.3,
+     1.2
+    ],
+    "via": [
+     [
+      0.6,
+      -86
+     ]
+    ],
+    "elements": [
+     "monks",
+     "people"
+    ],
+    "text": "Look at the people here. Everyone over twenty remembers the sickness. Seventeen years ago smallpox came to Japan. In two years it killed about one person in four, perhaps one in three. It took farmers and it took ministers. The emperor, Shomu, was in his thirties. He believed that a ruler’s faults could bring disaster on his people, and he said that the blame was his. Then came famine and a revolt. He moved the capital again and again. In the end he turned to the Buddha for help. And he asked his people to make this great statue together with him.",
+    "know": "The numbers of the dead are a modern estimate from tax records. That he took the blame on himself is in his own edicts.",
+    "lens": 1.6,
+    "sure": "Documented history · Imagined people"
+   },
+   {
+    "id": "dance-stage",
+    "title": "Songs from everywhere",
+    "at": [
+     -10.5,
+     -73.5
+    ],
+    "look": [
+     0.2,
+     -62.4,
+     2.9
+    ],
+    "via": [],
+    "elements": [
+     "stage",
+     "dancers",
+     "people"
+    ],
+    "text": "This stage belongs to the whole world that Nara knows. First came the old songs of Japan, sung by the court. Then warriors danced with shields. Then the guests: music from China, from the kingdoms of Korea, and from a land called Lin-yi, in what is now Vietnam. These dancers wear masks that cover the whole head. Their play is loud, and it makes people laugh. We know that they danced today, because some of their masks still exist. Inside them somebody wrote the name of this temple, and the date of this day.",
+    "know": "Which dances were given is on record. The masks here are our own simple shapes.",
+    "lens": 1.7,
+    "sure": "Documented dances · Reconstructed stage · Simplified masks"
+   },
+   {
+    "id": "octagonal-lantern",
+    "title": "A lantern full of music",
+    "at": [
+     4.9,
+     -50.8
+    ],
+    "look": [
+     0,
+     -47,
+     3.0
+    ],
+    "via": [
+     [
+      -9.4,
+      -53
+     ],
+     [
+      -4,
+      -51.8
+     ]
+    ],
+    "elements": [
+     "lantern"
+    ],
+    "text": "Here is something you can still visit. This bronze lantern is as tall as three people, one on the other’s shoulders. Walk round it if you like. On four of its sides a heavenly musician stands in the clouds, with a flute or small cymbals. On the doors lions run. When a flame burns inside, the light falls out between them. Remember it. In the next thousand years this court will burn twice. The hall will fall, the gate will fall. The lantern will still be standing here, on the same spot, when you come back in our own time.",
+    "know": "It is thought to have been given for this day. Our musicians are simpler than the real ones.",
+    "sure": "The real lantern still stands · Our own model of it"
+   },
+   {
+    "id": "empress-medicine",
+    "title": "Snow for two",
+    "at": [
+     13.6,
+     -54.6
+    ],
+    "look": [
+     16.2,
+     -50.4,
+     0.9
+    ],
+    "via": [
+     [
+      7.5,
+      -55.2
+     ]
+    ],
+    "elements": [
+     "medicine",
+     "healers"
+    ],
+    "text": "Not everything here is made of bronze. Look at this table. There are jars, small chests, and bags of silk with labels. They are medicines, and they cost nothing. Empress Komyo, Shomu’s wife, opened a house where the poor could get them, and another house for hungry people and for children without parents. A lady of her household is giving them out today. Komyo also wrote poems. Once it snowed, and her husband was away. She wrote: If we were looking at it together, you and I, how glad this falling snow would make me. When he dies, she will give sixty kinds of medicine to the Great Buddha, and write that anyone who is ill may have them. Some of them still exist.",
+    "know": "The house for medicines dates from 730, the poem is number 1658 of the Man’yoshu, the gift is from 756. The translation is ours. That medicine was given out at this table today is our idea.",
+    "lens": 1.15,
+    "sure": "Documented medicines and poem · Imagined encounter"
+   },
+   {
+    "id": "blue-cord",
+    "title": "Ten thousand hands",
+    "at": [
+     5.9,
+     -41.7
+    ],
+    "look": [
+     1.5,
+     -42,
+     1.1
+    ],
+    "via": [
+     [
+      8.0,
+      -53.0
+     ],
+     [
+      7.2,
+      -45.5
+     ]
+    ],
+    "elements": [
+     "cord",
+     "monks",
+     "people"
+    ],
+    "text": "Now look at the blue cord. Follow it with your eyes, over the steps and into the dark of the hall. At the other end it is tied to a brush. In a moment the monk with the brush will paint the Buddha’s eyes. And everyone who has a hand on this cord will paint them with him. That is the whole idea of this temple in one piece of string. The brush is held by one man, but the eyes are opened by all. The cord is almost two hundred metres long. It is still kept in Nara, in a wooden store house near here. So is the brush.",
+    "know": "The cord and the brush are in the Shosoin. How the cord ran through the court is our guess.",
+    "shows": [
+     {
+      "on": "Follow it",
+      "look": [
+       2,
+       -26,
+       5
+      ],
+      "lens": 1.0
+     },
+     {
+      "on": "That is the whole idea",
+      "look": [
+       1.5,
+       -42,
+       1.1
+      ],
+      "lens": 1.4
+     }
+    ],
+    "sure": "Documented cord · Its path and the people are imagined"
+   },
+   {
+    "id": "empty-seats",
+    "title": "Three empty seats",
+    "at": [
+     12.6,
+     -31.0
+    ],
+    "look": [
+     17.4,
+     -27.2,
+     3.0
+    ],
+    "via": [
+     [
+      7.3,
+      -30.7
+     ]
+    ],
+    "elements": [
+     "chairs",
+     "hall",
+     "people"
+    ],
+    "text": "These three seats are for the family that began all this. We leave them empty, because nobody knows what their faces looked like. The first is for Shomu. He was the emperor, but he has given up the throne. He is fifty-one, he is ill, and he has become a monk. The second is for his wife, Komyo. The third is for their daughter, Koken, who rules Japan now. Shomu wanted to hold the brush himself, and he was too weak. Nine years ago he wrote the letter that began it. He said: I have the wealth of the land, and I have the power. With them I could easily make this statue. But then it would have no heart. So he asked for help. If someone wants to give even one twig, or one handful of earth, he wrote, let them. And no official may force them.",
+    "know": "The words are shortened from the edict of 743. That the three were here is on record. The seats are our own drawing.",
+    "lens": 1.1,
+    "sure": "Documented guests · Imagined seats"
+   },
+   {
+    "id": "new-buddha",
+    "title": "Look up",
+    "at": [
+     0,
+     -21
+    ],
+    "look": [
+     0,
+     -1.5,
+     18.6
+    ],
+    "via": [
+     [
+      1.6,
+      -23.5
+     ]
+    ],
+    "elements": [
+     "buddha",
+     "lotus",
+     "brush"
+    ],
+    "text": "Take a moment. This Buddha is called Rushana. The holy text that is read today, a sutra, says that his light reaches every world there is. The statue is almost sixteen metres high, although he is sitting down. Each eye is longer than a child of five is tall. He wears no jewels, only a monk’s robe that falls open on his chest. One hand is raised. It means: do not be afraid. The other lies open on his knee. It means: ask, and I will give. Only the face is covered with gold so far. The gilders have just begun, and it will take them years.",
+    "know": "The size is in the old record. The first face is lost, so this one is our own, after statues of the same age.",
+    "lens": 1.25,
+    "sure": "Documented size · The first face is lost, this one is ours"
+   },
+   {
+    "id": "engraved-petals",
+    "title": "A world on every petal",
+    "at": [
+     4.4,
+     -11.5
+    ],
+    "look": [
+     2.6,
+     -6.6,
+     5.9
+    ],
+    "via": [
+     [
+      6.6,
+      -21
+     ],
+     [
+      6.6,
+      -12.3
+     ]
+    ],
+    "elements": [
+     "lotus"
+    ],
+    "text": "He sits on a lotus. It grows out of mud and comes up clean, so it stands for a mind that wakes. Now look at one petal. It is twice as tall as you are, and somebody has covered it with lines as thin as hair. At the top a Buddha is teaching. Under him lie worlds upon worlds, each with its own sun, its own mountain and its own sea. That is what the sutra says. Every petal holds a universe, and in every universe there is a Buddha, and all of them are this one. Some of these petals are still here today, with their lines.",
+    "know": "Some scholars think that the petals were made in the years after 752. The lines on ours are our own drawing.",
+    "lens": 1.2,
+    "sure": "Real petals survive · Our own drawing · Their date is debated"
+   },
+   {
+    "id": "casters",
+    "title": "The makers",
+    "at": [
+     -13.2,
+     -9.4
+    ],
+    "look": [
+     -3.5,
+     0,
+     9
+    ],
+    "via": [
+     [
+      6.6,
+      -12.3
+     ],
+     [
+      6.6,
+      -16.4
+     ],
+     [
+      -6.6,
+      -16.4
+     ],
+     [
+      -12,
+      -13.5
+     ]
+    ],
+    "elements": [
+     "buddha",
+     "hall"
+    ],
+    "text": "Who can make such a thing? The man in charge was Kuninaka no Kimimaro. His grandfather had fled to Japan from Korea, when the kingdom of Baekje fell. The bronze casters tried and failed. The old record says that nobody dared to go on, until Kimimaro found a way. They cast the statue in eight rings, one on top of the other, over three years. If you look along the chest, you can see the seams. Then others spent years closing the holes that were left. The gold was laid on with mercury. Its smoke is poison, and we do not know how many men it made ill.",
+    "know": "His family and his part are in the chronicles. That the smoke made people ill is likely. No old text that we read says so.",
+    "sure": "Documented names and method · The harm to the gilders is likely, not recorded"
+   },
+   {
+    "id": "eye-opening",
+    "title": "The eyes",
+    "at": [
+     -2.4,
+     -17.6
+    ],
+    "look": [
+     0,
+     -7.6,
+     18.8
+    ],
+    "via": [
+     [
+      -12,
+      -13.5
+     ],
+     [
+      -8,
+      -16.4
+     ],
+     [
+      -4,
+      -16.4
+     ]
+    ],
+    "elements": [
+     "brush",
+     "buddha",
+     "cord"
+    ],
+    "text": "Do you see him, up there beside the face? That is the monk with the brush. His name is Bodhisena. He was born in India and he has lived in Nara for sixteen years. The eye in front of him is longer than his arm. Below him a man reads out the sutra, and another explains it. Two hundred voices sing. Monks throw flowers in the air, and the petals come down slowly. Then it grows quiet. The brush touches the metal, once for each eye, and outside the blue cord moves in people’s hands. A chronicle from that century says: since the teaching of the Buddha came to the east, there has never been a feast as great as this.",
+    "know": "The order of the day is on record. The monk’s figure and his gangway are imagined: nobody wrote down what he looked like or how he came up to the eyes, so we show him from behind. The chronicle is the Shoku Nihongi, in our own short translation.",
+    "lens": 1.3,
+    "shows": [
+     {
+      "on": "Do you see him",
+      "look": [
+       1.1,
+       -0.2,
+       19.0
+      ],
+      "lens": 5.0
+     },
+     {
+      "on": "Below him",
+      "look": [
+       0,
+       -7.6,
+       15
+      ],
+      "lens": 1.2
+     },
+     {
+      "on": "Then it grows quiet",
+      "look": [
+       0.6,
+       -0.2,
+       18.9
+      ],
+      "lens": 3.2
+     }
+    ],
+    "sure": "Documented event · Reconstructed hall · Imagined figure of the monk"
+   },
+   {
+    "id": "west-pagoda",
+    "title": "Not finished",
+    "at": [
+     -31,
+     -27.5
+    ],
+    "look": [
+     -172,
+     -212,
+     24
+    ],
+    "via": [
+     [
+      -9,
+      -24.6
+     ],
+     [
+      -20,
+      -26.6
+     ]
+    ],
+    "elements": [
+     "west-tower",
+     "corridors"
+    ],
+    "text": "Go to the edge of the terrace and look over the roofs. Do you see the scaffold? That will be a pagoda of seven storeys, and there will be another one on the right. The work goes on for twenty years more. It is a heavy load for a country that has just been ill. Shomu will not see the end of it. He dies four years from now. His wife Komyo gives his things to the Buddha: his lutes, his mirrors, his cups of glass. They are still kept near here too. And it all began with baskets of earth, and with a Buddha made of clay.",
+    "know": "The pagodas were finished in the years after. Both are gone.",
+    "lens": 2.3,
+    "sure": "Documented work · Imagined view of the scaffold"
+   }
+  ],
+  "building": [
+   {
+    "id": "earth-bank",
+    "title": "A hill that is not a hill",
+    "at": [
+     -4,
+     -80
+    ],
+    "look": [
+     0,
+     -2,
+     15
+    ],
+    "via": [],
+    "elements": [
+     "bank",
+     "buddha-clay",
+     "furnaces"
+    ],
+    "text": "This is Nara, the capital of Japan, on an autumn morning in the year 748. You are at the foot of the hills on the east side of the city. In front of you stands a hill that was not here two years ago. People carried it here in baskets. And at the top you see the head of a statue. The rest of it is buried in the hill. It is a Buddha, sitting down, almost sixteen metres high. Now it is made of clay. When the work is done, it will be made of bronze, and we know of no larger one before it. The emperor wants it. But he did not simply order it. Come to the bars of copper, and I will tell you what he did.",
+    "know": "Casting ran from autumn 747 to autumn 749. The month, the morning and the plan of the yard are our choice. That no larger bronze had been cast is our reading.",
+    "sure": "Documented casting · Reconstructed method · Imagined yard"
+   },
+   {
+    "id": "copper-and-earth",
+    "title": "One twig, one handful of earth",
+    "at": [
+     -21.8,
+     -64.6
+    ],
+    "look": [
+     -26.4,
+     -67.4,
+     0.4
+    ],
+    "via": [
+     [
+      -12,
+      -72
+     ]
+    ],
+    "elements": [
+     "stores",
+     "workers"
+    ],
+    "text": "Thirteen years ago smallpox came to Japan. It killed about one person in four. Emperor Shomu asked himself what a ruler can do after that. In 743 he wrote a letter to the whole country. I hold the riches of the land, he said. It would be easy to make this statue with them. But it would be hard to give it a heart. So he asked everyone to join him, even with one twig, or one handful of earth. This copper came from mines in the west. That boy has brought his handful of earth in a basket. A poet called Okura, who had children himself, wrote twenty years ago: Silver, gold, jewels, what are they to me? No treasure is worth as much as a child.",
+    "know": "The edict is in the chronicle Shoku Nihongi. We have shortened it. Whether the officials obeyed is another question. The poem is number 803 of the Man’yoshu, from 728, in our own translation. The boy is ours.",
+    "sure": "Documented letter and poem · Imagined encounter"
+   },
+   {
+    "id": "gyoki",
+    "title": "The monk they had banned",
+    "at": [
+     -24.2,
+     -56.6
+    ],
+    "look": [
+     -17,
+     -44,
+     4
+    ],
+    "via": [
+     [
+      -23,
+      -61
+     ]
+    ],
+    "elements": [
+     "workers",
+     "bank"
+    ],
+    "text": "Look at the people on the way up. Many of them came because of one old monk, who is not in this picture. His name is Gyoki. For fifty years he walked from village to village. He dug ponds, built bridges and set up houses where tired porters could sleep. Farmers followed him in thousands. The court was afraid of him, and it forbade what he did. But when Shomu needed the people, he needed the man whom they trusted. So he sent for Gyoki. The old monk went out with his pupils and asked for help, and the court gave him the highest title that a monk had ever had. He is eighty now, and he has little time left.",
+    "know": "Gyoki lived from 668 to early 749. How many he brought is not known. We do not draw him.",
+    "shows": [
+     {
+      "on": "Farmers followed",
+      "look": [
+       -17,
+       -36,
+       7
+      ],
+      "lens": 1.0
+     }
+    ],
+    "sure": "Documented life · Imagined people"
+   },
+   {
+    "id": "workers-meal",
+    "title": "Rice in the sun",
+    "at": [
+     -38.4,
+     -67.0
+    ],
+    "look": [
+     -45.0,
+     -61.6,
+     0.6
+    ],
+    "via": [],
+    "elements": [
+     "meal",
+     "eaters"
+    ],
+    "text": "It is the middle of the morning, and somebody has cooked. Smell the smoke and the rice. The men sit down on the straw in two rows, and for a little while nobody carries anything. We know what such people ate, because Japan kept the lists. They are from the office where monks copied holy books. A man who worked there got about a kilo of rice a day, with seaweed, vegetables, and a salty paste of beans. Some asked for a day off because their clothes had to be washed. Some asked for a little wine, as medicine, they said, because their legs hurt from sitting. It is a building site, and it is hard. But there was also this: a full bowl, the sun on your back, and somebody next to you who tells a story.",
+    "know": "The lists are from the office that copied sutras, in the years round 760. No list of meals from the casting yard is known to us. The kitchen and the people are ours.",
+    "lens": 1.1,
+    "sure": "Documented food, from another office · Imagined meal"
+   },
+   {
+    "id": "clay-buddha",
+    "title": "A Buddha made of mud",
+    "at": [
+     -6.6,
+     -10.6
+    ],
+    "look": [
+     0,
+     -1,
+     19.2
+    ],
+    "via": [
+     [
+      -30,
+      -71
+     ],
+     [
+      -24,
+      -66.4
+     ],
+     [
+      -17,
+      -63
+     ],
+     [
+      -17,
+      -12
+     ]
+    ],
+    "elements": [
+     "buddha-clay",
+     "scaffold",
+     "mould"
+    ],
+    "text": "Now you are on top, and he looks over your head. This is how it works. First you build a frame of wood and bamboo, and you put clay on it, until you have the whole Buddha. That alone took more than a year. Then you press more clay on the outside, in thick plates. That is the mould. You take the plates off and burn them hard. You scrape the figure down by the width of three fingers. You put the plates back. Now there is a gap all around him, and you fill the gap with bronze. It sounds simple. But you cannot pour a statue as high as a house in one go.",
+    "know": "The method is worked out from old records and from the seams on the statue itself. The thickness differs from place to place.",
+    "lens": 1.15,
+    "sure": "Reconstructed method"
+   },
+   {
+    "id": "casting-rings",
+    "title": "The fifth ring",
+    "at": [
+     -8.7,
+     -1.6
+    ],
+    "look": [
+     -5.0,
+     0.2,
+     14.2
+    ],
+    "via": [
+     [
+      -7.0,
+      -5.4
+     ]
+    ],
+    "elements": [
+     "mould",
+     "bank"
+    ],
+    "text": "So they do it in rings, eight of them, from the bottom up. Four are done. They are under your feet, buried in the earth. After each ring the workers heap earth against it, up to the rim, and then they stand on the earth to make the next one. That is why there is a hill. Look down into the gap here, where two plates are still missing. The bright line is the edge of the fourth ring. On that edge the fifth will be poured, and it must bite into the cold metal below. If it does not, the seam stays open. In many places it did stay open. They will spend years closing the holes.",
+    "know": "Eight rings are on record, and the seams can be seen. That the fifth is being prepared on this day is our choice.",
+    "lens": 1.25,
+    "sure": "Documented rings · Reconstructed scene"
+   },
+   {
+    "id": "treadle-bellows",
+    "title": "Men who walk on the wind",
+    "at": [
+     6.4,
+     -9.9
+    ],
+    "look": [
+     4.4,
+     -14.6,
+     14.6
+    ],
+    "via": [
+     [
+      -9.5,
+      -9.5
+     ],
+     [
+      0,
+      -9.7
+     ]
+    ],
+    "elements": [
+     "furnaces",
+     "workers",
+     "stores"
+    ],
+    "text": "Feel the heat. Each of these towers of clay is a furnace. Charcoal goes in at the top, then copper, then charcoal again, with a little tin. And the air comes from there. Two rows of men stand on a board that rocks. Left foot, right foot, hour after hour. They hold on to ropes, and we think that they sing, to keep the step. If they stop, the metal goes stiff. When it runs, someone knocks out the plug, and it flows down the gutter into the mould, red and quick. All the furnaces must be ready at the same moment. Nobody here has a clock.",
+    "know": "Furnaces on the bank and channels to the mould are worked out by scholars. The treadle bellows, the drum and the song are likely, but nobody wrote them down.",
+    "shows": [
+     {
+      "on": "And the air comes",
+      "look": [
+       4.4,
+       -14.6,
+       14.4
+      ],
+      "lens": 1.5
+     }
+    ],
+    "sure": "Reconstructed furnaces · Bellows and song are likely, not recorded"
+   },
+   {
+    "id": "kimimaro",
+    "title": "The grandson of a refugee",
+    "at": [
+     6.9,
+     -6.6
+    ],
+    "look": [
+     0,
+     -2.2,
+     18.9
+    ],
+    "via": [
+     [
+      7.6,
+      -8.4
+     ]
+    ],
+    "elements": [
+     "buddha-clay",
+     "workers"
+    ],
+    "text": "The man who leads this is Kuninaka no Kimimaro. His grandfather came to Japan by ship from Baekje, a kingdom in Korea that had lost a war. Eighty years later the grandson is making the largest statue in the country. The old record says that the casters did not dare to try, until he showed them how. With him work Takechi no Okuni and Takechi no Mamaro, the masters of bronze, and hundreds whose names were never written down. The old lists speak of two million days of work. Some scholars doubt that number. But someone carried every basket of this hill, and someone carried it away again.",
+    "know": "The names are in the old records. Doubt about the numbers: see Goodwin in the sources.",
+    "sure": "Documented names · The numbers are doubted"
+   },
+   {
+    "id": "gold-from-mutsu",
+    "title": "What is still missing",
+    "at": [
+     10.6,
+     -5.4
+    ],
+    "look": [
+     228,
+     -26,
+     6
+    ],
+    "via": [
+     [
+      8.8,
+      -6.8
+     ]
+    ],
+    "elements": [
+     "hokkedo",
+     "planting",
+     "land"
+    ],
+    "text": "From up here you see the older halls on the slope, and the hills. One thing is missing, and it worries everyone. A Buddha should shine, and Japan has no gold. Then, next spring, a messenger will come from the far north. They have found gold in a river there. The emperor will be so glad that he changes the name of the year. And a poet, Yakamochi, will write: So that our emperor’s time may blossom, in the mountains of the far north flowers of gold have opened. Then they will take this hill away again, basket by basket. They will build a hall round the statue, as high as a tower, and call the whole country to see its eyes painted.",
+    "know": "Gold was reported from Mutsu in 749. Gyoki died that year, on the second day of the second month. The poem is number 4097 of the Man’yoshu, in our own translation.",
+    "sure": "Documented news and poem · Imagined morning"
+   }
+  ],
+  "snow": [
+   {
+    "id": "buddha-in-snow",
+    "title": "Snow on his shoulders",
+    "at": [
+     0,
+     -92
+    ],
+    "look": [
+     0,
+     0,
+     13.5
+    ],
+    "via": [],
+    "elements": [
+     "buddha-snow",
+     "old-base"
+    ],
+    "text": "This is Nara, in Japan, in the winter of 1689, and the first snow of the year is falling. The emperors left this city nine hundred years ago. It is a small town now. And that, out in the open, is the Great Buddha: a statue of bronze, as high as a house of five floors. He should be sitting in a hall. Twice he had one, and twice it burned. After that somebody put up a shed for him, and in 1610 a storm blew it down. So for almost eighty years the rain has run down his face. Hardly anybody alive has ever seen him under a roof. But do you see the smoke beside him? This winter, somebody is at work.",
+    "know": "Snow in Nara in this winter is known from a poem that you will hear. The day and the hour are ours.",
+    "shows": [
+     {
+      "on": "But do you see",
+      "look": [
+       22,
+       -14,
+       6
+      ],
+      "lens": 1.5
+     }
+    ],
+    "sure": "Documented winter · Imagined hour"
+   },
+   {
+    "id": "burned-hall",
+    "title": "Where the posts stood",
+    "at": [
+     -18.4,
+     -27.4
+    ],
+    "look": [
+     -31,
+     -15,
+     2.3
+    ],
+    "via": [
+     [
+      0,
+      -56
+     ],
+     [
+      0,
+      -36.5
+     ],
+     [
+      -3,
+      -28.6
+     ]
+    ],
+    "elements": [
+     "old-base"
+    ],
+    "text": "Look at the stones in the snow. Each of them carried a post, thicker than you can put your arms around. There were eighty-four in the first hall. In 1180 two great families were at war, and soldiers set fire to the city. People had fled into the hall, up to the upper floor, because they thought that nobody would burn the Buddha. Many of them died there. Then a monk of sixty, called Chogen, went out and asked the country for help, and the hall stood again. In 1567 two armies fought inside this temple, at night, and it burned a second time. This time the statue lost its head. People patched it with sheets of copper. And then the money ended, and the grass came.",
+    "know": "The two fires are on record. The old accounts give different numbers of dead for 1180. How the fire of 1567 began is not certain. The stones we show follow the first hall, and the black stumps are ours.",
+    "sure": "Documented fires · Reconstructed ruins"
+   },
+   {
+    "id": "kokei-promise",
+    "title": "The boy in the rain",
+    "at": [
+     3.0,
+     -18.6
+    ],
+    "look": [
+     0,
+     -1.5,
+     17.6
+    ],
+    "via": [
+     [
+      -6,
+      -28.4
+     ],
+     [
+      2,
+      -26
+     ]
+    ],
+    "elements": [
+     "buddha-snow",
+     "lotus-snow"
+    ],
+    "text": "Stand where a boy once stood. His name was Kokei, and he had just become a monk. He was twelve years old. It was a winter day like this, but it was raining. The story says that he looked up, and saw the water running over the Buddha, and could not bear it. So he promised that he would build him a roof. It is easy to promise that when you are twelve. He had no money and no power. He studied, and he grew up, and he did not forget. Twenty-four years later he went to the government in Edo, which is Tokyo now, and asked if he might collect gifts. They said yes. That was five years ago.",
+    "know": "He was born in 1648 and became a monk in 1660. The leave to collect came in 1684. The story of the rain was told after his death.",
+    "lens": 1.2,
+    "sure": "Documented life · A story told after his death"
+   },
+   {
+    "id": "repair-workshop",
+    "title": "First the holes",
+    "at": [
+     15.4,
+     -23.6
+    ],
+    "look": [
+     23.0,
+     -17.6,
+     3.2
+    ],
+    "via": [
+     [
+      8.6,
+      -21.4
+     ]
+    ],
+    "elements": [
+     "repair-yard",
+     "founders"
+    ],
+    "text": "Here is the fire that you saw from far away. Before you build a roof, you must mend the one who will sit under it. The founders began three years ago. They close the cracks in the back and in the arms. They pour new plates, and they join them to metal that is nine hundred years old. The copper is a gift, like everything here. A merchant from Osaka alone gave more than half a tonne. The head has to be made new. How far they had come this winter, we do not know, so we show the head as it is today. In three years they will be ready. Then somebody will paint the eyes, once more, and thousands will come to see it, once more.",
+    "know": "Work on the statue began in 1686, and the eyes were opened in 1692. The merchant’s gift was 900 kin of copper, about 540 kilos. The workshop is ours.",
+    "lens": 1.05,
+    "sure": "Documented repair · Imagined workshop"
+   },
+   {
+    "id": "half-a-coin",
+    "title": "One sheet of paper, half a coin",
+    "at": [
+     -3.0,
+     -60.9
+    ],
+    "look": [
+     -7.4,
+     -63.3,
+     1.15
+    ],
+    "via": [
+     [
+      9.4,
+      -24.6
+     ],
+     [
+      2,
+      -27
+     ],
+     [
+      0,
+      -36.5
+     ],
+     [
+      -3.4,
+      -44
+     ],
+     [
+      -2.6,
+      -55
+     ]
+    ],
+    "elements": [
+     "gifts",
+     "beggars"
+    ],
+    "text": "How do you pay for the largest wooden hall in the country, if you are a monk with a bowl? You ask everyone. Kokei says: give one sheet of paper, or half a coin. Nobody is so poor that they can’t have a part in it. Nine hundred and forty-six years earlier an emperor asked for one twig, or one handful of earth, for this same statue. It is the same thought, and now it comes from below. Kokei goes from province to province. In the end the small coins became eleven thousand pieces of gold. The monk with the bowl is one of his helpers. Kokei himself is not in our picture.",
+    "know": "“One sheet of paper, half a coin” is an old phrase that Kokei used. The sum was collected by early 1691. The booth and the people are ours.",
+    "lens": 1.2,
+    "sure": "Documented appeal · Imagined booth and people"
+   },
+   {
+    "id": "basho-poem",
+    "title": "A poet passes by",
+    "at": [
+     5.4,
+     -53.2
+    ],
+    "look": [
+     1.6,
+     -48.6,
+     1.9
+    ],
+    "via": [
+     [
+      1.4,
+      -57
+     ]
+    ],
+    "elements": [
+     "poet",
+     "lantern-snow"
+    ],
+    "text": "A traveller has stopped beside the lantern. This winter the poet Basho came through Nara, on foot. He had just finished the long journey to the north that made him famous. He stood here somewhere, and saw what you see, and he wrote seventeen syllables. First snow. When will the pillars rise for the Great Buddha? In a letter he said it in another way. Sad, this snow. When will there be tiles above the Great Buddha? He does not say that it is a shame. He only asks when. The lantern beside him could tell him to be patient. It has stood here since the year 752. It has seen two halls burn, and it has seen one built again.",
+    "know": "Both forms of the poem are Basho’s, from the winter of 1689. The translations are ours. The traveller is our own figure, not a portrait.",
+    "shows": [
+     {
+      "on": "He stood here somewhere",
+      "look": [
+       0,
+       -2,
+       13
+      ],
+      "lens": 1.0
+     },
+     {
+      "on": "The lantern beside him",
+      "look": [
+       0,
+       -47,
+       2.8
+      ],
+      "lens": 1.2
+     }
+    ],
+    "lens": 1.1,
+    "sure": "Documented poem · Imagined encounter"
+   },
+   {
+    "id": "pine-beams",
+    "title": "The answer",
+    "at": [
+     -7.5,
+     -45.5
+    ],
+    "look": [
+     0,
+     -1,
+     13
+    ],
+    "via": [
+     [
+      1.2,
+      -56.6
+     ],
+     [
+      -4.6,
+      -52
+     ]
+    ],
+    "elements": [
+     "buddha-snow",
+     "old-base"
+    ],
+    "text": "The answer to the poet was: twenty years. In all of Japan it was hard to find two trees long enough for the great beams. They were found at last, two pines, far in the south, on the island of Kyushu. It took a hundred thousand days of work to bring them here. Kokei never saw them in their place. He died in 1705, on a journey to Edo, with the work half done. Four years later the hall was finished, and the posts stood, and the tiles were on. So when it snows in Nara now, the Buddha sits in the dry. A boy had promised it to him.",
+    "know": "The hall was finished in 1709. The beams came in 1704. Kokei was 57 when he died in Edo.",
+    "lens": 1.05,
+    "sure": "Documented history"
+   }
+  ],
+  "after": [
+   {
+    "id": "nara-deer",
+    "title": "The messengers",
+    "at": [
+     9,
+     -152
+    ],
+    "look": [
+     0,
+     -118,
+     9
+    ],
+    "via": [],
+    "elements": [
+     "gate-now",
+     "animals",
+     "visitors"
+    ],
+    "text": "This is Nara in our own time, and these are its deer. More than a thousand of them live around the temple. They are wild, and they go where they like. For the shrine next door they are messengers of the gods. They bow to visitors, because they have learned that people who bow back have biscuits. Behind the gate stands the Great Buddha Hall. If you have seen it in the year 752, look carefully. Something is different.",
+    "know": "1,465 deer were counted in 2025. Visitors usually enter at the side of this gate.",
+    "sure": "The place as it is today · Our own model"
+   },
+   {
+    "id": "hall-of-1709",
+    "title": "A smaller giant",
+    "at": [
+     0,
+     -99
+    ],
+    "look": [
+     0,
+     -26,
+     20
+    ],
+    "via": [
+     [
+      0,
+      -140
+     ],
+     [
+      0,
+      -118
+     ]
+    ],
+    "elements": [
+     "hall-now",
+     "corridors-now",
+     "visitors"
+    ],
+    "text": "This is the third hall on this spot. The first two burned in wars, one in 1180 and one in 1567. This one was finished in 1709, with money that a monk called Kokei had begged for, all over Japan. It was not enough for a hall like the first. Count the spaces between the posts. The first hall had eleven of them, side by side. This one has seven. In metres, a third of the width is gone. And it is still one of the largest buildings of wood in the world.",
+    "know": "Dates and measures are the temple’s own. The temple says about sixty per cent of the first width. By the measures it is 57 metres after about 86, which is two thirds. Kokei died in 1705, before the hall was ready.",
+    "shows": [
+     {
+      "on": "This one has seven",
+      "look": [
+       0,
+       -26,
+       14
+      ],
+      "lens": 1.1
+     }
+    ],
+    "sure": "Measured building · Our own model"
+   },
+   {
+    "id": "lantern-today",
+    "title": "The one that stayed",
+    "at": [
+     3.9,
+     -51.2
+    ],
+    "look": [
+     0,
+     -47,
+     3.0
+    ],
+    "via": [
+     [
+      3,
+      -70
+     ]
+    ],
+    "elements": [
+     "lantern-now"
+    ],
+    "text": "This lantern of bronze is the oldest thing that stands in this court. It was here in 752, when the eyes of the Great Buddha were painted for the first time. The bronze has turned green and brown. But it is the same one. It stood here when the first hall burned, and when the second hall burned. The musicians are still playing. The halls and the gate were built again by someone. The lantern was only mended.",
+    "know": "Parts of it were repaired. It is thought to date from 752.",
+    "sure": "The real lantern · Our own model of it"
+   },
+   {
+    "id": "mended-buddha",
+    "title": "A body of many centuries",
+    "at": [
+     0,
+     -21
+    ],
+    "look": [
+     0,
+     -1.5,
+     18.2
+    ],
+    "via": [
+     [
+      2.6,
+      -44
+     ],
+     [
+      0,
+      -36
+     ]
+    ],
+    "elements": [
+     "buddha-now",
+     "halo"
+    ],
+    "text": "It is the same statue, and it is not. In 855 an earthquake shook its head off, and people made a new one. In the wars it burned twice. The head that you see was cast around 1690, and its eyes were painted in 1692. The hands are older. Down at the knees and in the folds, some of the bronze is still from the time of Shomu. Each time the statue broke, someone went out and asked for help, as Gyoki had done. The big shining wheel behind him was made after the hall. In 2015 researchers counted the curls of the hair with a laser. The old books say nine hundred and sixty-six. There are four hundred and ninety-two. The temple had asked them to count, because visitors kept saying that there were too few.",
+    "know": "Which part belongs to which century is known only roughly. The temple’s pamphlet gives the repairs.",
+    "lens": 1.2,
+    "sure": "Documented repairs · Which part is how old is known only roughly"
+   },
+   {
+    "id": "old-petals",
+    "title": "The first lines",
+    "at": [
+     9.4,
+     -9.8
+    ],
+    "look": [
+     5.0,
+     -4.6,
+     5.8
+    ],
+    "via": [
+     [
+      3,
+      -19.6
+     ],
+     [
+      9.6,
+      -15
+     ]
+    ],
+    "elements": [
+     "lotus-now"
+    ],
+    "text": "Come down to the petals. The statue sits on a flower, a lotus, and some of these petals of bronze are still the first ones. Fire went over them twice, and you can still find the lines that were cut into them: a Buddha who teaches, and many worlds below him, one above the other. Everybody looks up at the face, and the face is new. The oldest drawing in the room is down here.",
+    "know": "Which petals are old is not marked in our model. The lines here are our own drawing.",
+    "lens": 1.2,
+    "sure": "Real petals survive · Our own drawing"
+   },
+   {
+    "id": "pillar-hole",
+    "title": "A hole for children",
+    "at": [
+     13.37,
+     7.0200000000000005
+    ],
+    "look": [
+     13.87,
+     11.32,
+     2.6
+    ],
+    "via": [
+     [
+      9.8,
+      -14.6
+     ],
+     [
+      17.6,
+      -14.6
+     ],
+     [
+      17.6,
+      4.0
+     ]
+    ],
+    "elements": [
+     "hole",
+     "visitors"
+    ],
+    "text": "Behind the Buddha there is a queue, and it is mostly children. Look at the foot of this post. Somebody has cut a hole through it. It is thirty-seven centimetres wide and thirty high. People say that it is as big as the statue’s nostril. And they say that whoever can crawl through it will have good luck, or will one day understand what the Buddha understood. So children lie down on the floor and wriggle. Grown-ups try it too. Some get stuck, and strangers pull them out by the hands, and everybody laughs. It was closed for three years, when a new sickness went round the world. In 2023 they opened it again. The emperor who asked for this statue after a sickness would have understood the queue, I think.",
+    "know": "Measures from a guide to the temple. Why the hole was cut is not known. The last sentence is our own thought.",
+    "lens": 1.3,
+    "sure": "A living custom · Its beginning is not known"
+   },
+   {
+    "id": "nigatsudo-names",
+    "title": "The names on the hill",
+    "at": [
+     232,
+     8.6
+    ],
+    "look": [
+     394,
+     36,
+     40
+    ],
+    "via": [
+     [
+      17.6,
+      4.0
+     ],
+     [
+      17.6,
+      -14.6
+     ],
+     [
+      9.6,
+      -16
+     ],
+     [
+      6,
+      -26.5
+     ],
+     [
+      0,
+      -37
+     ],
+     [
+      30,
+      -34
+     ],
+     [
+      70,
+      -22
+     ],
+     [
+      90,
+      -22
+     ],
+     [
+      112,
+      -19
+     ],
+     [
+      150,
+      -6
+     ],
+     [
+      196,
+      3
+     ]
+    ],
+    "elements": [
+     "nigatsudo",
+     "land"
+    ],
+    "text": "Look up the hill. The hall that stands out on tall posts is the Nigatsu-do, the Hall of the Second Month. Every March, eleven monks of this temple pray there for two weeks. They say sorry, on behalf of everyone, for what people have done wrong. They ask that sickness may end and that the harvest may be good. The temple says that this has not stopped in a single year since 752. On two nights a monk reads out a long list of names. It begins with Emperor Shomu. Gyoki is on it, the monk who brought the people. So are the monks who built the hall again. And so are all who gave and all who worked, two million six hundred thousand of them, in one line. One twig, one handful of earth. They are still being thanked.",
+    "know": "The rite is called Shuni-e. The list is from a local guide’s account. Its number adds up gifts and days of work, so many people are in it more than once.",
+    "lens": 2.3,
+    "sure": "A living rite · The list as a local guide tells it"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "ikeuchi",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Oishi, Ikeuchi and others, work on the digital Great Buddha and the first Great Buddha Hall, University of Tokyo",
+   "url": "https://www.cvl.iis.u-tokyo.ac.jp/papers/all/776.pdf",
+   "note": "Old and present measures of the Buddha, and a model of the first hall after Toshodaiji."
+  },
+  {
+   "id": "ceremony",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Study of the eye-opening ceremony of 752 after the Todaiji Yoroku, Tsurumi University",
+   "url": "https://tsurumi-u.repo.nii.ac.jp/record/314/files/B24_02_04.pdf",
+   "note": "The order of the day, the numbers of monks, the brush and the cord. In Japanese."
+  },
+  {
+   "id": "casting-study",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Study of how the Great Buddha was cast, University of Tokyo repository",
+   "url": "https://repository.dl.itc.u-tokyo.ac.jp/record/23721/files/sk009009004.pdf",
+   "note": "Clay figure, outer mould, eight pours, repairs and gilding. In Japanese."
+  },
+  {
+   "id": "goodwin",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Janet R. Goodwin, on temple building and fund-raising, Japanese Journal of Religious Studies",
+   "url": "https://nirc.nanzan-u.ac.jp/journal/6/article/774/pdf/download",
+   "note": "The edict of 743, Gyoki’s part and doubt about the numbers."
+  },
+  {
+   "id": "edict",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Emperor Shomu’s edict of 743 in translation, University of Colorado, Program for Teaching East Asia",
+   "url": "https://www.colorado.edu/ptea-curriculum/media/80",
+   "note": "The words of the edict."
+  },
+  {
+   "id": "shomu-exhibit",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Nara Prefectural Library, exhibition booklet on Emperor Shomu, 2024",
+   "url": "https://www.library.pref.nara.jp/sites/default/files/2024-11/zuroku_shomu.pdf",
+   "note": "The edict, and the ceremony after the Shoku Nihongi: ten thousand monks, song and dance. In Japanese."
+  },
+  {
+   "id": "nara-wu",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Nara Women’s University, “History of Todaiji”",
+   "url": "https://www.nara-wu.ac.jp/grad-GP-life/bunkashi_hp/hist_todaiji/hist_todaiji.html",
+   "note": "Numbers of givers and workers from the old record. In Japanese."
+  },
+  {
+   "id": "pref-nara",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Nara Prefecture, teaching material on Todaiji",
+   "url": "https://www.pref.nara.jp/secure/79231/02-4.pdf",
+   "note": "Size of the first hall, years of the casting, and the dances. In Japanese."
+  },
+  {
+   "id": "hall-wiki",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Wikipedia (Japanese), Great Buddha Hall of Todaiji",
+   "url": "https://ja.wikipedia.org/wiki/東大寺大仏殿",
+   "note": "The old tablet in the Todaiji Yoroku: 29 by 17 jo, 84 posts. Later halls."
+  },
+  {
+   "id": "todaiji-hall",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Todaiji, “Great Buddha Hall”",
+   "url": "https://www.todaiji.or.jp/en/?p=8131",
+   "note": "The temple on its hall and on the Buddha."
+  },
+  {
+   "id": "pamphlet",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Todaiji, pamphlet for visitors",
+   "url": "https://www.todaiji.or.jp/pdf/panflet.pdf",
+   "note": "Dates from 728 to today. In Japanese."
+  },
+  {
+   "id": "shuni-e",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Todaiji, “The Shuni-e Ceremony”",
+   "url": "https://www.todaiji.or.jp/en/?p=8768",
+   "note": "What the temple says about the rite of March."
+  },
+  {
+   "id": "shuni-e-2",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Todaiji, “Shuni-e, torches and Omizutori at Nigatsudo Hall”",
+   "url": "https://www.todaiji.or.jp/en/?p=42184",
+   "note": "Eleven monks, the purpose of the rite and the water."
+  },
+  {
+   "id": "names",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Magical Mystery Nara Tour, a guide’s blog, on the register of names",
+   "url": "https://naratour.blog.jp/archives/1064113444.html",
+   "note": "Which names are read in March, the 2.6 million workers, and the Woman in Blue. In Japanese."
+  },
+  {
+   "id": "curls",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "The Japan Times, 3 December 2015, “Great Buddha of Nara has only half its reported number of hair curls”",
+   "url": "https://japantimes.co.jp/news/2015/12/03/national/great-buddha-of-nara-has-only-half-its-reported-number-of-hair-curls",
+   "note": "492 curls by laser, 966 in the old scrolls."
+  },
+  {
+   "id": "jaanus",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "JAANUS, “daibutsuza”",
+   "url": "https://projects.mcah.columbia.edu/jaanus/node/4836",
+   "note": "The seat and its engraved petals."
+  },
+  {
+   "id": "nippon-lantern",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Nippon.com, “Encounters with Buddhist Art” (the octagonal lantern)",
+   "url": "https://www.nippon.com/en/japan-topics/b10941/",
+   "note": "Height, age and pictures of the lantern."
+  },
+  {
+   "id": "stories-temple",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Nippon.com, “Encounters with Buddhist Art” (Todaiji)",
+   "url": "https://www.nippon.com/en/japan-topics/b10923",
+   "note": "The temple and its early buildings, the ceremony, gold and mercury."
+  },
+  {
+   "id": "gigaku",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Nara National Museum, bulletin 26, on gigaku masks",
+   "url": "https://narahaku.repo.nii.ac.jp/record/2000106/files/kiyo26_41-64.pdf",
+   "note": "Masks with the date of the ceremony. In Japanese."
+  },
+  {
+   "id": "pagoda",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Nara National Research Institute for Cultural Properties, report on the east pagoda of Todaiji",
+   "url": "https://sitereports.nabunken.go.jp/files/attach/58/58917/",
+   "note": "Finial of 764, and the question of height. In Japanese."
+  },
+  {
+   "id": "shosoin",
+   "tier": "reference",
+   "opened": "excerpt",
+   "cite": "Shosoin, treasure house (Wikipedia, with the Imperial Household Agency’s catalogue)",
+   "url": "https://en.wikipedia.org/wiki/Shōsōin",
+   "note": "What is kept from the ceremony."
+  },
+  {
+   "id": "gyoki",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Nippon.com, “Gyoki”",
+   "url": "https://www.nippon.com/en/people/e00224/",
+   "note": "His life, the ban and the honours."
+  },
+  {
+   "id": "smallpox",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Wikipedia, 735–737 Japanese smallpox epidemic, after W. W. Farris",
+   "url": "https://en.wikipedia.org/wiki/735–737_Japanese_smallpox_epidemic",
+   "note": "A quarter to a third of the people died."
+  },
+  {
+   "id": "makers",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Japanese Wiki Corpus, “Kuninaka no Kimimaro”",
+   "url": "https://www.japanesewiki.com/person/KUNINAKA%20no%20Kimimaro.html",
+   "note": "The maker, his family and his helpers."
+  },
+  {
+   "id": "nabunken",
+   "tier": "reference",
+   "opened": "excerpt",
+   "cite": "Nara National Research Institute for Cultural Properties",
+   "url": "https://www.nabunken.go.jp/english/",
+   "note": "Excavations of the capital Heijo."
+  },
+  {
+   "id": "deer",
+   "tier": "news",
+   "opened": "excerpt",
+   "cite": "Nippon.com, “Nara’s deer”, 2025",
+   "url": "https://www.nippon.com/en/japan-data/h02496/",
+   "note": "The count of 2025."
+  },
+  {
+   "id": "deer-mlit",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Japan Tourism Agency, multilingual database, “Deer and Tobihino”",
+   "url": "https://www.mlit.go.jp/tagengo-db/en/H30-00900.html",
+   "note": "The deer of Nara Park and the shrine."
+  },
+  {
+   "id": "copernicus",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Copernicus DEM GLO-30, European Space Agency",
+   "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+   "note": "Heights of the land."
+  },
+  {
+   "id": "komyo-sogo",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Article on Empress Komyo and her works of care, Hualin International Journal of Buddhist Studies 8.2",
+   "url": "https://glorisunglobalnetwork.org/wp-content/uploads/2026/02/hualin8.2_sogo.pdf",
+   "note": "The house for medicines (730), the house for the poor and orphans, and the gift of 756."
+  },
+  {
+   "id": "komyo-poem",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Yamatouta, poems of Empress Komyo",
+   "url": "https://www.asahi-net.or.jp/~SG2H-YMST/yamatouta/sennin/koumyou2.html",
+   "note": "Man’yoshu 1658, the poem of the snow. In Japanese."
+  },
+  {
+   "id": "okura",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Okura’s poem on children, Man’yoshu 803",
+   "url": "https://japanese-poetry.pages.dev/fukuoka/okura-silver-gold-child-treasure-manyoshu-dazaifu/",
+   "note": "“Silver, gold, jewels”."
+  },
+  {
+   "id": "manyo-18",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Man’yoshu, book 18",
+   "url": "https://www.asahi-net.or.jp/~sg2h-ymst/manyok/manyok18.html",
+   "note": "Yakamochi’s poems on the gold of Mutsu, 4094 to 4097. In Japanese."
+  },
+  {
+   "id": "rations",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Study of the food of the sutra scribes of the Nara period, Journal of Cookery Science of Japan 15/1",
+   "url": "https://www.jstage.jst.go.jp/article/cookeryscience1968/15/1/15_51/_article/-char/ja",
+   "note": "Rice, seaweed and hishio from lists of about 762. In Japanese."
+  },
+  {
+   "id": "food-751",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Nara National Research Institute for Cultural Properties, on food rules of 751",
+   "url": "https://repository.nabunken.go.jp/dspace/bitstream/11177/9581/1/BC06862774_003_038.pdf",
+   "note": "Food in documents of the Shosoin. In Japanese."
+  },
+  {
+   "id": "lowe",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Bryan Lowe, on the scribes of the sutra office, Japanese Journal of Religious Studies 39/2",
+   "url": "https://pdfs.semanticscholar.org/9b05/263b21038e79db6ce509322a7fa514337b00.pdf",
+   "note": "Leave for washing clothes, wine as medicine."
+  },
+  {
+   "id": "kokei-wiki",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Wikipedia (Japanese), Kokei",
+   "url": "https://ja.wikipedia.org/wiki/公慶",
+   "note": "His life, the leave of 1684, the gifts, the copper from Osaka and the beams."
+  },
+  {
+   "id": "daibutsu-wiki",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Wikipedia (Japanese), the Rushana Buddha of Todaiji",
+   "url": "https://ja.wikipedia.org/wiki/東大寺盧舎那仏像",
+   "note": "What happened to the statue from 752 to today."
+  },
+  {
+   "id": "narahaku-kokei",
+   "tier": "reference",
+   "opened": "yes",
+   "cite": "Nara National Museum, exhibition on Kokei, 2005",
+   "url": "https://www.narahaku.go.jp/exhibition/special/200512_kokei/",
+   "note": "Kokei and the rebuilding."
+  },
+  {
+   "id": "basho-snow",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Haiku Travels, “Basho and Todaiji, Nara”",
+   "url": "https://adblankestijn.blogspot.com/2021/03/haiku-travels-22-basho-and-todaiji-nara.html",
+   "note": "The poem of the first snow, winter 1689."
+  },
+  {
+   "id": "basho-snow-2",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Yamanashi, database of Basho’s poems",
+   "url": "https://www2.yamanashi-ken.ac.jp/~itoyo/basho/haikusyu/daibutu.htm",
+   "note": "Both forms of the poem. In Japanese. It gives another year in one place."
+  },
+  {
+   "id": "hole-news",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Torii Guide, the post with a hole in the Great Buddha Hall",
+   "url": "https://toriiguide.com/ja/stories/todaiji-pillar-hole/",
+   "note": "Size, custom and the opening in June 2023. In Japanese."
+  },
+  {
+   "id": "hole-atlas",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Atlas Obscura, “Buddha’s Nostril”",
+   "url": "https://atlasobscura.com/places/buddha-s-nostril",
+   "note": "The custom."
+  }
+ ]
+}
