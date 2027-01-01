@@ -861,3 +861,11 @@ Five times, 24 stops. The walk opens on the ninth night of the festival of the G
 - Loose hair, threads and feathers need a smooth shape for the light figure (`under`, made by `wrap()`), or the picture breaks up into thousands of scraps.
 - Points that lie on each other must be made one (`whole()`) before a shape is made lighter.
 - A thin collar or cloth on skin needs its light shape a centimetre out, or the lighter body hides it.
+
+## Where every copy stands (`stock` in `render.mjs`)
+Trees, stones and houses that repeat are stored once and drawn many times. Which copies are drawn near, far or not at all changes as the visitor moves.
+- Where a copy stands goes to the graphics card once, as one picture of numbers (`tStock`). While the visitor moves only the numbers of the copies change (`ids`), and only those that differ. Before, every list of positions was written again: 13,551 writes and 56 MB in one flight of 77 pictures; now 159.
+- `getMatrixAt` of such a crowd reads the stock; its own matrix list holds a single entry.
+- On a touch screen a new time is fetched first, then the old one is let go, then the new one is unpacked (`ready`, `leave`). There, pictures are unpacked one at a time.
+- A visit on a phone that ended without a goodbye makes the next one lighter for a week (`cg_open`, `cg_light` in the browser's own storage; nothing is sent).
+- Measured in desktop WebKit and Chromium; the test page for one heavy place ran to the end on its owner's device on 1 January 2027.
