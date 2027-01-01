@@ -2292,6 +2292,7 @@
  "path": {
   "complete": [
    {
+    "id": "north-coast",
     "title": "Where are we?",
     "at": [
      30.6,
@@ -2313,6 +2314,7 @@
     "know": "Ancient writers date the founding to 814 BCE, and the oldest finds are about as old, or a little younger. Why the first settlers came is not recorded; that they were traders is what most historians think. Qart Hadasht, the Punic name, means new city."
    },
    {
+    "id": "hidden-harbour",
     "title": "Why here, and why hide?",
     "at": [
      27,
@@ -2333,6 +2335,7 @@
     "know": "The number ten comes from the peace treaty, as Livy gives it. That the port was busy again is known from the great amount of broken jars."
    },
    {
+    "id": "harbour-wall",
     "title": "The wall that hides",
     "at": [
      24,
@@ -2351,6 +2354,7 @@
     "know": "Appian wrote about 300 years later, but he used Polybius, a Greek who stood here in 146 BCE. The bend in the passage is our idea."
    },
    {
+    "id": "round-harbour",
     "title": "The harbour behind the wall",
     "at": [
      -4,
@@ -2382,6 +2386,7 @@
     "lens": 1.5
    },
    {
+    "id": "ship-shed",
     "title": "A ship in its house",
     "at": [
      52,
@@ -2419,6 +2424,7 @@
     "know": "The number of rowers is that of a Greek ship of this kind. No warship was found here. Copper nails and barnacles lay in the ramps, scraped from hulls. The ship itself follows Greek pictures and a Punic wreck near Marsala in Sicily."
    },
    {
+    "id": "numbered-ships",
     "title": "Ships by number",
     "at": [
      187.2,
@@ -2471,6 +2477,7 @@
     "know": "The letters are on the Marsala ship, from about 240 BCE. The passage is our guess for the ring; one was found beside a shed on the north shore."
    },
    {
+    "id": "harbour-puzzle",
     "title": "Two answers to one question",
     "at": [
      0,
@@ -2528,6 +2535,7 @@
     "know": "Hurst himself was careful: the ramps may have been repaired late. In 149 BCE, says a summary of Livy, Rome did name forbidden ships as a reason for war."
    },
    {
+    "id": "island-sheds",
     "title": "Under the roofs of the island",
     "at": [
      9.2,
@@ -2551,6 +2559,7 @@
     "know": "The rows of piers, the ramp, its slope and the nails are from the dig. Roof and columns are worked out from fallen pieces."
    },
    {
+    "id": "admiral-house",
     "title": "The admiral’s view",
     "at": [
      -2.6,
@@ -2591,6 +2600,7 @@
   ],
   "city": [
    {
+    "id": "street-builders",
     "title": "The people who built a street",
     "at": [
      -86.6,
@@ -2610,6 +2620,7 @@
     "know": "The stone, number 303 in the great collection of such texts, dates between the 4th and 2nd centuries BCE. The street here is ours, laid out as in the digs."
    },
    {
+    "id": "main-square",
     "title": "The square",
     "at": [
      -128,
@@ -2640,6 +2651,7 @@
     "know": "The square is described by Appian but has never been found. Its place and look are our guess. The farming books are named by Pliny and Columella."
    },
    {
+    "id": "byrsa-climb",
     "title": "Up to Byrsa",
     "at": [
      -130,
@@ -2659,6 +2671,7 @@
     "know": "The tale plays on a Greek word, so Greeks probably invented it. Finds show that people from Phoenicia did settle here in the late 800s BCE."
    },
    {
+    "id": "slope-house",
     "title": "A house on the slope",
     "at": [
      -117.6,
@@ -2687,6 +2700,7 @@
     "know": "Serge Lancel dug these houses from 1974 on. Ours joins parts of several. That Hannibal ordered the quarter is likely, but nobody signed it."
    },
    {
+    "id": "good-room",
     "title": "Who were they?",
     "at": [
      -115.0,
@@ -2707,6 +2721,7 @@
     "know": "The study is Ringbauer and others, Nature, 2025. The voice says a Punic line from a Roman comedy of about 190 BCE. The sound is reconstructed."
    },
    {
+    "id": "the-fig",
     "title": "The fig",
     "at": [
      -130,
@@ -2746,6 +2761,7 @@
   ],
   "siege": [
    {
+    "id": "weapons-handed-over",
     "title": "Everything handed over",
     "at": [
      -4,
@@ -2765,6 +2781,7 @@
     "know": "All of this is from Appian. His numbers may be too high. His main source, Polybius, was a friend of the Roman general."
    },
    {
+    "id": "hair-for-catapults",
     "title": "Hair for the catapults",
     "at": [
      34,
@@ -2789,6 +2806,7 @@
     "know": "The daily numbers and the hair are in Appian, section 93. Hair and sinew were the best materials for the springs of such machines. The people and tools here are our picture."
    },
    {
+    "id": "old-wood-fleet",
     "title": "A fleet from old wood",
     "at": [
      179.2,
@@ -2849,6 +2867,7 @@
     "know": "Appian, section 121. The roof timber is our guess; he only says old material."
    },
    {
+    "id": "secret-channel",
     "title": "The new way out",
     "at": [
      187.4,
@@ -2882,6 +2901,7 @@
     "know": "Appian, sections 121 to 123. He himself wonders why they did not attack at once. Where the cut lay is our guess."
    },
    {
+    "id": "last-day",
     "title": "The last day",
     "at": [
      4.2,
@@ -2968,6 +2988,7 @@
   ],
   "after": [
    {
+    "id": "villa-pond",
     "title": "A pond among villas",
     "at": [
      -70,
@@ -2987,6 +3008,7 @@
     "know": "The rescue began in 1972 through UNESCO, with teams from about ten countries. Henry Hurst’s British team dug on the island."
    },
    {
+    "id": "island-blocks",
     "title": "What the island kept",
     "at": [
      8,
@@ -3034,6 +3056,7 @@
     "know": "The rows follow the plan of the dig. How many blocks show today is roughly drawn."
    },
    {
+    "id": "burial-field",
     "title": "Two stories of one field",
     "at": [
      -206,
@@ -3113,6 +3136,7 @@
     "know": "For sacrifice: Xella and others, Antiquity 2013. For a cemetery: Schwartz and others, Antiquity 2017. Tap the mark to read one real stone."
    },
    {
+    "id": "hannibal-houses",
     "title": "Saved by the ruin",
     "at": [
      -129.6,
@@ -3186,6 +3210,7 @@
   ],
   "before": [
    {
+    "id": "marsh-channel",
     "title": "A channel in the marsh",
     "at": [
      -14,
@@ -3206,6 +3231,7 @@
     "know": "The channel was found below the later harbours. Its course between the trenches is our guess."
    },
    {
+    "id": "wooden-sheds",
     "title": "Marks of wood",
     "at": [
      -2,

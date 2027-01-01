@@ -1629,6 +1629,7 @@
  "path": {
   "bridge": [
    {
+    "id": "river-karun",
     "title": "Where are we?",
     "at": [
      -1125,
@@ -1685,6 +1686,7 @@
     "via": []
    },
    {
+    "id": "last-arches",
     "title": "Stone on stone",
     "at": [
      -1025,
@@ -1746,6 +1748,7 @@
     ]
    },
    {
+    "id": "iron-and-lead",
     "title": "Iron and lead",
     "at": [
      -1016.17,
@@ -1797,6 +1800,7 @@
     "via": []
    },
    {
+    "id": "captives",
     "title": "The people who could not go home",
     "at": [
      -964.98,
@@ -1845,6 +1849,7 @@
     ]
    },
    {
+    "id": "emperor-dam",
     "title": "Did an emperor build this?",
     "at": [
      -1014.76,
@@ -1936,6 +1941,7 @@
   ],
   "city": [
    {
+    "id": "river-split",
     "title": "Cutting a river in two",
     "at": [
      138,
@@ -1983,6 +1989,7 @@
     "via": []
    },
    {
+    "id": "castle",
     "title": "The castle above the water",
     "at": [
      -671.5,
@@ -2035,6 +2042,7 @@
     "above": 70
    },
    {
+    "id": "cool-cellar",
     "title": "Down into the cool",
     "at": [
      -704.9,
@@ -2104,6 +2112,7 @@
     ]
    },
    {
+    "id": "dark-water",
     "title": "Water in the dark",
     "at": [
      -708.3,
@@ -2161,6 +2170,7 @@
     ]
    },
    {
+    "id": "tunnel-mouth",
     "title": "A river under the hill",
     "at": [
      -781,
@@ -2245,6 +2255,7 @@
     ]
    },
    {
+    "id": "green-fields",
     "title": "What it was all for",
     "at": [
      -792,
@@ -2285,6 +2296,7 @@
   ],
   "mills": [
    {
+    "id": "water-wall",
     "title": "A wall of water",
     "at": [
      4.0,
@@ -2334,6 +2346,7 @@
     "via": []
    },
    {
+    "id": "flour-mill",
     "title": "Flour from a waterfall",
     "at": [
      6.95,
@@ -2372,6 +2385,7 @@
     "via": []
    },
    {
+    "id": "dry-year",
     "title": "When the water failed",
     "at": [
      -4,
@@ -2415,6 +2429,7 @@
     "above": 45
    },
    {
+    "id": "falling-today",
     "title": "Still falling",
     "at": [
      -25.5,

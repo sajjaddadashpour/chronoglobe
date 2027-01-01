@@ -266,6 +266,9 @@ phases and sources from it, so a correction shows in both.
   or without one the first with `onward`, or else the one with the most stops,
   unless the year is exactly the phase's own `year` (picked on the time line). "Guided path" leads there from a phase without stops.
 - At every phase the guided path starts at its first stop, also when the visitor changed the time in the middle of the place. Once begun, it picks up at the nearest stop; after its last stop it starts anew.
+- Every stop in `path` has an `id`: one to four short English words, a-z, 0-9 and hyphens, named after the thing or event and not after its title or position ("sutra-tower", not "stop-4"). It is unique in
+  the whole place, across all dates. Once live it never changes and is never used for another stop, because people keep links to it. A link is `/place/<slug>/3d/?stop=<id>`: the place opens at the stop's own date, standing at the
+  stop, and the first button starts the guide there. While the guide stands at a stop, the address names it. An unknown id opens the place as usual.
 - `path`: guided stops for each phase. `via` points are the way there, in plan metres. `lens` (1 to 2) narrows the
   view at a stop, like a longer lens. `eye` (1.5 or so) brightens the picture at a stop whose dark painting must be read. `text` tells it and `know` says how we know it, in a sentence or two. `shows` (optional)
   is what the guide turns to while it speaks: `on` (how the sentence begins), `look`, `lens`, and `find`, the id of a museum

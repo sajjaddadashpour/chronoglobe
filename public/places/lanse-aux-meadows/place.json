@@ -10492,6 +10492,7 @@
  "path": {
   "before": [
    {
+    "id": "empty-bay",
     "title": "Before the houses",
     "at": [
      -49,
@@ -10511,6 +10512,7 @@
     "know": "The date is round. The wood that dates the Norse camp was cut in 1021. The lines follow the walls that diggers found. Their height is our guess."
    },
    {
+    "id": "six-thousand-years",
     "title": "Six thousand years",
     "at": [
      -73.5,
@@ -10539,6 +10541,7 @@
     "know": "Parks Canada counts about 6,000 years of use, by five or six groups. The oldest are called the Maritime Archaic people. The seal and the eiders are placed by us."
    },
    {
+    "id": "dorset-camp",
     "title": "A camp on the south shore",
     "at": [
      -103.6,
@@ -10558,6 +10561,7 @@
     "far": true
    },
    {
+    "id": "harbour-seals",
     "title": "What the sea gives",
     "at": [
      -114.2,
@@ -10582,6 +10586,7 @@
     "know": "The bones and the eider colony are recorded. What earlier people made from the seals they hunted here did not survive in this sour ground."
    },
    {
+    "id": "stone-hearth",
     "title": "Fire on a bed of stones",
     "at": [
      21.6,
@@ -10602,6 +10607,7 @@
     "far": true
    },
    {
+    "id": "storm-fir",
     "title": "The tree that saw the storm",
     "at": [
      32.2,
@@ -10626,6 +10632,7 @@
     "know": "The mark of 993 was found in three pieces of wood from the Norse camp, with 28 rings from there to the bark. That gives 1021. This tree is our stand-in, and its rings are drawn far too large."
    },
    {
+    "id": "peat-bog",
     "title": "The bog that keeps things",
     "at": [
      -16.6,
@@ -10653,6 +10660,7 @@
     "know": "The dated wood and the carpenters’ chips came from the bog below the terrace. The pools are placed by us."
    },
    {
+    "id": "whose-shore",
     "title": "Whose shore is it?",
     "at": [
      -64,
@@ -10683,6 +10691,7 @@
   ],
   "complete": [
    {
+    "id": "norse-camp",
     "title": "Where are we?",
     "at": [
      -79,
@@ -10703,6 +10712,7 @@
     "know": "The buildings were dug up here in the years after 1960. The year comes from a study of wood, published in 2021."
    },
    {
+    "id": "why-they-came",
     "title": "Why did they come?",
     "at": [
      -40,
@@ -10723,6 +10733,7 @@
     "know": "That it was a base, not a farm, is the reading of Birgitta Wallace, who dug here. The missing barns are her strongest sign."
    },
    {
+    "id": "thorhall",
     "title": "The man who wanted wine",
     "at": [
      -16.6,
@@ -10743,6 +10754,7 @@
     "know": "The poem is in the Saga of Eirik the Red, written down about 200 years later. No saga names this bay for certain."
    },
    {
+    "id": "boat-shed",
     "title": "The boat shed",
     "at": [
      -4.4,
@@ -10767,6 +10779,7 @@
     "know": "Nails and spindle whorl were found by the excavators. Our boat is a guess: no hull was found."
    },
    {
+    "id": "largest-hall",
     "title": "The largest hall",
     "at": [
      -6.6,
@@ -10796,6 +10809,7 @@
     "know": "Rooms and hearths were excavated. Gudrid and Snorri are known only from the sagas."
    },
    {
+    "id": "butternuts",
     "title": "Three nuts from the south",
     "at": [
      -1.45,
@@ -10832,6 +10846,7 @@
     "know": "The nuts and the cut wood are confirmed. Which place the sagas mean by Vinland is debated."
    },
    {
+    "id": "pit-house",
     "title": "A house in the ground",
     "at": [
      10.45,
@@ -10871,6 +10886,7 @@
     "know": "The pit, the oven and the 19 stones were excavated. Both uses have been proposed."
    },
    {
+    "id": "winter-evening",
     "title": "A winter evening",
     "at": [
      13.6,
@@ -10912,6 +10928,7 @@
     "know": "The hearth and the slate box were excavated. The number of people is an estimate from the size of the halls."
    },
    {
+    "id": "year-1021",
     "title": "The year 1021",
     "at": [
      -4.6,
@@ -10956,6 +10973,7 @@
     "know": "Measured by Margot Kuitems, Michael Dee and their team, published in Nature. Other finds here give only rough dates."
    },
    {
+    "id": "smithy",
     "title": "The smith",
     "at": [
      -10.3,
@@ -11008,6 +11026,7 @@
     "know": "The smithy and the pin were found. The tools you see are drawn after finds from other places."
    },
    {
+    "id": "bog-ore",
     "title": "Red mud",
     "at": [
      1.0,
@@ -11052,6 +11071,7 @@
     "know": "Ash with roasted ore was found in this house. The amounts come from modern test smelts."
    },
    {
+    "id": "first-iron",
     "title": "The first iron",
     "at": [
      -77.2,
@@ -11109,6 +11129,7 @@
     "know": "The hut and about ten kilograms of slag were found. The shape of the furnace above the ground is reconstructed."
    },
    {
+    "id": "leaving",
     "title": "Leaving",
     "at": [
      -63,
@@ -11130,6 +11151,7 @@
   ],
   "after": [
    {
+    "id": "grass-ridges",
     "title": "The ridges",
     "at": [
      -20,
@@ -11149,6 +11171,7 @@
     "know": "The meeting of Ingstad and Decker is recorded. How high the ridges stood here is our guess."
    },
    {
+    "id": "eight-summers",
     "title": "Eight summers of digging",
     "at": [
      20,

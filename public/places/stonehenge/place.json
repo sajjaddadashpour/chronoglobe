@@ -2042,6 +2042,7 @@
  "path": {
   "before": [
    {
+    "id": "chalk-ring",
     "title": "A white ring",
     "at": [
      53.06,
@@ -2077,6 +2078,7 @@
     ]
    },
    {
+    "id": "buried-ashes",
     "title": "Carried here to be buried",
     "at": [
      34.86,
@@ -2109,6 +2111,7 @@
     "know": "Burnt bone keeps the strontium of a person’s last years, which shows on what kind of rock their food grew. West Wales is the best match, not a proof."
    },
    {
+    "id": "fifty-six-pits",
     "title": "Stones or posts?",
     "at": [
      17.51,
@@ -2135,6 +2138,7 @@
   ],
   "village": [
    {
+    "id": "builders-village",
     "title": "The builders’ village, that morning",
     "at": [
      79.67,
@@ -2180,6 +2184,7 @@
     ]
    },
    {
+    "id": "travelling-pigs",
     "title": "Pigs that walked across Britain",
     "at": [
      55.93,
@@ -2226,6 +2231,7 @@
     ]
    },
    {
+    "id": "winter-house",
     "title": "A winter house",
     "at": [
      59.44,
@@ -2290,6 +2296,7 @@
     ]
    },
    {
+    "id": "great-roast",
     "title": "The great roast",
     "at": [
      43.44,
@@ -2337,6 +2344,7 @@
     ]
    },
    {
+    "id": "rubbish-heap",
     "title": "What the rubbish tells",
     "at": [
      72.04,
@@ -2379,6 +2387,7 @@
     ]
    },
    {
+    "id": "timber-circle",
     "title": "Milk at the door of the great circle",
     "at": [
      26.24,
@@ -2438,6 +2447,7 @@
     ]
    },
    {
+    "id": "wood-and-stone",
     "title": "Wood for the living, stone for the dead",
     "at": [
      -1.91,
@@ -2490,6 +2500,7 @@
   ],
   "complete": [
    {
+    "id": "stone-circle",
     "title": "Where are we?",
     "at": [
      -9.3,
@@ -2525,6 +2536,7 @@
     ]
    },
    {
+    "id": "farmer-builders",
     "title": "Who built it, and why?",
     "at": [
      -13.9,
@@ -2550,6 +2562,7 @@
     "know": "Ancient DNA shows that farmers crossed from the continent about six thousand years ago."
    },
    {
+    "id": "stone-chips",
     "title": "A yard full of chips",
     "at": [
      -1.75,
@@ -2604,6 +2617,7 @@
     ]
    },
    {
+    "id": "sun-line",
     "title": "On the line of the sun",
     "at": [
      41.6,
@@ -2659,6 +2673,7 @@
     ]
    },
    {
+    "id": "stone-joints",
     "title": "Carpentry in stone",
     "at": [
      15.15,
@@ -2705,6 +2720,7 @@
     ]
    },
    {
+    "id": "bluestones",
     "title": "The small stones came further",
     "at": [
      7.54,
@@ -2742,6 +2758,7 @@
     ]
    },
    {
+    "id": "altar-stone",
     "title": "A stone from the end of the island",
     "at": [
      0.5,
@@ -2776,6 +2793,7 @@
     ]
    },
    {
+    "id": "midwinter-sunset",
     "title": "The sun goes down",
     "at": [
      2.46,
@@ -2799,6 +2817,7 @@
     "know": "The line to the midwinter sunset is measured. What people did or said at that moment is lost. One of the two stones fell long ago, so nobody sees this view today."
    },
    {
+    "id": "what-became",
     "title": "What became of them?",
     "at": [
      0.45,
@@ -2831,6 +2850,7 @@
   ],
   "after": [
    {
+    "id": "what-is-left",
     "title": "What is left",
     "at": [
      43.96,
@@ -2856,6 +2876,7 @@
     "know": "We show today’s ruin from published plans, not from a scan. Fallen stones are placed by eye."
    },
    {
+    "id": "broken-trilithon",
     "title": "The broken giant",
     "at": [
      -1.98,
@@ -2898,6 +2919,7 @@
     ]
    },
    {
+    "id": "still-gathering",
     "title": "Still a gathering",
     "at": [
      4.97,

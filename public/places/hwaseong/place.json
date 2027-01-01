@@ -1369,6 +1369,7 @@
  "path": {
   "complete": [
    {
+    "id": "evening-suwon",
     "title": "A city built by a son",
     "at": [
      44,
@@ -1410,6 +1411,7 @@
     "lens": 1.15
    },
    {
+    "id": "rice-chest",
     "title": "The boy and the rice chest",
     "at": [
      53.6,
@@ -1440,6 +1442,7 @@
     ]
    },
    {
+    "id": "dragon-pond",
     "title": "The pond that speaks",
     "at": [
      34.6,
@@ -1481,6 +1484,7 @@
     "lens": 1.5
    },
    {
+    "id": "seven-arches",
     "title": "Seven arches for a river",
     "at": [
      36.5,
@@ -1521,6 +1525,7 @@
     ]
    },
    {
+    "id": "hidden-door",
     "title": "The door nobody should see",
     "at": [
      96.8,
@@ -1563,6 +1568,7 @@
     "lens": 1.2
    },
    {
+    "id": "flower-pavilion",
     "title": "A fort for looking at flowers",
     "at": [
      63.7,
@@ -1640,6 +1646,7 @@
     ]
    },
    {
+    "id": "double-birthday",
     "title": "A birthday for two",
     "at": [
      63.4,
@@ -1672,6 +1679,7 @@
     "lens": 4
    },
    {
+    "id": "book-tower",
     "title": "A tower made of books",
     "at": [
      -91,
@@ -1723,6 +1731,7 @@
     "above": 48
    },
    {
+    "id": "north-gate",
     "title": "The gate of long peace",
     "at": [
      -257.5,
@@ -1792,6 +1801,7 @@
     "secs": 10
    },
    {
+    "id": "half-moon-wall",
     "title": "Inside the half-moon",
     "at": [
      -291,
@@ -1854,6 +1864,7 @@
     ]
    },
    {
+    "id": "kings-grief",
     "title": "What the king never saw",
     "at": [
      -279.4,
@@ -1912,6 +1923,7 @@
   ],
   "building": [
    {
+    "id": "building-site",
     "title": "Thirty-four months",
     "at": [
      62,
@@ -1952,6 +1964,7 @@
     ]
    },
    {
+    "id": "pulley-crane",
     "title": "Thirty men, one stone",
     "at": [
      53,
@@ -1997,6 +2010,7 @@
     "lens": 1.2
    },
    {
+    "id": "two-pole-crane",
     "title": "Two poles and eight men",
     "at": [
      52,
@@ -2028,6 +2042,7 @@
     ]
    },
    {
+    "id": "worker-names",
     "title": "Puppy, Owl Eyes and October",
     "at": [
      64.0,
@@ -2073,6 +2088,7 @@
     "lens": 1.3
    },
    {
+    "id": "heat-pills",
     "title": "Pills against the heat",
     "at": [
      73.4,
@@ -2093,6 +2109,7 @@
     "shows": []
    },
    {
+    "id": "forty-oxen",
     "title": "Forty oxen",
     "at": [
      66,
@@ -2137,6 +2154,7 @@
     ]
    },
    {
+    "id": "ridge-beam",
     "title": "The day of the ridge beam",
     "at": [
      59.5,
@@ -2176,6 +2194,7 @@
   ],
   "after": [
    {
+    "id": "suwon-today",
     "title": "The same evening, later",
     "at": [
      44,
@@ -2216,6 +2235,7 @@
     ]
    },
    {
+    "id": "mended-pavilion",
     "title": "The one that stayed",
     "at": [
      63.7,
@@ -2312,6 +2332,7 @@
     ]
    },
    {
+    "id": "building-record",
     "title": "The book that built it twice",
     "at": [
      -257.5,
