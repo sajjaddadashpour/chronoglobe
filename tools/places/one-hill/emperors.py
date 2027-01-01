@@ -29,7 +29,7 @@ BASE = dict(Q.SOLDIER, age=.45, build=(.45, .05), skin=N.middle('male'), tall=1.
 WHO = {'emperor': dict(BASE, seed=441, arms=RAISED, armed=True, wrap=((120, 90, 60), .34, False)), 'rider': dict(BASE, seed=443, arms=REINS, wrap=((120, 90, 60), .47, False), long=.80)}
 
 
-KEEP = dict(head=11000, body=3400, top=4600, wrap=4600, hands=2400, gear=3600, belt=900, eyes=300)
+KEEP = dict(head=6500, body=1800, top=2400, wrap=3600, hands=1500, gear=1600, belt=400, eyes=200)  # everyone fetches these, also visitors of older ages
 OUT = os.path.join(HERE, '..', '..', '..', 'public', 'places', 'one-hill', 'sculptures.glb')
 PACK = os.path.join(HERE, '..', 'pack.mjs')
 step = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
