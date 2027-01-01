@@ -44,8 +44,8 @@ export class Land {
     d += this.old && d < 40 ? 1.3 * noise(x / 13, y / 13, 3) + .5 * noise(x / 4, y / 4, 8) : 0; cache.set(k, d); return d;
   }
   shape(x, y) {
-    const R = Math.hypot(x, y), d = this.bank(x, y), bend = -R * R / (2 * 6371000) * .87;
-    const dry = (.25 * noise(x / 60, y / 60, 2) + .07 * noise(x / 5, y / 5, 5)) * ease(2, 20, d) + .35 * ease(3, 22, d) * (1 - ease(40, 140, d)) - 1.0 * ease(160, 420, d) * (this.old ? 1 : .6); // the banks are a little higher than the fields behind them
+    const R = Math.hypot(x, y), d = this.bank(x, y), bend = -(Math.max(0, R - 2200) ** 2) / (2 * 6371000) * .87;
+    const dry = (.25 * noise(x / 60, y / 60, 2) + .07 * noise(x / 5, y / 5, 5)) * ease(2, 20, d) + .35 * ease(3, 22, d) * (1 - ease(40, 140, d)) - .62 * ease(160, 420, d) * (this.old ? 1 : .6); // the banks are a little higher than the fields behind them
     const wet = -1.9 * ease(0, -5, d) - 3.4 * ease(-4, -26, d) + .25 * noise(x / 9, y / 9, 7) * ease(-1, -8, d);
     return (d > 0 ? dry : wet) + bend;
   }
