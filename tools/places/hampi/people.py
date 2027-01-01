@@ -21,6 +21,9 @@ sys.path.insert(0, os.path.join(HERE, '..', 'amarna'))
 os.environ.setdefault('PEOPLE_WORK', os.path.join(os.path.expanduser('~'), '.cache', 'chronoglobe-places', 'people-hampi'))
 import diggers as G  # noqa: E402
 
+sys.path.append(HERE)
+import court_people as C  # noqa: E402
+
 F, N, P0 = G.F, G.N, G.P0
 T = P0  # the name look.py asks for
 P0.STEM, P0.OUT = 'people', os.path.join(HERE, '..', '..', '..', 'public', 'places', 'hampi')
@@ -163,7 +166,8 @@ def build(name, who):
         new.append(F.tube(np.stack([np.cos(a) * .058, np.sin(a) * .058, 0 * a + .012], 1) + at, .016, (206, 196, 170), 'garland', 10))
     for p in new:
         p['v'] = p['v'] - drop
-    return parts + new
+    parts = parts + new + C.dress(parts, who, B, end, P, drop, put, k, F, N)
+    return C.seated(parts, who, N.tris) if who.get('sit') else parts
 
 
 kin, both, SKIN = N.kin, N.both, N.SKIN
@@ -182,6 +186,8 @@ PEOPLE = {
     'priest': dict(HIP, tall=1.60, age=.85, build=(-.25, .05), seed=47, skin=SKIN.format('old', 'male'), low=.10, folds=13, linen=(238, 232, 214), cloth=(238, 232, 214), border=(188, 110, 52), wrap=True, narrow=.13, tan=(0.69, 0.64, 0.57), style='shaved', tuft=True, stubble=.06, arms=PRAY, palm={'L': (0, -1, 0), 'R': (0, 1, 0)}, grip={'L': .02, 'R': .02}, nod=.12, face={'head/head-age-incr': .4, **both('cheek/cheek-volume-decr', .5)}),
     'driver': dict(HIP, tall=1.58, age=.05, build=(.20, -.45), seed=48, linen=(70, 92, 116), low=.38, tan=(0.56, 0.49, 0.42), hat='turban', hatcloth=(206, 198, 176), carry='staff', arms=N.LEAN, grip={'L': .3, 'R': .75}, step=.04, face={'head/head-oval': .5}),
 }
+PEOPLE.update(C.cast(N, F, HIP, SARI, both, SKIN))
+P0.LOW.update(C.LOW)
 for who in PEOPLE.values():
     who.setdefault('hat', None)
 PEOPLE['bearer'].update(holds='basket', hat='ring', hatcloth=(214, 200, 168))

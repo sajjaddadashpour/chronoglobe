@@ -14,6 +14,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location('shushtar_surfaces', os.path.join(HERE, '..', 'shushtar', 'surfaces.py'))
 B = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(B)
+spec = importlib.util.spec_from_file_location('changan_surfaces', os.path.join(HERE, '..', 'changan', 'surfaces.py'))
+C = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(C)
 T, U, V, noise, paint, shade, slopes, step, warp = B.T, B.U, B.V, B.noise, B.paint, B.shade, B.slopes, B.step, B.warp
 B.OUT = os.path.join(HERE, '..', '..', '..', 'public', 'places', 'hampi', 'surfaces')
 
@@ -99,7 +102,7 @@ def plaster(S, rng):  # mud and cow dung over a frame of sticks, smoothed by han
 
 B_ROCK, B_PLASTER = B.rock, B.plaster
 B.sandstone, B.earth, B.steppe, B.rock, B.plaster = sandstone, earth, steppe, rock, plaster
-B.KINDS = [sandstone, granite, B.rubble, B.ashlar, plaster, B.brick, B.timber, earth, steppe, rock, B.cloth, B.mudbrick, B.palmbark, B.reed]
+B.KINDS = [sandstone, granite, B.rubble, B.ashlar, plaster, B.brick, B.timber, earth, steppe, rock, B.cloth, C.silk, B.palmbark, B.reed, C.polished]  # the silk and the metal of Chang'an: figured cloth and gold
 
 if __name__ == '__main__':
     B.main()

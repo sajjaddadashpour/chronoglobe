@@ -19,6 +19,8 @@ _s = importlib.util.spec_from_file_location('korean', os.path.join(HERE, '..', '
 K = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(K)
 E = K.E
+sys.path.append(HERE)
+import court_beasts  # noqa: E402
 from sculpt import chain, egg, join, mirror, moved, ridges, write  # noqa: E402
 
 OUT = os.path.join(HERE, '..', '..', '..', 'public', 'places', 'hampi', 'sculptures.glb')
@@ -245,6 +247,7 @@ SHAPES = E.SHAPES = {
     'dog': (K.dog, (-.55, -.17, -.01), (.65, .17, .80), .0050, (5000, 450)),
     'ganesha': (ganesha, (-.12, -.46, -.01), (.30, .46, 1.18), .0062, (26000, 2400)),
     **{'relief-' + k: (relief(f), (-.02, -.56, -.01), (.23, .56, 1.06), .0058, (5200, 420)) for k, f in RELIEFS.items()},
+    **court_beasts.TALL,
 }
 
 if __name__ == '__main__':
