@@ -1,4 +1,4 @@
-"""Two more surfaces for the burnt ages of the hill: a bed of ash, and charred wood. Drawn here from nothing; no photograph is in them.
+"""Four more surfaces: a bed of ash and charred wood for the burnt ages, veined marble and speckled stone for the churches. Drawn here from nothing; no photograph is in them.
 
     python tools/places/one-hill/burnt.py [sheet.jpg]      # numpy, pillow, scipy; after surfaces.py, which writes the list this one adds to
 
@@ -70,9 +70,37 @@ def char(rng):  # the grain runs along the first axis of the picture, as for the
     return grey(v, .02), a, b, np.clip(1 + h / .010, 0, 1), size
 
 
+def marbling(rng):
+    """Polished marble: clouded bands that lean, and veins that branch. Nearly white, so that a material's own colour decides which marble it is."""
+    size = 2.4
+    y, x = np.mgrid[0:N, 0:N] / N
+    bend, curl, fine = noise(rng, 1, 5, 1.2), noise(rng, 2, 16, 1.2), noise(rng, 12, 90, 1.)
+    v = .78 + .045 * bend + .03 * curl + .012 * fine
+    for a, b, wide, deep, wob in ((2, 3, .05, .30, .10), (1, 2, .030, .42, .16), (4, 5, .035, .20, .07), (3, 7, .020, .26, .09)):
+        p = (a * x + b * y) + wob * 2.2 * np.roll(bend, 97 * a, 0) + wob * np.roll(curl, 61 * b, 1) + .008 * fine
+        e = np.abs((p % 1) - .5)
+        v = v * (1 - deep * np.exp(-(e / wide) ** 2) * np.clip(.55 + .5 * np.roll(curl, 40 * b, 0), .05, 1.2)) + .05 * np.exp(-((e - 1.8 * wide) / wide) ** 2)
+    c = np.stack([v, v * (.985 + .012 * bend), v * (.965 + .02 * bend)], -1)
+    a, b = slopes(.00005 * fine + .00008 * curl, size)
+    return c, a, b, np.full((N, N), .9), size
+
+
+def speckled(rng):
+    """Stone of closely packed grains with pale crystals in it: granite and porphyry."""
+    size = .7
+    v = .66 * np.exp(.07 * noise(rng, 3, 30, 1.) + .05 * noise(rng, 60, 300, .4))
+    for n, big, tone in ((7000, .0050, .48), (5200, .0042, .92), (1500, .0085, 1.08)):
+        d1, d2, who = cells(rng.random((n, 2)), (1, 1.4))
+        on = rng.random(n)[who] < .55
+        k = step(-.0006, .0012, np.minimum((d2 - d1) * .6, big * (.5 + .5 * rng.random(n))[who] - d1)) * on
+        v = v * (1 - .8 * k) + .8 * k * tone * np.exp(.10 * rng.normal(0, 1, n))[who]
+    a, b = slopes(.00003 * noise(rng, 20, 200, .6), size)
+    return grey(v, .01), a, b, np.full((N, N), .9), size
+
+
 def main():
-    kinds = (ashbed, char)
-    col, form, meta = np.zeros((N * 2, N, 3), np.uint8), np.zeros((3, N * 2, N), np.uint8), []
+    kinds = (ashbed, char, marbling, speckled)
+    col, form, meta = np.zeros((N * len(kinds), N, 3), np.uint8), np.zeros((3, N * len(kinds), N), np.uint8), []
     for i, fn in enumerate(kinds):
         c, sx, sy, hollow, size = fn(np.random.default_rng(586 + i))
         s, c = slice(i * N, (i + 1) * N), np.clip(c, 0, 1)
@@ -92,8 +120,8 @@ def main():
         json.dump({'_doc': 'Written by tools/places/one-hill/surfaces.py and burnt.py. Do not edit.', 'px': N, 'first': len(first), 'layers': first + meta}, fh, indent=1)
         fh.write('\n')
     if len(sys.argv) > 1:
-        L, sheet = np.array([-.62, .42, .66]), Image.new('RGB', (1640, 820))
-        for i in range(2):
+        L, sheet = np.array([-.62, .42, .66]), Image.new('RGB', (820 * len(kinds), 820))
+        for i in range(len(kinds)):
             s = slice(i * N, (i + 1) * N)
             x, y = form[0, s] / 127.5 - 1, form[1, s] / 127.5 - 1
             k = np.clip((-x * L[0] - y * L[1] + L[2]) / np.sqrt(1 + x * x + y * y), 0, 1)[..., None]

@@ -719,6 +719,18 @@ shell of rock, such as the cave, is hidden under single beds.
 - A wall that stands on a raised floor needs its stones down to the next floor once the raised floor is broken: see `innerwall` in `ashes.mjs`, where stones hung in the air.
 - People: `aelia_people.py`. Bronzes: `emperors.py`.
 
+## One Hill, the twelfth age: the Christian city, at the feast of the churches, mid September about 384 CE
+
+- `feast.mjs` builds the churches on Golgotha (steps and columns on the street, the hall with five aisles and its apse of twelve columns, the open court with the rock, the round church over the tomb), an inn, the houses of guests, the churches on Zion and on the Mount of Olives. It stands in Aelia's town: `aelia.mjs` hands over `town`, `summit`, `eastArch` and `street` with a `gap` where the church meets the western street.
+- Found: the lower wall of the round church to eleven metres, the line of its columns, the cuttings of the quarry round the rock, walls of the hall under the later church, pieces of its front on the street, the apse of the hall, the foundations of the churches on the Mount of Olives, the line of Isaiah under Robinson's Arch. Written by people who stood there: Eusebius (gold ceiling, twelve columns with silver bowls, three doors to the sunrise), the traveller of Bordeaux (two statues, a pierced stone), Egeria (the lamps, the curtains, the three languages, the boys' answer, the guards at the wood).
+- Ours: colours of the marble, the patterns of the floors, how the light fell, the small house over the tomb in its details, the inn, which stone is the pierced one, every face.
+- Argued and said by the guide: whether this is the tomb; what happened in 363; when the line of Isaiah was cut (4th to 11th century); what Gregory of Nyssa thought of the pilgrims' city. The dates of Egeria's journey are taken as 381 to 384.
+- Not shown: Jesus (cross and tomb are empty), the yearly day of mourning, the fire of 363. The guide says that Jerome wrote of the mourners without pity, and that building joy on the grief of others is a temptation of every age here.
+- Peace: a bishop who sold silver for bread, three languages at one service, a table for strangers, guests whose feet are washed.
+- Spilled oil on pale stone soon looks like blood: keep the colour of the stone, only darker, with a round edge. Letters set one by one on a surface must be checked for their direction: Hebrew and Arabic run from right to left.
+- A flight (`above`) should keep the subject of the age in view nearly all the way: put `look` on it, not on the place as a whole.
+- People: `feast_people.py`. Its cache (`~/.cache/chronoglobe-places/people-feast`) has to be emptied for a figure whose `bare` or `long` changes, or Blender stops with "invalid next size".
+
 ## Shushtar: sources and what still needs checking
 
 The water system in three times: the dam-bridge about 268 CE, almost finished; the dividing dam, the castle and the canal about 272; and the gorge of the mills

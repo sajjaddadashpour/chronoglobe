@@ -5,7 +5,7 @@
  "slug": "one-hill",
  "name": "One Hill",
  "site": "Jerusalem",
- "summary": "The hill of Jerusalem from the beginning. First the bare hill, about 7000 BCE. Then the first town by the spring, about 1780 BCE. Then the town of about 1350 BCE, whose ruler wrote to Pharaoh. Then the time of David, about 1000 BCE. Then the first Temple, told as about 950 BCE. Then the last city before Babylon, about 600 BCE, and the same streets after the fire, 586 BCE. Then the return and the second Temple, 407 BCE. Then the feast of lights, 164 BCE. Then Herod’s Temple in the time of Jesus, about 30 CE. Then the fire of the year 70, and what was carried away from it. Then the Roman town of Aelia, on a quiet morning after another war.",
+ "summary": "The hill of Jerusalem from the beginning. First the bare hill, about 7000 BCE. Then the first town by the spring, about 1780 BCE. Then the town of about 1350 BCE, whose ruler wrote to Pharaoh. Then the time of David, about 1000 BCE. Then the first Temple, told as about 950 BCE. Then the last city before Babylon, about 600 BCE, and the same streets after the fire, 586 BCE. Then the return and the second Temple, 407 BCE. Then the feast of lights, 164 BCE. Then Herod’s Temple in the time of Jesus, about 30 CE. Then the fire of the year 70, and what was carried away from it. Then the Roman town of Aelia, on a quiet morning after another war. Then the Christian city, on the first morning of a feast, about 384 CE.",
  "reviewed": "2026-12-30",
  "frame": {
   "_doc": "Zero is the top of the rock, 743.7 m above the sea.",
@@ -513,7 +513,7 @@
    "id": "aelia",
    "name": "Aelia, a Roman town",
    "from": 130,
-   "to": null,
+   "to": 334,
    "year": 150,
    "date": "About 150 CE, a morning in spring",
    "text": "The emperor Hadrian founded a Roman town beside the ruined hill and gave it a new name. We come some years after the war that followed.",
@@ -567,6 +567,70 @@
    ],
    "picture": "ages/aelia.webp",
    "invite": "a Roman town with a new name"
+  },
+  {
+   "id": "feast",
+   "name": "The Christian city, a feast",
+   "from": 335,
+   "to": null,
+   "year": 384,
+   "date": "About 384 CE, a morning in September",
+   "text": "Rome’s emperors are Christians now, and a great church stands in the west of the city. It is the first day of its feast, and people have come from half the world.",
+   "start": {
+    "at": [
+     -404,
+     172
+    ],
+    "look": [
+     -420,
+     134,
+     21
+    ],
+    "above": {
+     "from": [
+      190,
+      -190,
+      120
+     ],
+     "look": [
+      -420,
+      128,
+      14
+     ],
+     "r": 360,
+     "secs": 20,
+     "by": [
+      [
+       -20,
+       -40,
+       92
+      ],
+      [
+       -230,
+       90,
+       66
+      ],
+      [
+       -345,
+       178,
+       46
+      ],
+      [
+       -392,
+       182,
+       26
+      ]
+     ]
+    }
+   },
+   "sources": [
+    "egeria",
+    "eusebius-vc",
+    "bordeaux",
+    "sepulchre-corpus"
+   ],
+   "picture": "ages/feast.webp",
+   "invite": "a Christian city, on the morning of a feast"
   }
  ],
  "evidence_kinds": {
@@ -627,7 +691,8 @@
     "lights": "standing",
     "herod": "standing",
     "ashes": "standing",
-    "aelia": "standing"
+    "aelia": "standing",
+    "feast": "standing"
    },
    "dates": "reconstructed"
   },
@@ -668,7 +733,8 @@
     "lights": "standing",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    },
    "dates": "reconstructed"
   },
@@ -704,7 +770,8 @@
     "lights": "standing",
     "herod": "standing",
     "ashes": "standing",
-    "aelia": "standing"
+    "aelia": "standing",
+    "feast": "standing"
    },
    "why": "Beds of this limestone are certain. Which ones stood bare is not known."
   },
@@ -746,7 +813,8 @@
     "lights": "standing",
     "herod": "standing",
     "ashes": "standing",
-    "aelia": "standing"
+    "aelia": "standing",
+    "feast": "standing"
    },
    "dates": "reconstructed"
   },
@@ -786,7 +854,8 @@
     "lights": "standing",
     "herod": "standing",
     "ashes": "absent",
-    "aelia": "standing"
+    "aelia": "standing",
+    "feast": "standing"
    },
    "readings": [
     {
@@ -836,7 +905,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    },
    "why": "The tree is well attested 5 kilometres away. On this hill nobody has found it."
   },
@@ -868,7 +938,8 @@
     "lights": "standing",
     "herod": "standing",
     "ashes": "absent",
-    "aelia": "standing"
+    "aelia": "standing",
+    "feast": "standing"
    },
    "why": "It follows the plants of today."
   },
@@ -904,7 +975,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    },
    "why": "It follows the plants of today."
   },
@@ -940,7 +1012,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -971,7 +1044,8 @@
     "lights": "standing",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    },
    "why": "Every village of this age kept animals. These are ours."
   },
@@ -1008,7 +1082,8 @@
     "lights": "standing",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    },
    "why": "No picture of a person from this town is known. The clothes follow a painting in Egypt."
   },
@@ -1041,7 +1116,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    },
    "why": "The town is well attested. The smoke of this morning is ours."
   },
@@ -1084,7 +1160,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    },
    "readings": [
     {
@@ -1144,7 +1221,8 @@
     "lights": "standing",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    },
    "readings": [
     {
@@ -1200,7 +1278,8 @@
     "lights": "standing",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    },
    "dates": "reconstructed"
   },
@@ -1232,7 +1311,8 @@
     "lights": "standing",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    },
    "why": "On a slope this steep there must have been terraces and steps. Where they ran is not known."
   },
@@ -1269,7 +1349,8 @@
     "lights": "standing",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    },
    "why": "Only pieces of walls and floors are left in this town. The houses follow the village in the next valley."
   },
@@ -1301,7 +1382,8 @@
     "lights": "standing",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    },
    "why": "The kinds of things are known from villages of this age. Which house had what is not known."
   },
@@ -1337,7 +1419,8 @@
     "lights": "standing",
     "herod": "standing",
     "ashes": "absent",
-    "aelia": "standing"
+    "aelia": "standing",
+    "feast": "standing"
    },
    "why": "People here lived from their fields. Where they lay is not known."
   },
@@ -1379,7 +1462,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -1410,7 +1494,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -1451,7 +1536,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -1489,7 +1575,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    },
    "readings": [
     {
@@ -1564,7 +1651,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -1606,7 +1694,8 @@
     "lights": "standing",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    },
    "dates": "reconstructed"
   },
@@ -1639,7 +1728,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -1680,7 +1770,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -1772,7 +1863,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -1812,7 +1904,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -1851,7 +1944,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -1885,7 +1979,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -1918,7 +2013,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -1954,7 +2050,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -1991,7 +2088,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -2029,7 +2127,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -2062,7 +2161,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -2096,7 +2196,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -2128,7 +2229,8 @@
     "lights": "ruin",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -2164,7 +2266,8 @@
     "lights": "standing",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -2211,7 +2314,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -2253,7 +2357,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -2299,7 +2404,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -2337,7 +2443,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -2369,7 +2476,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -2409,7 +2517,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -2446,7 +2555,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -2489,7 +2599,8 @@
     "lights": "standing",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -2524,7 +2635,8 @@
     "lights": "standing",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -2556,7 +2668,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -2596,7 +2709,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -2628,7 +2742,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -2665,7 +2780,8 @@
     "lights": "ruin",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -2726,7 +2842,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -2763,7 +2880,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -2801,7 +2919,8 @@
     "lights": "standing",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -2835,7 +2954,8 @@
     "lights": "standing",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -2873,7 +2993,8 @@
     "lights": "standing",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -2906,7 +3027,8 @@
     "lights": "standing",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -2939,7 +3061,8 @@
     "lights": "standing",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -2971,7 +3094,8 @@
     "lights": "ruin",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -3010,7 +3134,8 @@
     "lights": "ruin",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -3048,7 +3173,8 @@
     "lights": "standing",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -3113,7 +3239,8 @@
     "lights": "standing",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -3152,7 +3279,8 @@
     "lights": "standing",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -3184,7 +3312,8 @@
     "lights": "standing",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -3216,7 +3345,8 @@
     "lights": "standing",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -3248,7 +3378,8 @@
     "lights": "standing",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -3290,7 +3421,8 @@
     "lights": "absent",
     "herod": "standing",
     "ashes": "ruin",
-    "aelia": "ruin"
+    "aelia": "ruin",
+    "feast": "ruin"
    }
   },
   {
@@ -3324,7 +3456,8 @@
     "lights": "absent",
     "herod": "standing",
     "ashes": "ruin",
-    "aelia": "ruin"
+    "aelia": "ruin",
+    "feast": "ruin"
    }
   },
   {
@@ -3362,7 +3495,8 @@
     "lights": "absent",
     "herod": "standing",
     "ashes": "standing",
-    "aelia": "standing"
+    "aelia": "standing",
+    "feast": "standing"
    }
   },
   {
@@ -3396,7 +3530,8 @@
     "lights": "absent",
     "herod": "standing",
     "ashes": "standing",
-    "aelia": "standing"
+    "aelia": "standing",
+    "feast": "standing"
    }
   },
   {
@@ -3429,7 +3564,8 @@
     "lights": "absent",
     "herod": "standing",
     "ashes": "standing",
-    "aelia": "standing"
+    "aelia": "standing",
+    "feast": "standing"
    }
   },
   {
@@ -3462,7 +3598,8 @@
     "lights": "absent",
     "herod": "standing",
     "ashes": "standing",
-    "aelia": "standing"
+    "aelia": "standing",
+    "feast": "standing"
    }
   },
   {
@@ -3499,7 +3636,8 @@
     "lights": "absent",
     "herod": "standing",
     "ashes": "ruin",
-    "aelia": "ruin"
+    "aelia": "ruin",
+    "feast": "ruin"
    }
   },
   {
@@ -3538,7 +3676,8 @@
     "lights": "absent",
     "herod": "standing",
     "ashes": "ruin",
-    "aelia": "ruin"
+    "aelia": "ruin",
+    "feast": "ruin"
    }
   },
   {
@@ -3570,7 +3709,8 @@
     "lights": "absent",
     "herod": "standing",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3604,7 +3744,8 @@
     "lights": "absent",
     "herod": "standing",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3638,7 +3779,8 @@
     "lights": "absent",
     "herod": "standing",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3673,7 +3815,8 @@
     "lights": "absent",
     "herod": "standing",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3707,7 +3850,8 @@
     "lights": "absent",
     "herod": "standing",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -3746,7 +3890,8 @@
     "lights": "absent",
     "herod": "standing",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -3783,7 +3928,8 @@
     "lights": "absent",
     "herod": "standing",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3821,7 +3967,8 @@
     "lights": "absent",
     "herod": "standing",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3859,7 +4006,8 @@
     "lights": "absent",
     "herod": "standing",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3922,7 +4070,8 @@
     "lights": "absent",
     "herod": "standing",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -3958,7 +4107,8 @@
     "lights": "absent",
     "herod": "standing",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3991,7 +4141,8 @@
     "lights": "absent",
     "herod": "standing",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    },
    "dates": "reconstructed"
   },
@@ -4025,7 +4176,8 @@
     "lights": "absent",
     "herod": "standing",
     "ashes": "standing",
-    "aelia": "standing"
+    "aelia": "standing",
+    "feast": "standing"
    }
   },
   {
@@ -4063,7 +4215,8 @@
     "lights": "absent",
     "herod": "standing",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    },
    "dates": "reconstructed"
   },
@@ -4097,7 +4250,8 @@
     "lights": "absent",
     "herod": "standing",
     "ashes": "ruin",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -4133,7 +4287,8 @@
     "lights": "absent",
     "herod": "standing",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -4165,7 +4320,8 @@
     "lights": "absent",
     "herod": "standing",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -4197,7 +4353,8 @@
     "lights": "absent",
     "herod": "standing",
     "ashes": "absent",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -4231,7 +4388,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "ruin",
-    "aelia": "ruin"
+    "aelia": "ruin",
+    "feast": "ruin"
    }
   },
   {
@@ -4264,7 +4422,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "ruin",
-    "aelia": "ruin"
+    "aelia": "ruin",
+    "feast": "ruin"
    }
   },
   {
@@ -4297,7 +4456,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "ruin",
-    "aelia": "ruin"
+    "aelia": "ruin",
+    "feast": "ruin"
    }
   },
   {
@@ -4349,7 +4509,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "ruin",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -4387,7 +4548,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "standing",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -4422,7 +4584,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "ruin",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -4454,7 +4617,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "standing",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -4491,7 +4655,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "standing",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -4546,7 +4711,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "standing",
-    "aelia": "standing"
+    "aelia": "standing",
+    "feast": "absent"
    }
   },
   {
@@ -4583,7 +4749,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "standing",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -4615,7 +4782,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "standing",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -4653,7 +4821,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "ruin",
-    "aelia": "ruin"
+    "aelia": "ruin",
+    "feast": "ruin"
    }
   },
   {
@@ -4690,7 +4859,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "standing",
-    "aelia": "absent"
+    "aelia": "absent",
+    "feast": "absent"
    }
   },
   {
@@ -4728,7 +4898,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "standing"
+    "aelia": "standing",
+    "feast": "standing"
    }
   },
   {
@@ -4762,7 +4933,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "standing"
+    "aelia": "standing",
+    "feast": "standing"
    }
   },
   {
@@ -4800,7 +4972,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "standing"
+    "aelia": "standing",
+    "feast": "standing"
    }
   },
   {
@@ -4838,7 +5011,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "standing"
+    "aelia": "standing",
+    "feast": "standing"
    }
   },
   {
@@ -4871,7 +5045,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "standing"
+    "aelia": "standing",
+    "feast": "standing"
    }
   },
   {
@@ -4905,7 +5080,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "standing"
+    "aelia": "standing",
+    "feast": "absent"
    }
   },
   {
@@ -4971,7 +5147,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "standing"
+    "aelia": "standing",
+    "feast": "absent"
    }
   },
   {
@@ -5003,7 +5180,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "standing"
+    "aelia": "standing",
+    "feast": "standing"
    }
   },
   {
@@ -5035,7 +5213,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "standing"
+    "aelia": "standing",
+    "feast": "standing"
    }
   },
   {
@@ -5067,7 +5246,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "standing"
+    "aelia": "standing",
+    "feast": "standing"
    }
   },
   {
@@ -5105,7 +5285,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "standing"
+    "aelia": "standing",
+    "feast": "absent"
    }
   },
   {
@@ -5138,7 +5319,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "standing"
+    "aelia": "standing",
+    "feast": "standing"
    }
   },
   {
@@ -5193,7 +5375,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "standing"
+    "aelia": "standing",
+    "feast": "absent"
    }
   },
   {
@@ -5227,7 +5410,8 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "standing"
+    "aelia": "standing",
+    "feast": "absent"
    }
   },
   {
@@ -5264,7 +5448,850 @@
     "lights": "absent",
     "herod": "absent",
     "ashes": "absent",
-    "aelia": "standing"
+    "aelia": "standing",
+    "feast": "absent"
+   }
+  },
+  {
+   "id": "west-cardo",
+   "building": "land",
+   "name": "The long street in the west",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A paved street with covered walks and shops on both sides.",
+   "assumed": [
+    "Its width, columns, roofs and every shop. The line is that of a street of today.",
+    "How much of it stood by this year."
+   ],
+   "sources": [
+    {
+     "id": "egeria",
+     "says": "The eastern doors of the great church open on the market street."
+    },
+    {
+     "id": "hadrian-walk",
+     "says": "Streets with columns in the Roman town."
+    }
+   ],
+   "why": "The same line is a market street in the Old City now.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "standing"
+   }
+  },
+  {
+   "id": "church-steps",
+   "building": "land",
+   "name": "Steps and columns on the street",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Broad steps, six tall columns and an arch.",
+   "assumed": [
+    "The number of steps, the size of the columns, the gable."
+   ],
+   "sources": [
+    {
+     "id": "eusebius-vc",
+     "says": "Gates at the market place, so that people passing by would stop."
+    },
+    {
+     "id": "sepulchre-corpus",
+     "says": "Pieces of the front wall remain."
+    }
+   ],
+   "why": "Part of the front wall can be seen in a house and a bakery nearby.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "standing"
+   }
+  },
+  {
+   "id": "great-church",
+   "building": "land",
+   "name": "The great church",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A hall with five aisles, a gilded ceiling and a roof of lead.",
+   "assumed": [
+    "We follow the plan of Corbo; Couasnon’s is shorter.",
+    "Colours, panels, floor, lamps, the galleries and the windows. The cross in the gable."
+   ],
+   "sources": [
+    {
+     "id": "eusebius-vc",
+     "says": "Marble, gold, lead, three doors, double aisles."
+    },
+    {
+     "id": "sepulchre-corpus",
+     "says": "Foundations, a piece of the northern wall, the base of the apse."
+    },
+    {
+     "id": "egeria",
+     "says": "Gold, gems and silk, lamps and candles without number."
+    }
+   ],
+   "why": "Damaged in 614, and pulled down in 1009. Only low pieces are left.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "standing"
+   }
+  },
+  {
+   "id": "silver-bowls",
+   "building": "land",
+   "name": "Twelve columns with silver bowls",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A half circle of twelve columns, as many as the apostles, with a great bowl of silver on each.",
+   "assumed": [
+    "The shape of the bowls, and that the columns stood along the wall of the apse."
+   ],
+   "sources": [
+    {
+     "id": "eusebius-vc",
+     "says": "Twelve columns crowned with great silver bowls, a gift of the emperor."
+    }
+   ],
+   "why": "Nothing of them is left.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "standing"
+   }
+  },
+  {
+   "id": "church-veils",
+   "building": "land",
+   "name": "Curtains of silk",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Coloured curtains with gold stripes, hung for the feast.",
+   "assumed": [
+    "Every curtain, its colour and place."
+   ],
+   "sources": [
+    {
+     "id": "egeria",
+     "says": "Curtains of silk with stripes of gold."
+    },
+    {
+     "id": "sozomen-cyril",
+     "says": "A curtain was once sold to buy food."
+    }
+   ],
+   "why": "Cloth does not last.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "standing"
+   }
+  },
+  {
+   "id": "rock-court",
+   "building": "land",
+   "name": "The court under the open sky",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A paved court with covered walks on three sides, between the hall and the round church.",
+   "assumed": [
+    "The columns and the roofs."
+   ],
+   "sources": [
+    {
+     "id": "eusebius-vc",
+     "says": "A very wide space, open to the sky, with long walks on three sides."
+    },
+    {
+     "id": "egeria",
+     "says": "The place “before the Cross”."
+    }
+   ],
+   "why": "The chapels of the church of today fill this court.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "standing"
+   }
+  },
+  {
+   "id": "golgotha",
+   "building": "land",
+   "name": "The rock",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "A block of the old quarry, left standing when the stone round it was cut away. Cracked from top to foot.",
+   "assumed": [
+    "Its exact shape, the steps and the silver rails."
+   ],
+   "sources": [
+    {
+     "id": "egeria",
+     "says": "People meet in the court before the cross."
+    },
+    {
+     "id": "sepulchre-corpus",
+     "says": "The rock of Calvary stands in the church of today, almost five metres high."
+    }
+   ],
+   "why": "Christians hold that Jesus died here. The rock can be seen behind glass.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "standing"
+   }
+  },
+  {
+   "id": "tall-cross",
+   "building": "land",
+   "name": "A cross on the rock",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A plain cross of wood with silver bands.",
+   "assumed": [
+    "That it looked like this. A great jewelled cross is known from the next century."
+   ],
+   "sources": [
+    {
+     "id": "egeria",
+     "says": "Her name for the place is “at the Cross”."
+    }
+   ],
+   "why": "We show it empty.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "standing"
+   }
+  },
+  {
+   "id": "round-hall",
+   "building": "land",
+   "name": "The round church of the Resurrection",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A ring of columns and piers round the tomb, a walk about it, and a dome of timber.",
+   "assumed": [
+    "The form and height of the dome, the windows, all colours and lamps.",
+    "When it was finished: soon after 335, or some decades later. It stood when Egeria came."
+   ],
+   "sources": [
+    {
+     "id": "rotunda-corpus",
+     "says": "The outer wall stands up to eleven metres high; twelve columns in threes between piers."
+    },
+    {
+     "id": "egeria",
+     "says": "She calls it the Anastasis, the Resurrection."
+    }
+   ],
+   "why": "The round church of today stands on the same ring.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "standing"
+   }
+  },
+  {
+   "id": "tomb-house",
+   "building": "land",
+   "name": "The small house over the tomb",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The rock round the cave, dressed in marble, with columns, a pointed roof and a porch.",
+   "assumed": [
+    "Every measure. The form follows small pictures on flasks and a stone model, two centuries younger."
+   ],
+   "sources": [
+    {
+     "id": "eusebius-vc",
+     "says": "The emperor first had the cave itself dressed with columns and ornament."
+    },
+    {
+     "id": "egeria",
+     "says": "Rails before the cave; the bishop goes inside them."
+    }
+   ],
+   "why": "Destroyed in 1009 and built again more than once.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "standing"
+   }
+  },
+  {
+   "id": "tomb-cave",
+   "building": "land",
+   "name": "The cave",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "A small room in the rock, with a bench on the right, and a lamp.",
+   "assumed": [
+    "The walls, their height, and the slab of marble."
+   ],
+   "sources": [
+    {
+     "id": "eusebius-vc",
+     "says": "A cave found when the earth of the Roman temple was carried away."
+    },
+    {
+     "id": "egeria",
+     "says": "A lamp always burns in it, day and night."
+    }
+   ],
+   "why": "Christians believe that Jesus was laid here, and rose. Part of the rock bench is still there, under marble.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "standing"
+   }
+  },
+  {
+   "id": "pilgrims-inn",
+   "building": "land",
+   "name": "An inn for strangers",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A yard with long tables, a well, and rooms behind a wooden walk.",
+   "assumed": [
+    "All of it, and where it stood."
+   ],
+   "sources": [
+    {
+     "id": "egeria",
+     "says": "Crowds of strangers at the feast."
+    },
+    {
+     "id": "gregory-letter",
+     "says": "He complains about the inns."
+    }
+   ],
+   "why": "There must have been many such yards.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "standing"
+   }
+  },
+  {
+   "id": "inn-tree",
+   "building": "land",
+   "name": "An olive tree in the yard",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Shade for the tables.",
+   "assumed": [
+    "The tree."
+   ],
+   "sources": [
+    {
+     "id": "egeria",
+     "says": "She notes gardens and trees on her way."
+    }
+   ],
+   "why": "Ours.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "standing"
+   }
+  },
+  {
+   "id": "egerias-letter",
+   "building": "land",
+   "name": "A letter home",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Two wooden tablets with wax, and a pen of bronze.",
+   "assumed": [
+    "That she wrote on wax, and at this table. The scratches are not real words."
+   ],
+   "sources": [
+    {
+     "id": "egeria",
+     "says": "She writes to women at home, whom she calls her light."
+    }
+   ],
+   "why": "Her own pages are lost. One copy from the eleventh century was found in a library in Arezzo in 1884.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "standing"
+   }
+  },
+  {
+   "id": "two-statues",
+   "building": "land",
+   "name": "Two statues on the hill",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Two old bronze emperors on high bases.",
+   "assumed": [
+    "Their form, size and place.",
+    "That they still stood in this year: Jerome speaks of one of them some years later."
+   ],
+   "sources": [
+    {
+     "id": "bordeaux",
+     "says": "Two statues of Hadrian, seen in 333."
+    },
+    {
+     "id": "jerome-weeping",
+     "says": "A statue of Hadrian where the Holy of Holies had been."
+    }
+   ],
+   "why": "The second may have been Antoninus, whose name stands on a base in the southern wall.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "standing"
+   }
+  },
+  {
+   "id": "pierced-stone",
+   "building": "land",
+   "name": "The pierced stone",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A low rock with a hole, dark with oil.",
+   "assumed": [
+    "Its shape and place. Some think it was the rock under the Dome of the Rock, others look elsewhere."
+   ],
+   "sources": [
+    {
+     "id": "bordeaux",
+     "says": "Jews come every year, pour oil on it, mourn, tear their clothes and go."
+    }
+   ],
+   "why": "In that year’s writing this is the only sign that Jews still came.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "standing"
+   }
+  },
+  {
+   "id": "isaiah-stone",
+   "building": "land",
+   "name": "A line of Isaiah in the wall",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Two lines of Hebrew letters, lightly cut into a great stone.",
+   "assumed": [
+    "Who cut them, and when. It may be later than this morning, even by centuries.",
+    "Its exact height above the street of this age."
+   ],
+   "sources": [
+    {
+     "id": "isaiah-stone-src",
+     "says": "Under Julian, in the fifth century, or after 638."
+    },
+    {
+     "id": "isaiah-stone-bas",
+     "says": "Any time between the fourth and the eleventh century."
+    }
+   ],
+   "why": "It can still be seen below Robinson’s Arch.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "standing"
+   }
+  },
+  {
+   "id": "city-houses",
+   "building": "land",
+   "name": "The houses of the city",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "More houses than before, between the streets and on the western hill.",
+   "assumed": [
+    "Every house."
+   ],
+   "sources": [
+    {
+     "id": "egeria",
+     "says": "A bishop, clergy, monks, families, and guests from everywhere."
+    }
+   ],
+   "why": "The city was growing again.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "standing"
+   }
+  },
+  {
+   "id": "zion-church",
+   "building": "land",
+   "name": "The church on Zion",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A church on the south-western hill. Seen only from afar.",
+   "assumed": [
+    "Its form."
+   ],
+   "sources": [
+    {
+     "id": "egeria",
+     "says": "She tells of services on Zion."
+    },
+    {
+     "id": "bordeaux",
+     "says": "Of seven synagogues on Zion, one was left."
+    }
+   ],
+   "why": "Later a very large church stood here.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "standing"
+   }
+  },
+  {
+   "id": "olives-churches",
+   "building": "land",
+   "name": "Two churches on the Mount of Olives",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "One over a cave where Jesus is said to have taught, and a round one at the top.",
+   "assumed": [
+    "Their form. The round one may have been finished a few years later."
+   ],
+   "sources": [
+    {
+     "id": "eusebius-vc",
+     "says": "Helena, the mother of the emperor, had churches built on the mount."
+    },
+    {
+     "id": "egeria",
+     "says": "She calls the first one Eleona."
+    }
+   ],
+   "why": "Low walls of the first one remain.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "standing"
+   }
+  },
+  {
+   "id": "guest-house",
+   "building": "land",
+   "name": "A house for guests",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A plain house with a bench before the door.",
+   "assumed": [
+    "All of it."
+   ],
+   "sources": [
+    {
+     "id": "egeria",
+     "says": "Monks and guests live on the mount."
+    }
+   ],
+   "why": "Houses like this stood on the slope in these years.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "standing"
+   }
+  },
+  {
+   "id": "feast-people",
+   "building": "land",
+   "name": "The crowd of the feast",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "People on the steps, in the halls and in the street.",
+   "assumed": [
+    "Every one of them."
+   ],
+   "sources": [
+    {
+     "id": "egeria",
+     "says": "Monks and nuns, men and women from every province; no one wants to miss the day."
+    }
+   ],
+   "why": "We do not know a single name from this crowd, except hers.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "standing"
+   }
+  },
+  {
+   "id": "feast-guests",
+   "building": "land",
+   "name": "People close by",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Egeria, a deacon, singing boys, an interpreter, a monk from Egypt, a mother who waits for bread.",
+   "assumed": [
+    "Every face, body and pose. What Egeria looked like is not known."
+   ],
+   "sources": [
+    {
+     "id": "egeria",
+     "says": "Herself, the boys who answer “Kyrie eleison”, the priest who puts the Greek into Syriac, the monks."
+    },
+    {
+     "id": "sozomen-cyril",
+     "says": "The hungry, for whom a curtain was sold."
+    }
+   ],
+   "why": "One real name. The people are ours.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "standing"
    }
   }
  ],
@@ -5485,6 +6512,28 @@
    "sources": [
     "makkot-24"
    ]
+  },
+  {
+   "name": "The day of mourning on the hill",
+   "why": "Once a year Jews could come to weep here. Our morning is another day. We show the oil on the stone, and no one as a mourner.",
+   "sources": [
+    "bordeaux",
+    "jerome-weeping"
+   ]
+  },
+  {
+   "name": "The fire of 363",
+   "why": "Writers of that time disagree on what happened when the Temple was to be built again. We tell it and show none of it.",
+   "sources": [
+    "julian-temple"
+   ]
+  },
+  {
+   "name": "Jesus",
+   "why": "Christians believe he died and rose here. The cross and the tomb are shown empty.",
+   "sources": [
+    "egeria"
+   ]
   }
  ],
  "marks": [],
@@ -5578,7 +6627,27 @@
   "colony-town",
   "venus-temple",
   "tenth-camp",
-  "aelia-people"
+  "aelia-people",
+  "west-cardo",
+  "church-steps",
+  "great-church",
+  "silver-bowls",
+  "church-veils",
+  "rock-court",
+  "tall-cross",
+  "round-hall",
+  "tomb-house",
+  "pilgrims-inn",
+  "inn-tree",
+  "egerias-letter",
+  "two-statues",
+  "pierced-stone",
+  "city-houses",
+  "zion-church",
+  "olives-churches",
+  "guest-house",
+  "feast-people",
+  "feast-guests"
  ],
  "finds": [],
  "music": [],
@@ -5800,7 +6869,8 @@
   "lights": [],
   "herod": [],
   "ashes": [],
-  "aelia": []
+  "aelia": [],
+  "feast": []
  },
  "path": {
   "hill": [
@@ -11037,6 +12107,673 @@
     "lens": 1.4,
     "upright": 1.1
    }
+  ],
+  "feast": [
+   {
+    "title": "Three doors to the sunrise",
+    "at": [
+     -399.4,
+     141.5
+    ],
+    "look": [
+     -421,
+     131.6,
+     18.6
+    ],
+    "via": [],
+    "elements": [
+     "church-steps",
+     "great-church",
+     "west-cardo",
+     "feast-people",
+     "feast-guests"
+    ],
+    "text": "Jerusalem, about the year three hundred and eighty-four, a morning in September. Two hundred and thirty years have passed, and Rome has changed its faith. Under the emperor Constantine, Christians, long a hunted few, were free. His men pulled down the Roman temple that stood here. Below it they found a cave, and the bishop said: this is the tomb of Jesus. So they built this church, with three doors to the sunrise. Today its yearly feast begins, and lasts eight days. We know that from a woman, Egeria, who travelled here from the far west, and wrote it all down for her friends at home. People have come from Syria, from Egypt, from Mesopotamia. Go up with them.",
+    "know": "The church was opened in 335. Egeria was here between 381 and 384. She does not give the date of the feast; old calendars have it in the middle of September.",
+    "shows": [
+     {
+      "on": "So they built this",
+      "look": [
+       -444,
+       131,
+       26
+      ]
+     },
+     {
+      "on": "We know that from",
+      "look": [
+       -409.3,
+       137.3,
+       14.0
+      ]
+     }
+    ],
+    "lens": 1.1,
+    "upright": 1.1
+   },
+   {
+    "title": "A hall of gold and lamps",
+    "at": [
+     -450.5,
+     132.6
+    ],
+    "look": [
+     -486,
+     131,
+     22
+    ],
+    "via": [
+     [
+      -404.6,
+      135
+     ],
+     [
+      -409,
+      131
+     ],
+     [
+      -420,
+      131
+     ],
+     [
+      -436,
+      131
+     ],
+     [
+      -446,
+      131.3
+     ]
+    ],
+    "elements": [
+     "great-church",
+     "silver-bowls",
+     "church-veils",
+     "feast-people"
+    ],
+    "text": "Look up first. The ceiling is carved and covered with gold, and spreads like a sea, wrote Eusebius, who saw it new. Four rows of columns, and walls dressed in coloured marble. At the far end stand twelve columns, one for each apostle, and each one carries a great bowl of silver. And Egeria? She counts the curtains of silk, the gems, the lamps, and then gives up: the number of candles cannot be told. It was meant to shine. Jesus had been a poor man, and people asked about that even then. A story goes that in a famine, the bishop, Cyril, sold curtains and silver from here, to buy bread for the hungry. His enemies used it to drive him out. He came back. He is the bishop today.",
+    "know": "The gold, the marble and the bowls are in Eusebius; colours and patterns are ours. Sozomen tells the story of Cyril as something people said, about eighty years later.",
+    "shows": [
+     {
+      "on": "At the far end",
+      "look": [
+       -492,
+       131,
+       21
+      ]
+     },
+     {
+      "on": "A story goes that",
+      "look": [
+       -466,
+       138.6,
+       17
+      ]
+     }
+    ],
+    "lens": 1.5,
+    "upright": 1.2
+   },
+   {
+    "title": "The rock",
+    "at": [
+     -503.6,
+     129.4
+    ],
+    "look": [
+     -497.6,
+     116.0,
+     17.0
+    ],
+    "via": [
+     [
+      -482.2,
+      132.5
+     ],
+     [
+      -482.2,
+      147.3
+     ],
+     [
+      -495.2,
+      147.3
+     ],
+     [
+      -495.2,
+      143
+     ]
+    ],
+    "elements": [
+     "golgotha",
+     "tall-cross",
+     "rock-court",
+     "feast-people",
+     "feast-guests"
+    ],
+    "text": "Behind the hall the sky is open. In the corner stands a piece of rock, almost five metres high, left over from an old quarry, and split from top to foot. Christians hold that the Romans put Jesus to death here, on a cross. Once a year, before Easter, a box of silver and gold is opened at this place, with a piece of wood in it, which they believe to be from that cross. All come by, one by one. They touch it with the forehead, then with the eyes, and kiss it. And two deacons stand guard, Egeria writes, because someone once bit off a piece and carried it away in his mouth. So much longing, and so very human. Nobody is hurried. Each one has a moment alone with it.",
+    "know": "Egeria, chapter thirty-seven. The rock is still there. The steps, the rails and the cross we show are ours.",
+    "shows": [
+     {
+      "on": "In the corner stands",
+      "look": [
+       -497.6,
+       118.2,
+       16.2
+      ]
+     },
+     {
+      "on": "And two deacons stand",
+      "look": [
+       -500.9,
+       120.4,
+       15.1
+      ]
+     }
+    ],
+    "lens": 1.3,
+    "upright": 1.05
+   },
+   {
+    "title": "The tomb",
+    "at": [
+     -528.6,
+     131.5
+    ],
+    "look": [
+     -540,
+     131,
+     17.6
+    ],
+    "via": [
+     [
+      -514,
+      131.5
+     ],
+     [
+      -524,
+      131.5
+     ]
+    ],
+    "elements": [
+     "round-hall",
+     "tomb-house",
+     "tomb-cave",
+     "feast-people",
+     "feast-guests"
+    ],
+    "text": "This is why they come. Under the small golden roof is a cave cut in the rock. Christians believe that Jesus was buried in it, and that on the third day it was empty, because God had raised him from the dead. They call this place the Resurrection. Is it the right cave? No one can prove it. But graves of his time were cut in this same rock, and some of them are still here. Every evening, the light for all the lamps is carried out of the cave, where a flame burns day and night. Then names are read, of people someone is praying for. And at each name, a crowd of boys answers: Kyrie eleison, Lord, have mercy. Their voices, writes Egeria, are without end.",
+    "know": "Egeria, chapter twenty-four. The ring of the round church and its outer wall are known from the ground. The dome and the colours are ours.",
+    "shows": [
+     {
+      "on": "Under the small golden",
+      "look": [
+       -540,
+       131,
+       19
+      ]
+     },
+     {
+      "on": "And at each name",
+      "look": [
+       -534.7,
+       134.0,
+       14.9
+      ]
+     }
+    ],
+    "lens": 1.4,
+    "upright": 1.15
+   },
+   {
+    "title": "A table for strangers",
+    "at": [
+     -390.2,
+     216.3
+    ],
+    "look": [
+     -383.4,
+     214.5,
+     12.5
+    ],
+    "via": [
+     [
+      -524,
+      131.5
+     ],
+     [
+      -514,
+      131.5
+     ],
+     [
+      -506,
+      138
+     ],
+     [
+      -495.2,
+      143
+     ],
+     [
+      -495.2,
+      147.3
+     ],
+     [
+      -482.2,
+      147.3
+     ],
+     [
+      -482.2,
+      132.5
+     ],
+     [
+      -450,
+      131.5
+     ],
+     [
+      -436,
+      131
+     ],
+     [
+      -420,
+      131
+     ],
+     [
+      -409,
+      131
+     ],
+     [
+      -404.6,
+      140
+     ],
+     [
+      -404,
+      211.6
+     ],
+     [
+      -394.5,
+      211.8
+     ],
+     [
+      -391.6,
+      213.8
+     ]
+    ],
+    "elements": [
+     "pilgrims-inn",
+     "egerias-letter",
+     "inn-tree",
+     "feast-guests"
+    ],
+    "text": "Who sits at one table in such a week? In church, the bishop speaks Greek, even when he knows Syriac. A priest beside him puts it into Syriac, so that everyone understands. And for guests who know only Latin, like Egeria, brothers and sisters explain it once more. Three languages, and nobody left outside. Not all was well. Gregory, a bishop from Nyssa, came and was shocked: theft, murder, and hatred among Christians themselves. Stay at home, he wrote, a journey brings no one nearer to God. Both are true of the same city. But look at this yard. A monk from the Nile, a Syrian, a woman from the edge of the ocean. They have bread, olives, and all morning. And she writes: my ladies, light of my eyes.",
+    "know": "Egeria, chapter forty-seven, and Gregory of Nyssa, On Pilgrimages. She came from Spain or southern Gaul. The inn is ours.",
+    "shows": [
+     {
+      "on": "And for guests who",
+      "look": [
+       -385,
+       213.4,
+       13.0
+      ]
+     },
+     {
+      "on": "And she writes: my",
+      "look": [
+       -385.1,
+       214.3,
+       12.85
+      ]
+     }
+    ],
+    "lens": 1.3,
+    "upright": 1.0
+   },
+   {
+    "title": "Our place",
+    "at": [
+     11,
+     -19.5
+    ],
+    "look": [
+     9.6,
+     -10.5,
+     4.4
+    ],
+    "via": [
+     [
+      -391.6,
+      213.8
+     ],
+     [
+      -394.5,
+      211.8
+     ],
+     [
+      -404,
+      211.6
+     ],
+     [
+      -404,
+      150
+     ],
+     [
+      -404,
+      100
+     ],
+     [
+      -404,
+      50
+     ],
+     [
+      -404,
+      0
+     ],
+     [
+      -404,
+      -60
+     ],
+     [
+      -398,
+      -74.5
+     ],
+     [
+      -350,
+      -74.5
+     ],
+     [
+      -300,
+      -74.5
+     ],
+     [
+      -250,
+      -74.5
+     ],
+     [
+      -217,
+      -74.5
+     ],
+     [
+      -206,
+      -74.5
+     ],
+     [
+      -186,
+      -74.5
+     ],
+     [
+      -150,
+      -74.5
+     ],
+     [
+      -110,
+      -74.5
+     ],
+     [
+      -95.6,
+      -73.1
+     ],
+     [
+      -50,
+      -66
+     ],
+     [
+      20,
+      -66
+     ],
+     [
+      58.3,
+      -60
+     ],
+     [
+      58.3,
+      -44
+     ],
+     [
+      58.3,
+      -32
+     ],
+     [
+      46,
+      -29
+     ],
+     [
+      24,
+      -28
+     ],
+     [
+      14,
+      -22
+     ]
+    ],
+    "elements": [
+     "two-statues",
+     "pierced-stone",
+     "hill-floor",
+     "ruined-temple"
+    ],
+    "text": "Our place. No songs here. From the new church you can see this hill, and people left it as it was: fallen walls, thorns, two old emperors of bronze. A traveller from Bordeaux saw them in the year three hundred and thirty-three. Near them he saw a stone with a hole in it. Once a year, on the day when the Temple burned, Jews were let into the city. They poured oil on this stone, and wept, and tore their clothes, and went away again. Jerome, who lived near here, adds that soldiers asked them for money, if they wanted to weep longer. He does not write it with pity. We should. The oil is still on the stone. People came back every year, for hundreds of years, to a place where nothing was left to see. That is love too.",
+    "know": "The pilgrim of Bordeaux, and Jerome on the prophet Zephaniah. Where the stone lay is not known. Whether Christians built anything on the hill later is argued.",
+    "shows": [
+     {
+      "on": "Near them he saw",
+      "look": [
+       9.5,
+       -14.2,
+       3.0
+      ]
+     },
+     {
+      "on": "The oil is still",
+      "look": [
+       9.5,
+       -14.2,
+       3.0
+      ]
+     }
+    ],
+    "lens": 1.3,
+    "upright": 1.0
+   },
+   {
+    "title": "Your heart shall rejoice",
+    "at": [
+     -115.9,
+     -222.6
+    ],
+    "look": [
+     -112.2,
+     -223.2,
+     -19.2
+    ],
+    "via": [
+     [
+      14,
+      -22
+     ],
+     [
+      24,
+      -28
+     ],
+     [
+      46,
+      -29
+     ],
+     [
+      58.3,
+      -32
+     ],
+     [
+      58.3,
+      -44
+     ],
+     [
+      58.3,
+      -60
+     ],
+     [
+      20,
+      -110
+     ],
+     [
+      -5,
+      -153
+     ],
+     [
+      -5,
+      -272
+     ],
+     [
+      2,
+      -284
+     ],
+     [
+      -40,
+      -290
+     ],
+     [
+      -90,
+      -288
+     ],
+     [
+      -112,
+      -280
+     ],
+     [
+      -117,
+      -255
+     ]
+    ],
+    "elements": [
+     "isaiah-stone",
+     "robinson-arch",
+     "herod-platform"
+    ],
+    "text": "At the foot of the western wall, someone cut two lines into a great stone. They are words of the prophet Isaiah: when you see this, your heart shall rejoice, and your bones shall flourish like grass. When was it? One answer is the year three hundred and sixty-three. There was an emperor, Julian, who did not love the Christians, and he told the Jews: build your Temple again. Work began. Then fire broke out at the foundations, and the earth shook. Julian fell in a war that same summer, and it was over. Others think that the lines are later, even by centuries. We do not know whose hand it was. But hope stood here with a chisel. And it left the line unfinished.",
+    "know": "For the fire we have Ammianus, a soldier who was not a Christian, and Christian writers who tell far more. An earthquake in May 363 is known from many places. The date of the letters is open.",
+    "shows": [
+     {
+      "on": "They are words of",
+      "look": [
+       -112.2,
+       -223.2,
+       -20.3
+      ]
+     }
+    ],
+    "lens": 1.2,
+    "upright": 0.85
+   },
+   {
+    "title": "Two hills",
+    "at": [
+     762,
+     24
+    ],
+    "look": [
+     60,
+     70,
+     8
+    ],
+    "via": [
+     [
+      -117,
+      -255
+     ],
+     [
+      -112,
+      -280
+     ],
+     [
+      -90,
+      -288
+     ],
+     [
+      -40,
+      -290
+     ],
+     [
+      2,
+      -284
+     ],
+     [
+      8,
+      -284
+     ],
+     [
+      30,
+      -294
+     ],
+     [
+      72,
+      -300
+     ],
+     [
+      120,
+      -308
+     ],
+     [
+      180,
+      -326
+     ],
+     [
+      250,
+      -334
+     ],
+     [
+      318,
+      -330
+     ],
+     [
+      372,
+      -262
+     ],
+     [
+      440,
+      -160
+     ],
+     [
+      520,
+      -60
+     ],
+     [
+      575,
+      -20
+     ],
+     [
+      640,
+      -4
+     ],
+     [
+      705,
+      14
+     ]
+    ],
+    "elements": [
+     "hill",
+     "olives-churches",
+     "guest-house",
+     "great-church"
+    ],
+    "text": "From the Mount of Olives you see both. In front, the old hill, empty. Behind it the new church, shining with lead and gold. Eusebius, a bishop, called it the new Jerusalem, set against the old one. Christians read the ruins as proof that they were right. It is a hard thing, to build your joy so that it looks down on the grief of others. Each age on this hill has been tempted to do it. And yet, on this slope, people open their houses to strangers, and wash their feet, and ask for nothing. This evening, lamps will be lit down there, and the boys will sing. For two hundred and thirty years more, that church will stand. Then others will come, from the east, with an army.",
+    "know": "Eusebius, Life of Constantine, book three. Egeria tells of guests and monks on this mount. The Persians took the city in 614; that is where the next age begins.",
+    "shows": [
+     {
+      "on": "Behind it the new",
+      "look": [
+       -470,
+       131,
+       30
+      ]
+     },
+     {
+      "on": "And yet, on this",
+      "look": [
+       776,
+       43,
+       33
+      ]
+     }
+    ],
+    "lens": 1.9,
+    "upright": 1.1
+   }
   ]
  },
  "sources": [
@@ -12259,6 +13996,102 @@
    "cite": "Carole Raddato, Exploring Aelia Capitolina, Hadrian’s Jerusalem, Following Hadrian, 2014",
    "url": "https://followinghadrian.com/2014/11/05/exploring-aelia-capitolina-hadrians-jerusalem/",
    "note": "Photographs of the gate with its broken line of letters, the game scratched into the paving, the arch in the east, and the base of a statue of Antoninus Pius, built upside down into the southern wall of the hill."
+  },
+  {
+   "id": "egeria",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "The Pilgrimage of Etheria (Egeria), translated by M. L. McClure and C. L. Feltoe, London 1919",
+   "url": "https://archive.org/details/pilgrimageofethe00mccliala",
+   "note": "A traveller from the far west describes Jerusalem between 381 and 384: the daily prayers, the lamps, the three languages, the feast of the dedication. Her book is broken off in the middle of that feast. Older books call her Etheria."
+  },
+  {
+   "id": "eusebius-vc",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Eusebius, Life of Constantine, book 3, chapters 25 to 40, translated by J. H. Bernard, Palestine Pilgrims’ Text Society",
+   "url": "https://archive.org/details/cu31924028534133",
+   "note": "How the Roman shrine was pulled down, the cave found, and the church built: marble, a gilded ceiling, a roof of lead, double aisles, three doors towards the sunrise, twelve columns with silver bowls."
+  },
+  {
+   "id": "bordeaux",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "The pilgrim of Bordeaux, 333, translated by Aubrey Stewart, Palestine Pilgrims’ Text Society",
+   "url": "https://archive.org/details/cu31924028534158",
+   "note": "Two statues of Hadrian on the hill, and near them a pierced stone to which Jews came every year, poured oil, mourned and tore their clothes. The new church, of wondrous beauty."
+  },
+  {
+   "id": "sepulchre-corpus",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Church of the Holy Sepulchre, basilica and rotunda, Corpus of Christian Churches in the Holy Land, Hebrew University",
+   "url": "https://dig.corps-cmhl.huji.ac.il/node/13203",
+   "note": "Measures from the foundations: about 40 by 58 metres after Corbo, 40 by 49 after Couasnon. Five aisles, about 22 metres high. The round hall: twelve columns in threes between piers, three apses, a roof of timber. Opened on 13 September 335."
+  },
+  {
+   "id": "rotunda-corpus",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Church of the Holy Sepulchre (Anastasis), Corpus of Christian Churches in the Holy Land, Hebrew University",
+   "url": "https://dig.corps-cmhl.huji.ac.il/node/13204",
+   "note": "The wall of the round hall still stands up to eleven metres high."
+  },
+  {
+   "id": "jerome-weeping",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Church Leader Jerome, with texts on the ninth of Av, Center for Online Judaic Studies",
+   "url": "https://cojs.org/392-c-e-church-leader-jerome-347-c-e-420-c-e/",
+   "note": "Mourners in rags come on the day the city fell, and the guards ask for pay for the right to weep. And a statue of Hadrian stands where the Holy of Holies was."
+  },
+  {
+   "id": "isaiah-stone-src",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Isaiah Inscription on the Western Wall, Center for Online Judaic Studies",
+   "url": "https://cojs.org/isaiah_inscription_on_the_western_wall-_5th_century_ce/",
+   "note": "Two lines from Isaiah 66:14, not finished. Three dates are offered: under Julian, in the fifth century, or after 638."
+  },
+  {
+   "id": "isaiah-stone-bas",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Isaiah inscription on the Western Wall, Biblical Archaeology Society Library",
+   "url": "https://library.biblicalarchaeology.org/?p=116467",
+   "note": "Often dated to the fourth century, but it could be from any time between the fourth and the eleventh."
+  },
+  {
+   "id": "julian-temple",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Julian the Apostate: plan to rebuild the Temple, Center for Online Judaic Studies",
+   "url": "https://cojs.org/julian-the-apostate-plan-to-rebuild-temple/",
+   "note": "Ammianus Marcellinus, a soldier of that time who was not a Christian, tells of balls of fire near the foundations. Christian writers add more."
+  },
+  {
+   "id": "sozomen-cyril",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Sozomen, Church History, book 4, chapter 25",
+   "url": "https://st-takla.org/books/en/ecf/202/2020387.html",
+   "note": "In a famine Bishop Cyril sold curtains and treasures of the church to buy food. It is told as hearsay, some eighty years later."
+  },
+  {
+   "id": "gregory-letter",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Gregory of Nyssa, On Pilgrimages",
+   "url": "https://www.newadvent.org/fathers/2913.htm",
+   "note": "A bishop who had been in Jerusalem doubts that the journey makes anyone better, and lists the crimes he saw or heard of there."
+  },
+  {
+   "id": "hill-screens",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Tiny weights hint at pre-Muslim Christian presence on Temple Mount, The Times of Israel",
+   "url": "https://www.timesofisrael.com/tiny-weights-hint-at-pre-muslim-christian-presence-on-temple-mount-archaeologists/",
+   "note": "Pieces of this period in earth from the hill. Whether a church ever stood up there is argued, and its finder is not certain."
   }
  ],
  "crews": [
@@ -13668,6 +15501,178 @@
      1
     ]
    ]
+  },
+  {
+   "name": "feast",
+   "element": "feast-guests",
+   "phases": [
+    "feast"
+   ],
+   "at": [
+    -404,
+    138
+   ],
+   "near": 60,
+   "who": [
+    [
+     "egeria",
+     -405.0,
+     137.4,
+     11.2,
+     0.54,
+     1
+    ],
+    [
+     "pilgrim",
+     -403.6,
+     144.2,
+     11.2,
+     -2.37,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "feast",
+   "element": "feast-guests",
+   "phases": [
+    "feast"
+   ],
+   "at": [
+    -455,
+    133
+   ],
+   "near": 45,
+   "who": [
+    [
+     "needy",
+     -457.0,
+     135.9,
+     13.81,
+     -0.4,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "feast",
+   "element": "feast-guests",
+   "phases": [
+    "feast"
+   ],
+   "at": [
+    -501,
+    122
+   ],
+   "near": 50,
+   "who": [
+    [
+     "deacon",
+     -501.3,
+     121.6,
+     13.81,
+     1.94,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "feast",
+   "element": "feast-guests",
+   "phases": [
+    "feast"
+   ],
+   "at": [
+    -531,
+    134
+   ],
+   "near": 45,
+   "who": [
+    [
+     "singer",
+     -534.6,
+     133.75,
+     13.81,
+     -0.33,
+     1
+    ],
+    [
+     "singer2",
+     -534.9,
+     134.6,
+     13.81,
+     -0.35,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "feast",
+   "element": "feast-guests",
+   "phases": [
+    "feast"
+   ],
+   "at": [
+    -385,
+    214
+   ],
+   "near": 55,
+   "who": [
+    [
+     "egeria",
+     -385.3,
+     213.1,
+     11.66,
+     1.43,
+     1
+    ],
+    [
+     "monk",
+     -383.1,
+     216.0,
+     11.66,
+     -2.03,
+     1
+    ],
+    [
+     "interpreter",
+     -381.7,
+     214.7,
+     11.66,
+     -3.07,
+     1
+    ],
+    [
+     "pilgrim",
+     -384.5,
+     216.2,
+     11.66,
+     -1.71,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "feast",
+   "element": "feast-guests",
+   "phases": [
+    "feast"
+   ],
+   "at": [
+    774,
+    42
+   ],
+   "near": 60,
+   "who": [
+    [
+     "needy",
+     773.5,
+     42.4,
+     28.05,
+     -2.14,
+     1
+    ]
+   ]
   }
  ],
  "opens": "hill",
@@ -13683,6 +15688,7 @@
   "lights",
   "herod",
   "ashes",
-  "aelia"
+  "aelia",
+  "feast"
  ]
 }

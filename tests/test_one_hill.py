@@ -125,6 +125,21 @@ class OneHill(unittest.TestCase):
         self.assertTrue(any('Akiva' in n['name'] for n in p['not_shown']))
         self.assertLessEqual({w[0] for c in p['crews'] if c['name'] == 'aelia' for w in c['who']}, {'ionice', 'player', 'watcher', 'baker', 'mother', 'boy', 'mason', 'veteran'})
 
+    def test_the_feast_shows_joy_and_does_not_look_away(self):
+        """Beliefs are told as beliefs, the grief on the hill gets its own stop, doubts about the tomb and the chiselled line are said, and no holy figure and no mourner is shown."""
+        p = rules.load(SLUG)
+        text = [s['text'] for s in p['path']['feast']]
+        for i, words in ((0, 'Christians, long a hunted few'), (1, 'sold curtains and silver'), (2, 'Christians hold that the Romans put Jesus to death'), (3, 'Christians believe'), (3, 'No one can prove it'), (4, 'nobody left outside'), (4, 'murder, and hatred among Christians themselves'), (5, 'He does not write it with pity. We should'), (5, 'That is love too'), (6, 'We do not know whose hand it was'), (7, 'looks down on the grief of others'), (7, 'wash their feet, and ask for nothing')):
+            self.assertIn(words, text[i])
+        hidden = ' '.join(n['name'] for n in p['not_shown'])
+        for name in ('Jesus', 'day of mourning', 'fire of 363'):
+            self.assertIn(name, hidden)
+        self.assertLessEqual({w[0] for c in p['crews'] if c['name'] == 'feast' for w in c['who']}, {'egeria', 'deacon', 'singer', 'singer2', 'interpreter', 'monk', 'needy', 'pilgrim'})
+
+    def test_the_line_of_isaiah_runs_from_right_to_left(self):
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools', 'places', SLUG, 'feast.mjs'), encoding='utf-8') as fh:
+            self.assertIn('וראיתם', fh.read().replace(' ', ''))
+
     def test_the_stone_of_the_trumpets_and_the_weight_are_written_as_they_were_found(self):
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools', 'places', SLUG, 'ashes.mjs'), encoding='utf-8') as fh:
             text = fh.read()
@@ -139,7 +154,7 @@ class OneHill(unittest.TestCase):
 
     def test_every_age_since_the_temple_stands_once_on_the_same_spot(self):
         p = rules.load(SLUG)
-        for i in ('temple', 'city', 'fallen', 'return', 'lights', 'herod', 'ashes', 'aelia'):
+        for i in ('temple', 'city', 'fallen', 'return', 'lights', 'herod', 'ashes', 'aelia', 'feast'):
             self.assertIn([11, -19.5], [s['at'] for s in p['path'][i]], i)
         for a, b in zip(p['phases'][-3:], p['phases'][-2:]):
             self.assertEqual(a['to'] + 1, b['from'])
