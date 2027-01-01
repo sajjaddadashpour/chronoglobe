@@ -938,7 +938,7 @@ void main(){
   #endif
   #ifdef LEAF
     #if defined(SPRAY) && SPRAY==9
-    { float k=fract(vR*7.31+floor(vT.x*.5)*.618), g=vnoise(vP.xz*.55+vP.y*.4); c=uTint*(.78+.44*k)*mix(vec3(.86,.98,.92),vec3(1.16,1.05,.72),g); c=mix(c,c*vec3(1.25,1.22,1.1)+.006,veins*.5); rough=.52; float veil=smoothstep(22.,110.,far); if(veil>0.) c*=mix(1.,.34+1.02*smoothstep(.22,.78,vnoise(vP.xz*.62+vP.y*.71)*.62+vnoise(vec2(vP.x-vP.z,vP.y)*1.35)*.38),veil); } // each leaf its own tone; ribs are paler
+    { float k=fract(vR*7.31+floor(vT.x*.5)*.618), g=vnoise(vP.xz*.55+vP.y*.4); c=uTint*(.78+.44*k)*mix(vec3(.86,.98,.92),vec3(1.16,1.05,.72),g); c=mix(c,c*vec3(1.25,1.22,1.1)+.006,veins*.5); rough=.52; float veil=smoothstep(22.,110.,far); if(veil>0.) c*=mix(1.,.24+.74*smoothstep(.22,.78,vnoise(vP.xz*.62+vP.y*.71)*.62+vnoise(vec2(vP.x-vP.z,vP.y)*1.35)*.38),veil); } // each leaf its own tone; ribs are paler
     #elif defined(SPRAY) && SPRAY==3
     c=uTint*(.8+.4*hash(floor(vL.xz*9.)+vR));
     #else
@@ -1090,7 +1090,7 @@ ${WASH_ROCK}
   #endif
   vec3 fe=f0+(max(vec3(1.-rough),f0)-f0)*pow(max(1.-nv,0.),5.)*edge_; col+=rs*fe*occ*(1.-.55*rough)*(1.+metal*.9);
   #if defined(SPRAY)&&SPRAY==9
-    { vec3 t=pow(c,vec3(.72))*uLeafGlow*(1.-.45*veins)*(1.-.58*smoothstep(22.,110.,far)); col+=t*uSunCol*sh*(through*.85+.10); col+=t*e*.55; } // sun and sky that come through the blade
+    { vec3 t=pow(c,vec3(.72))*uLeafGlow*(1.-.45*veins); col+=t*uSunCol*sh*(through*.85+.10); col+=t*mix(e,vec3(dot(e,vec3(.33))),.75)*.55; col.b=min(col.b,col.g*.55); } // sun and sky that come through the blade
   #elif defined(LEAF)
     { vec3 t=pow(c,vec3(.74)); float back=max(dot(-E,uSun),0.); col+=t*uSunCol*sh*(.30*away+.42*back*back*back); col+=t*e*.16; } // sun behind a crown makes its leaves glow
   #endif
@@ -1355,11 +1355,11 @@ export class View {
   // Nothing is shown any more; free() can then let go of what was.
   leave() { const g = this.group; if (!g) return; this.scene.remove(g); if (this.nature) this.scene.remove(this.nature.rest); this.group = this.nature = this.falls = this.cascades = this.raw = null; for (const k of ['tFine', 'tLight', 'tLean', 'tStock', 'tWash']) this.shared[k].value = null; this.shared.uFine.value = 0; }
   // One phase: the model's nodes, the sculptures placed in it, and its traced light.
-  async model(base, id) {
-    const [gltf, zip, afar] = await Promise.all([shape(`${base}model-${id}.glb`), get(`${base}light-${id}.bin.gz`, 'blob'), this.light.view?.aloft?.more?.includes(id) ? shape(`${base}afar-${id}.glb`) : null, this.skies.fetch(this.light.phases?.[id]?.hour || this.light)]), raw = new Uint8Array(await new Response(zip.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), box = this.light.phases[id], [nx, ny, nz] = box.size, N = nx * ny * nz, root = gltf.scene, parts = [];
+  async model(base, id) { const sky = this.skies.fetch(this.light.phases?.[id]?.hour || this.light); // comes along with the model
+    const [gltf, zip, afar] = await Promise.all([shape(`${base}model-${id}.glb`), get(`${base}light-${id}.bin.gz`, 'blob'), this.light.view?.aloft?.more?.includes(id) ? shape(`${base}afar-${id}.glb`) : null]), raw = new Uint8Array(await new Response(zip.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), box = this.light.phases[id], [nx, ny, nz] = box.size, N = nx * ny * nz, root = gltf.scene, parts = [];
     if (this.light.folded) { const F = nx * ny; for (let k = 0; k < 7; k++) for (let i = k * N + F, e = k * N + N; i < e; i++) raw[i] += raw[i - F]; for (let i = 0; i < N; i++) { raw[i] += raw[N + i]; raw[2 * N + i] += raw[N + i]; } } // see fold() in bake.py
     const vol = planes => { const d = new Uint8Array(N * 4).fill(255); planes.forEach((o, k) => { for (let i = 0; i < N; i++) d[i * 4 + k] = raw[o + i]; }); const t = new THREE.Data3DTexture(d, nx, ny, nz); t.format = THREE.RGBAFormat; t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; };
-    if ((this.light.phases?.[id]?.hour || this.light).view?.nature) { const z = await get(`${base}nature-${id}.bin.gz`); root.userData.chart = new Uint8Array(await new Response(z.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); }
+    await sky; if ((this.light.phases?.[id]?.hour || this.light).view?.nature) { const z = await get(`${base}nature-${id}.bin.gz`); root.userData.chart = new Uint8Array(await new Response(z.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); }
     const light = { a: vol([0, N, 2 * N, 3 * N]), b: vol([4 * N, 5 * N, 6 * N]), box }; const list = [], group = new THREE.Group(); root.updateMatrixWorld(true); root.traverse(o => { if (o.isMesh) list.push(o); });
     if (afar) { afar.scene.updateMatrixWorld(true); afar.scene.traverse(o => { if (o.isMesh) { o.userData.afar = true; o.name += '|afar'; list.push(o); } }); } // what lies further off, drawn only while the view is high above the place
     const pages = root.userData.pages || 0, spec = Object.fromEntries([...(afar?.parser.json.materials || []), ...gltf.parser.json.materials].map(m => [m.name, m]));
