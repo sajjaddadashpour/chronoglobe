@@ -11,6 +11,7 @@
   {"slug": "carthage", "site": "Carthage"},
   {"slug": "changan", "site": "Chang'an"},
   {"slug": "hwaseong", "site": "Hwaseong Fortress"},
-  {"slug": "todaiji", "site": "Tōdai-ji"}
+  {"slug": "todaiji", "site": "Tōdai-ji"},
+  {"slug": "notre-dame", "site": "Notre-Dame de Paris"}
  ]
 }

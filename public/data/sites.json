@@ -1077,8 +1077,8 @@
 "url": "https://en.wikipedia.org/wiki/Chang%27an",
 "desc": "Sui and Tang capital of China, under today's Xi'an, Shaanxi",
 "curated": "Chang'an"
- },
- {
+},
+{
 "title": "Hwaseong Fortress",
 "qid": "Q482423",
 "lat": 37.280733,
@@ -1103,5 +1103,18 @@
 "url": "https://en.wikipedia.org/wiki/T%C5%8Ddai-ji",
 "desc": "Buddhist temple in Nara, Japan",
 "curated": "Todaiji"
+},
+{
+"title": "Notre-Dame de Paris",
+"qid": "Q2981",
+"lat": 48.852966,
+"lng": 2.349902,
+"start": 1163,
+"end": 2026,
+"approx": true,
+"img": "Notre-Dame de Paris, 4 October 2017.jpg",
+"url": "https://en.wikipedia.org/wiki/Notre-Dame_de_Paris",
+"desc": "Cathedral of Paris, on an island in the Seine, France",
+"curated": "Notre-Dame de Paris"
 }
 ]

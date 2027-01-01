@@ -93,6 +93,7 @@ export class Sound {
     if (n.snap < 0) { n.snap = R() < .3 ? .03 : .12 + R() * .5; if (hot > .02) this.tap(.22 * hot * R(), side(now.flame[1]), 'highpass', 1400 + 2200 * R(), .8, .012 + R() * .02); }
     if (n.bird < 0) { n.bird = (1.4 + R() * 6) * rare / (.4 + 1.6 * leafy); const v = (.016 + .034 * leafy) * loud * shut * (.4 + R()), p = R() * 1.6 - .8, f = 2900 + 1900 * R(), k = 2 + Math.floor(R() * 5), g = .09 + R() * .07, up = R() < .5; for (let i = 0; i < k; i++) this.tone(v, p, f * (up ? .82 : 1.16), f * (up ? 1.12 : .86), i * g + R() * .02, .045 + R() * .03); }
     if (n.coo < 0) { n.coo = (7 + R() * 16) * rare; const v = .030 * loud * shut * (.5 + .7 * R()), p = R() * 1.4 - .7, f = 440 + 70 * R(); [[0, .16, 1], [.26, .16, 1.1], [.5, .34, 1.02], [.92, .2, .94], [1.18, .2, .9]].forEach(([a, l, k]) => this.tone(v, p, f * k, f * k * .95, a, l)); }
+    if (this.telling) n.beast = Math.max(n.beast, 2.5); // no animal calls into the guide's words
     if (n.beast < 0) { const l = now.beasts.filter(b => b.d < 48), b = l[Math.floor(R() * l.length)]; n.beast = b ? (2.5 + R() * 8) * rare / Math.min(2, .6 + l.length * .2) : .5; if (b) this.cry(b.kind, (CALLS[b.kind] || 0) * loud * near(b.d, 52) * shut, side(b.bearing)); }
     if (now.cascades?.length) this.roar(now, to, side); if (now.falls?.length) this.water(now, to, side); else if (this.jets) for (const j of this.jets) to(j.g, 0);
     for (const v of now.voices || []) this.speak(v.inside ? v : { ...v, volume: (v.volume ?? .5) * shut }, now.dt, side);

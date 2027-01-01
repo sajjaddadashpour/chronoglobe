@@ -2,6 +2,7 @@
 // Plan metres: x east, y north, z up. A step up of STEP or less is climbed; a drop of more than that is refused.
 export const STEP = 0.65, RADIUS = 0.32, TALL = 1.75;
 const CELL = 8;
+// wade: the height below which nobody walks, such as the bed of a river.
 // floors: { b: [x0, x1, y0, y1], z } and, for a stair, a: axis with z2 at its far end; u: how thick it is, where a visitor can walk beneath.
 // solids: { b, z, h }, posts: { c: [x, y, r], z, h }, bars: { l: [x0, y0, x1, y1, r], z, h } for walls that run at an angle.
 
@@ -56,7 +57,7 @@ export class Walk {
   move(p, dx, dy) {
     for (const [mx, my] of [[dx, dy], [dx, 0], [0, dy]]) {
       if (!mx && !my) continue; const x = p.x + mx, y = p.y + my; const edge = this.nav.reach || 1100, h = this.home; if ((Math.abs(x) > edge || Math.abs(y) > edge) && !(h && Math.hypot(x - h[0], y - h[1]) < 500)) continue; // home: where this date begins, for a date that lies far from the middle of the plan
-      const z = this.floor(x, y, p.z); if (z === null || p.z - z > STEP || this.blocked(x, y, z)) continue; return { x, y, z };
+      const z = this.floor(x, y, p.z); if (z === null || p.z - z > STEP || z < this.nav.wade || this.blocked(x, y, z)) continue; return { x, y, z };
     }
     return p;
   }

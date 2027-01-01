@@ -222,7 +222,7 @@ the rest of the menu steps aside so the change can be seen.
   A road that was entered from the guide keeps a button back to the very stop the visitor left.
 - **One guide leads through every date.** "Walk with the guide" starts at the time the place opens at, goes back to what came before and then on to what came after,
   so the whole picture grows round the place at its height. The last stop of each date has a button to the next one, and the voice goes there by itself. Each new date begins
-  with its flight from above. The count says "9 of 9, part 1 of 4". Whoever begins at another date is led to all those not yet told.
+  with its flight from above. The count says "9 of 9, part 1 of 4". Whoever begins at another date is led forward in time first, and then to the earlier dates not yet told (`following()`): from 2019 to today, not back to 1258.
 - `story` in `place.json` sets another order, as a list of every phase's `id` (Stonehenge: the stones, then the village on the same day, then back to 2900 BCE).
 - `invite` in a phase says in a few words what waits there ("the day the king founded this city"). The button puts the date before it. `onward.say` wins when the next date is the one it names.
   Never let a spoken line name "the next date": the two orders differ.
@@ -232,6 +232,9 @@ the rest of the menu steps aside so the change can be seen.
 - A date left behind goes out of memory (`free()` in `render.mjs`): a phone keeps one, a computer two.
 - **Listen, Read, Look** stand in every caption, always in sight. Listen: the words pass by as captions. Read: the whole text. Look: one line with the title, the voice goes on and the picture is free; from there
   "Hide everything" leaves the picture alone, with one button (or Escape) to bring all back. The line above the title counts: part 1 of 4, stop 3 of 12.
+- **Lift the visitor within a stop** (Notre-Dame, last stop): an entry of `shows` with `from: [x, y, height]` raises the camera from the ground to that spot at its sentence, looking at `look`; `by` lists the points of the way from the top down, `secs` how long it takes, `offer` the words of the button
+  for those who read instead of listening. The next entry without `from`, a step, or the button brings them down again. With reduced motion it is a cut. Check that nothing stands in the way.
+- **Short years**: on a narrow screen a long date in the row shows only its year, if no other date there has the same one.
 - **`sure` on a stop**: one short line under the title that says what is written down, what is rebuilt and what is imagined, such as "Documented event · Reconstructed hall · Imagined figure". A tap opens the `know` of the stop.
 - **`welcome`** in place.json: `{text, guide, begin, free}`, the words of the first card and of its three buttons (the guide, all dates in order of time, walking freely).
 - **`stay: true`** in place.json: who walks freely and taps another date stays on the spot and keeps the direction, and the old time melts into the new one. `Walk.kept(…, loose)` finds the ground of that date, at most six metres aside.
@@ -295,6 +298,7 @@ phases and sources from it, so a correction shows in both.
   `inside` (`[x0, x1, y0, y1]`: heard only within that room, from the start each time the visitor steps in) and `text`, shown
   while the visitor is near. `at` may be a list of points; the nearest counts. A file is fetched the first time the visitor comes within its reach.
 - `calls` (optional): `[how loud, how many times rarer, quiet seconds at the start]` for the animals, birds and hooves, when they get in the way. Carthage uses `[0.28, 6, 45]`.
+  While the guide speaks no animal calls at all, and birds and hooves sink to a third. A donkey in a troupe brays too: give the place `calls` if it passes by often.
 - `music` (optional): a quiet piece under everything, as `{"file", "element", "volume", "phases", "where"}`, or a list of them.
   `where` may be `indoors` or `outdoors`; one gives way to the other at the door. It loops, and drops while a voice speaks in a
   room. Its record says what is known of the music and that ours is invented. Under a roof the wind, leaves, animals and the
@@ -508,7 +512,10 @@ All of these are optional. A place that does not ask for them looks as before (c
   and `fine.py` compute that phase with its own sun, sky, light box and lamps, and the viewer changes to it.
 - `onward` in a phase of `place.json`: the words of the button when the guide goes from here to that phase, `{ "to": "<phase>", "say": "Go on to the stones" }`. The place still opens at `complete`, wherever in the story that lies; only a place without a `complete` phase opens at its first phase that has `onward`.
 - `turf` and `tufts` under `view.ground`: grass that covers open land, with bent, dry blades. Boxes in `bare` keep paths and yards free of it.
-- `S.nav.smoke` in a model: smoke over fires and out of roofs, a list of `[x, y, z, height, how thick]`.
+- `S.nav.smoke` in a model: smoke over fires and out of roofs, a list of `[x, y, z, height, how thick]`. A sixth number makes it dark smoke that a great fire lights from below (0 to about 2).
+- `S.nav.blaze` in a model: the flames of a burning building, a list of `[x, y, foot, height]` in metres, at most about 100. They are seen from any distance, not only within 90 m.
+- `S.nav.wade` in a model: a height in metres below which nobody can walk, such as the bed of a river whose banks slope.
+- `view.dusk` in `site.json`: a colour that the sunlit side of the clouds is multiplied with. Without it, clouds after sunset shine as at noon.
 - `lamp` in `site.json` may be three numbers (red, green, blue), for firelight that would otherwise turn a room red.
 - What a place is famous for belongs in the first stop of the guide. The walk opened in the village at first, and visitors missed the stones.
 - `strands.mjs`: hair and straw as real strands, grown on a shape when the place loads, so nothing is downloaded for them. For animals: `view.fur` in `site.json`, by shape: `n` strands, `long`, `wide` (metres), `lift` (how far they
@@ -803,28 +810,37 @@ The first stops say where this is, who built it and why.
 - The murmur (`voices.py`): everyday Korean words in an order without sense, spoken by Supertonic 2, a Korean voice (model under OpenRAIL-M). No speaker of Korean has heard it, nor the Korean names in the guide. The music is ours.
 - To check: no specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.
 
+## Gothic buildings (new with Notre-Dame)
+
+`tools/places/notre-dame/kit.mjs` draws Gothic work from a few measures, for any place. A wall has a plane of its own: `u` along it, `z` up, `d` into it; `on(u, z, d)` puts that plane into the place.
+
+- `pierced` (a wall with openings and their depth), `outline`, `foils`, `circle` (shapes of openings), `mould`, `roll`, `splay` (mouldings), `limb`, `rib`, `web`, `vault` (ribbed vaults), `window`, `rose` (tracery with panes), `pinnacle`, `gable`, `finial`, `crockets`, `rail`.
+- `Stone` keeps two parts: walls of laid blocks, and in `fine` what the carver cut from single pieces, without joints.
+- **`ashlar: [length, height]`** in a material draws the joints of laid stone on any wall, at true size in the place, so plain walls need no picture of their own.
+- **`stained: 1`** in a material makes glass that is coloured from inside and dark from outside; `slim` is the width of a pane. `view.stained` sets its strength and `view.stain` lists where the sun throws its colours on the floor. `view.within` ([x0, x1, y0, y1]) is the building itself: outside it no colour falls. `bake.py` counts such panes as dimmed sky; `light.pale` says how much of it comes in.
+- **`view.dusty`** (0 to 1) sets the dust in the sun's beams. Behind stained glass the full amount lays a beige veil over a whole church; here it is .06.
+- **Look at the edge of every opening from inside and from outside.** For days the thickness of all our walls was drawn from the wrong side: from the square nothing showed, because mouldings hid it, but inside every window had a bright gap. One clean picture (30 frames) straight at a plain window shows it.
+- **`bare: 1`** in a phase's own materials (`added.<phase>.<material>` in the model's file) leaves the paint off painted sculptures, so the same figures are coloured in one century and stone in another.
+- **`tools/places/route.mjs`** finds the way round for a leg of the guide that `check.mjs` calls barred, and prints the points for `via`.
+
+## Notre-Dame: sources and what still needs checking
+
+The cathedral of Paris on a June afternoon in 1258, four months after the first stone of its south front (14 stops); on 19 May 1182, when the high altar was made holy and the nave was a building site (5 stops);
+on 7 November 1455, when Joan of Arc's mother stood before the bishops (5 stops); on the evening of 15 April 2019, when the roof burned (4 stops); and today (5 stops). The first stops say where this is, who built it and why.
+
+- Main sources: the order of the work after Columbia University's *Mapping Gothic*; Marcel Aubert's book of the 1900s (public domain) for lodge, altar, screen and the first stone; the French ministry of culture on the screen found in 2022; CNRS on the iron staples; Lindsay Cook on the prisoners of Orly; FranceArchives on the square; the *Livre des métiers* for the rules of the trades. All are in `place.json`.
+- Outline of the church, island, river and today's city: Overture Maps and OpenStreetMap (© OpenStreetMap contributors, ODbL). Streets of the medieval island after Delagrive's plan of 1754. Heights: Copernicus DEM GLO-30, smoothed.
+- Everything is modelled by us (`church.mjs`, `front.mjs`, `interior.mjs`, `first.mjs` the church of 1182, `works.mjs` the yard, `town.mjs`, `market.mjs`, `afar.mjs`, `people.py`, `sculptures.py`, `paint.py`). No photograph, drawing or scan is in the model, and no figure copies a real one.
+- Law: Notre-Dame is not on the French list of national domains whose image needs a permit, and we found no rule on a model of one's own. A reading, not legal advice, and it holds for a free site.
+- Guesses: the state of the works in both years, the yard, crane, tracing floor and landing place, all houses and shops (the streets are placed after a much later plan), which colour was where, the scenes of the screen, the form of the first spire, stalls and stained glass, the wall of boards of 1182, clothes, and where people stand.
+- Simplified: today's church is shown without chairs, new altar, cranes and scaffolds, and today's city only as plain blocks.
+- Debated, and said so: the first year of the work, when Jean de Chelles died, whether four-part music belongs to Christmas 1198, how the scene at the prison door of 1251 went, how much hunger the eruption of 1257 caused, and how the heads of the kings came to be buried.
+- The sheet with about two thousand names in the rooster of the new spire, and its three relics: Aleteia, 19 December 2023. That singing in two voices is older than this church: University of Cambridge, on a piece written down about 900. The weathercock (`rooster()` in `church.mjs`) is our own, not a copy.
+- The music and singing are computed by us (`music.py`) in the manner of the time. No old piece is copied. The murmur (`voices.py`) is everyday French in an order without sense; it speaks as people do now.
+- To check: no specialist has read the texts, no French speaker has heard the names, nobody has listened to the whole guide, and no real phone was used.
+
 ## Animals and people that stand a close look
 `tools/places/amarna/stallions.py` and `royal.py` hold the horses, the king and the skin of the chariot. What they taught:
 - Loose hair, threads and feathers need a smooth shape for the light figure (`under`, made by `wrap()`), or the picture breaks up into thousands of scraps.
 - Points that lie on each other must be made one (`whole()`) before a shape is made lighter.
 - A thin collar or cloth on skin needs its light shape a centimetre out, or the lighter body hides it.
-
-## Todaiji: sources and what still needs checking
-
-Todaiji in Nara, Japan, and its Great Buddha: the casting yard on an autumn morning of 748 (9 stops), the day the eyes were painted, 26 May 752 (12 stops), the first snow of winter 1689, when the statue sat without a roof (7 stops), and today (7 stops).
-Each date opens with a flight over the wooded hills, with the capital Heijo (or the Nara of today) on the plain. It is told through the people of Japan who made it: Emperor Shomu's
-letter that asks for "one twig, one handful of earth", the monk Gyoki, the master Kuninaka no Kimimaro and the casters, after the smallpox of 735 to 737; then through the monk Kokei, who promised as a boy to build the statue a roof, and the poet Basho, who saw it in the snow.
-
-- Size and shape of the first Buddha and the columns of the hall: the study of the Ikeuchi laboratory, University of Tokyo. The hall: the old tablet as printed in later studies (29 by 17 jo). How high it was is debated: about 37 or about 47 metres. We show the second and say so.
-- The day of 752 (order, counts, cord, brush, seats): a Japanese study of the ceremony, linked in `place.json`. The casting in eight rings behind a bank of earth: a study of the University of Tokyo. We read these in Japanese ourselves; no specialist has checked it.
-- The winter of 1689: Japanese reference pages on Kokei, the hall and its fires, two studies of Basho's snow verses, and the temple's own pages, all linked in `place.json`. What started the fire of 1567 is not certain, and the guide does not name a culprit. The verses and Komyo's snow poem are in our own translation.
-- Heights: Copernicus DEM GLO-30, smoothed. The capital: the published plan, squares of about 533 metres; every house is a guess.
-- Everything is modelled by us (`buddha.py` the figure in clay, new bronze and as it is now; `hall.mjs` both halls; `court.mjs` corridors, gates, stage, towers; `yard.mjs` the casting; `things.mjs` lotus, lantern, banners; `paint.py` the engraved petals; `winter.mjs` the ruin, the repairs and the begging booth of 1689; `people.py` 32 people; `life.mjs` who is where; `afar.mjs` city and woods; `sounds.py` and `music.py`). No photograph or scan is in the model, and no mask, lantern or petal is a copy of a real one.
-- The temple's own site says that images of Todaiji may not be used commercially. This walk uses none, and it holds for a free site. It is our reading, not legal advice.
-- Guesses: the place of furnaces, sheds and people, how the eyes were reached, how the cord ran and that it had four ends, colours of robes, how full the court was (the record counts about 10,000, we show some hundreds), which petals were engraved in 752, how far the gilding was; the table with medicine and the three empty seats in 752; the workers' meal; in 1689 the workshop, the booth, how far the repairs had come (we show the head as it is today) and that people stood there that morning.
-- Not shown, out of respect or because nobody knows: the old emperor, the empress and their daughter (three empty seats stand for them), the monk with the brush, Kokei.
-- The chant and the song of the bellows have no words and are ours. Nobody who knows Buddhist chant has judged them, and no speaker of Japanese has heard the names in the guide.
-- To check: no specialist has read the texts, and no real phone was used.
-- New in the shared tools: `aloft.land` may now lie below nought (`render.mjs`), so that hills above a plain keep free of fields. `clump()` in `todaiji/afar.mjs` draws woods as a bird sees them. `seated()` and `kesa()` in `todaiji/people.py` sit a figure down and lay a sewn mantle over one shoulder.
-- Shared, new with the second version: `nature.swept: [r, g, b, amount]` rakes pale gravel over bare, dry ground (a temple court); `ground.woods: [x, y, clear radius, height]` paints crowns of trees on far hills; `view.snow: [amount, on the ground]` lays snow on whatever faces up, and `view.drift` lets flakes or petals fall; while the guide speaks, animals call less often and at a third of the loudness (`sound.mjs`). `light.beacons` for one date only (`hours.after`) gives the hall of today its lamps by the post with the hole. A part of a figure may have `cage` (how far outside the light shape its picture is taken): deep folds came out with dark patches without it.
-- If `people.py` stops with "free(): invalid next size", a draped cloth in the cache no longer fits a changed figure: delete that figure's `-gown.npy`.

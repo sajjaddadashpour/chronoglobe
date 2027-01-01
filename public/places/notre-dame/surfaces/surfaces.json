@@ -1,0 +1,133 @@
+{
+ "_doc": "Written by tools/places/notre-dame/surfaces.py. Do not edit.",
+ "px": 1024,
+ "layers": [
+  {
+   "name": "limestone",
+   "size": 1.6,
+   "mean": [
+    0.6609,
+    0.5921,
+    0.4721
+   ]
+  },
+  {
+   "name": "polished",
+   "size": 1.0,
+   "mean": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "name": "masonry",
+   "size": 4.8,
+   "mean": [
+    0.6402,
+    0.5756,
+    0.4608
+   ]
+  },
+  {
+   "name": "ashlar",
+   "size": 5.0,
+   "mean": [
+    0.5756,
+    0.52,
+    0.4207
+   ]
+  },
+  {
+   "name": "plaster",
+   "size": 3.4,
+   "mean": [
+    0.6281,
+    0.5735,
+    0.476
+   ]
+  },
+  {
+   "name": "mudbrick",
+   "size": 5.2,
+   "mean": [
+    0.3278,
+    0.3023,
+    0.2583
+   ],
+   "deep": 0.034
+  },
+  {
+   "name": "cedar",
+   "size": 1.4,
+   "mean": [
+    0.4785,
+    0.372,
+    0.3134
+   ]
+  },
+  {
+   "name": "earth",
+   "size": 3.0,
+   "mean": [
+    0.3636,
+    0.3015,
+    0.2208
+   ]
+  },
+  {
+   "name": "steppe",
+   "size": 6.0,
+   "mean": [
+    0.5522,
+    0.4523,
+    0.2678
+   ]
+  },
+  {
+   "name": "rock",
+   "size": 7.0,
+   "mean": [
+    0.4605,
+    0.377,
+    0.261
+   ]
+  },
+  {
+   "name": "cloth",
+   "size": 0.8,
+   "mean": [
+    0.7232,
+    0.7232,
+    0.7232
+   ]
+  },
+  {
+   "name": "rubble",
+   "size": 3.2,
+   "mean": [
+    0.581,
+    0.4927,
+    0.3384
+   ]
+  },
+  {
+   "name": "thatch",
+   "size": 1.8,
+   "mean": [
+    0.362,
+    0.2585,
+    0.1167
+   ]
+  },
+  {
+   "name": "rooftile",
+   "size": 1.6,
+   "mean": [
+    0.2382,
+    0.1205,
+    0.084
+   ]
+  }
+ ]
+}
