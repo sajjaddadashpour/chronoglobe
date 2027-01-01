@@ -1,0 +1,900 @@
+{
+ "_doc": "Written for the guided walk. Shapes: tools/places/hampi. How a place is made: docs/places.md.",
+ "format": "chronoglobe-place",
+ "format_version": 1,
+ "slug": "hampi",
+ "name": "Hampi",
+ "site": "Hampi",
+ "summary": "About 1521, a king who was also a poet has a valley closed with a wall of earth and red stone, to make a lake for his capital. Thousands carry it there in baskets. It has already burst. Walk among the builders at the lake works near Hampi, in southern India.",
+ "reviewed": "2027-01-01",
+ "frame": {
+  "_doc": "x along the bank towards the north-east hill, y to the side below the bank, z in metres above the ground there.",
+  "origin": {
+   "lat": 15.248976,
+   "lng": 76.365737
+  },
+  "plan_north_west_of_true_north_deg": 36.3,
+  "placement": {
+   "label": "debated",
+   "why": "The bank stands south-west of Hospet, with a road on it. Robert Sewell thought in 1900 that it is the lake that Paes saw, and archaeologists today agree that it was a royal dam of this time. No inscription found by us says so. Heights come from a survey from space with a point every 30 metres.",
+   "sources": [
+    "sewell",
+    "archaeology",
+    "dem"
+   ]
+  }
+ },
+ "phases": [
+  {
+   "id": "lake",
+   "invite": "the lake that kept breaking",
+   "name": "The lake works",
+   "from": null,
+   "to": null,
+   "year": 1521,
+   "date": "about 1521",
+   "text": "The lake works of Vijayanagara, the great city at Hampi in southern India, under King Krishnadevaraya. A bank of earth and red stone is to close a valley. It has broken, and thousands of people build it again. Domingo Paes, a visitor from Portugal, saw them between about 1520 and 1522.",
+   "start": {
+    "at": [
+     -48.5,
+     -1
+    ],
+    "look": [
+     30,
+     1,
+     4
+    ],
+    "above": {
+     "from": [
+      -330,
+      -330,
+      135
+     ],
+     "look": [
+      20,
+      10,
+      4
+     ],
+     "secs": 13
+    }
+   },
+   "sources": [
+    "paes",
+    "nuniz",
+    "archaeology",
+    "lakshmiranjanam",
+    "festival"
+   ]
+  }
+ ],
+ "evidence_kinds": {
+  "survives": "Survives today",
+  "excavated": "Known from excavation",
+  "reconstructed": "Reconstructed",
+  "disagree": "Specialists disagree",
+  "illustration": "Illustration"
+ },
+ "buildings": {
+  "land": "The land",
+  "bank": "The bank",
+  "sluice": "The sluice",
+  "shrine": "The shrine",
+  "camp": "The camp",
+  "life": "Daily life",
+  "sound": "Sound"
+ },
+ "elements": [
+  {
+   "id": "land",
+   "building": "land",
+   "name": "The valley and its hills",
+   "evidence": "survives",
+   "label": "unchecked",
+   "what": "The mouth of a valley in the Sandur hills, south-west of Hospet, about 14 kilometres from the temples of Hampi.",
+   "assumed": [
+    "Heights are measured from space every 30 metres. Gullies, pits and small hollows are ours.",
+    "The floor of the valley has silted up since. We lowered it."
+   ],
+   "sources": [
+    {
+     "id": "dem",
+     "says": "Heights of the ground."
+    }
+   ],
+   "phases": {
+    "lake": "standing"
+   }
+  },
+  {
+   "id": "stream",
+   "building": "land",
+   "name": "The stream and the mud",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A small stream that runs through the gap, and pools where water stood.",
+   "assumed": [
+    "Its course and every pool."
+   ],
+   "sources": [
+    {
+     "id": "paes",
+     "says": "Domingo Paes, who was there: a lake between two hills, three carved pillars with pipes, fifteen or twenty thousand people at work, a bank that burst two or three times."
+    }
+   ],
+   "phases": {
+    "lake": "standing"
+   }
+  },
+  {
+   "id": "trees",
+   "building": "land",
+   "name": "Trees",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Shade trees, thorn trees and wild date palms, kinds that grow in this land.",
+   "assumed": [
+    "Where each one stands."
+   ],
+   "sources": [
+    {
+     "id": "longhurst",
+     "says": "The dry, rocky country round Hampi."
+    }
+   ],
+   "phases": {
+    "lake": "standing"
+   }
+  },
+  {
+   "id": "scrub",
+   "building": "land",
+   "name": "Scrub",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Bushes on the dry hills.",
+   "assumed": [
+    "Every bush."
+   ],
+   "sources": [
+    {
+     "id": "longhurst",
+     "says": "The dry, rocky country round Hampi."
+    }
+   ],
+   "phases": {
+    "lake": "standing"
+   }
+  },
+  {
+   "id": "facing",
+   "building": "bank",
+   "name": "The stone face",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Blocks of red stone that protect the earth from the waves of a lake. The bank still stands, with a road on top.",
+   "assumed": [
+    "The size and shape of each block.",
+    "How far the work had come. We show it half finished."
+   ],
+   "sources": [
+    {
+     "id": "archaeology",
+     "says": "The Rayakere dam: 91 feet high, 130 feet thick, more than half a mile long, faced with blocks of red stone. A sluice gate carved with Ganesha. Probably it never held water."
+    },
+    {
+     "id": "sewell",
+     "says": "The huge bank, used for the high road."
+    }
+   ],
+   "phases": {
+    "lake": "standing"
+   }
+  },
+  {
+   "id": "gap",
+   "building": "bank",
+   "name": "The gap",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "The place where the bank gave way. Paes says that it burst two or three times.",
+   "assumed": [
+    "Where it burst, how wide, and how the torn sides looked.",
+    "The layers: banks like this were built basket by basket and beaten hard, but nobody has published a cut through this one that we could read."
+   ],
+   "sources": [
+    {
+     "id": "paes",
+     "says": "Domingo Paes, who was there: a lake between two hills, three carved pillars with pipes, fifteen or twenty thousand people at work, a bank that burst two or three times."
+    },
+    {
+     "id": "nuniz",
+     "says": "Fernão Nuniz, some years later: rocks thrown into the valley, work destroyed again and again, a Portuguese master who asked for lime, sluices and pipes."
+    }
+   ],
+   "phases": {
+    "lake": "standing"
+   }
+  },
+  {
+   "id": "works",
+   "building": "bank",
+   "name": "Earth and stones",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Earth just tipped out of baskets, clods and chips of stone.",
+   "assumed": [
+    "All of it."
+   ],
+   "sources": [
+    {
+     "id": "paes",
+     "says": "Domingo Paes, who was there: a lake between two hills, three carved pillars with pipes, fifteen or twenty thousand people at work, a bank that burst two or three times."
+    }
+   ],
+   "phases": {
+    "lake": "standing"
+   }
+  },
+  {
+   "id": "sluice",
+   "building": "sluice",
+   "name": "The three pillars",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "Paes saw three large pillars, handsomely carved with figures, and joined above to pipes. Archaeologists describe a sluice at this dam that looks like a small temple.",
+   "assumed": [
+    "Height, carving, beams, rods and wooden channels are ours, after other old sluices of southern India.",
+    "The carved figures: dancers, a drummer, elephants, lions, geese and lotus flowers.",
+    "That these are the pillars which Paes saw."
+   ],
+   "sources": [
+    {
+     "id": "paes",
+     "says": "Domingo Paes, who was there: a lake between two hills, three carved pillars with pipes, fifteen or twenty thousand people at work, a bank that burst two or three times."
+    },
+    {
+     "id": "archaeology",
+     "says": "The Rayakere dam: 91 feet high, 130 feet thick, more than half a mile long, faced with blocks of red stone. A sluice gate carved with Ganesha. Probably it never held water."
+    }
+   ],
+   "phases": {
+    "lake": "standing"
+   }
+  },
+  {
+   "id": "god",
+   "building": "sluice",
+   "name": "Ganesha",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "The god with the head of an elephant, who clears the way at every beginning. Archaeologists report him on a sluice gate of this dam.",
+   "assumed": [
+    "How the carving looked, and its place on the gate.",
+    "The second one, in the small shrine."
+   ],
+   "sources": [
+    {
+     "id": "archaeology",
+     "says": "The Rayakere dam: 91 feet high, 130 feet thick, more than half a mile long, faced with blocks of red stone. A sluice gate carved with Ganesha. Probably it never held water."
+    }
+   ],
+   "phases": {
+    "lake": "standing"
+   }
+  },
+  {
+   "id": "shrine",
+   "building": "shrine",
+   "name": "The small shrine",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Four pillars, a roof of stone slabs, fresh flowers and two lamps.",
+   "assumed": [
+    "That a shrine stood here."
+   ],
+   "sources": [
+    {
+     "id": "festival",
+     "says": "The gods of this land and their feasts."
+    },
+    {
+     "id": "archaeology",
+     "says": "The link between water works and temples."
+    }
+   ],
+   "phases": {
+    "lake": "standing"
+   }
+  },
+  {
+   "id": "huts",
+   "building": "camp",
+   "name": "Huts",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Huts of sticks, mud and palm leaf for the workers.",
+   "assumed": [
+    "All of them. We found no account of the camp."
+   ],
+   "sources": [
+    {
+     "id": "paes",
+     "says": "Houses of the common people with roofs of straw."
+    }
+   ],
+   "phases": {
+    "lake": "standing"
+   }
+  },
+  {
+   "id": "tools",
+   "building": "camp",
+   "name": "Baskets, hoes and sunshades",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "What people needed to dig, carry, drink and keep out of the sun.",
+   "assumed": [
+    "Their shapes and places."
+   ],
+   "sources": [
+    {
+     "id": "paes",
+     "says": "Domingo Paes, who was there: a lake between two hills, three carved pillars with pipes, fifteen or twenty thousand people at work, a bank that burst two or three times."
+    }
+   ],
+   "phases": {
+    "lake": "standing"
+   }
+  },
+  {
+   "id": "yard",
+   "building": "camp",
+   "name": "The stone yard",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Blocks that wait to be laid, and one on a sledge with rollers.",
+   "assumed": [
+    "All of it."
+   ],
+   "sources": [
+    {
+     "id": "archaeology",
+     "says": "The Rayakere dam: 91 feet high, 130 feet thick, more than half a mile long, faced with blocks of red stone. A sluice gate carved with Ganesha. Probably it never held water."
+    }
+   ],
+   "phases": {
+    "lake": "standing"
+   }
+  },
+  {
+   "id": "people",
+   "building": "life",
+   "name": "People",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "Women and men who dig, carry and cut stone, and captains who watch. The king gave each captain a stretch of the work.",
+   "assumed": [
+    "Who stands where, every face, and that women carried too: they do among the tank builders of later times.",
+    "Clothes follow what Duarte Barbosa wrote about 1518."
+   ],
+   "sources": [
+    {
+     "id": "paes",
+     "says": "Domingo Paes, who was there: a lake between two hills, three carved pillars with pipes, fifteen or twenty thousand people at work, a bank that burst two or three times."
+    },
+    {
+     "id": "barbosa",
+     "says": "Clothes of men and women in the city."
+    },
+    {
+     "id": "kanisetti",
+     "says": "The Voddas, builders of lakes, and their songs."
+    },
+    {
+     "id": "shah",
+     "says": "A history of the lakes of Karnataka drawn from folk tales and songs."
+    }
+   ],
+   "phases": {
+    "lake": "standing"
+   }
+  },
+  {
+   "id": "crowd",
+   "building": "life",
+   "name": "The crowd further off",
+   "evidence": "reconstructed",
+   "dates": "reconstructed",
+   "label": "debated",
+   "what": "Paes guessed fifteen or twenty thousand people, looking like ants. We show about one in seven.",
+   "assumed": [
+    "Where each one stands."
+   ],
+   "sources": [
+    {
+     "id": "paes",
+     "says": "Domingo Paes, who was there: a lake between two hills, three carved pillars with pipes, fifteen or twenty thousand people at work, a bank that burst two or three times."
+    },
+    {
+     "id": "porumamilla",
+     "says": "A thousand workers a day at another lake, 1369."
+    }
+   ],
+   "phases": {
+    "lake": "standing"
+   }
+  },
+  {
+   "id": "animals",
+   "building": "life",
+   "name": "Oxen, buffaloes and egrets",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Oxen that carry sacks, buffaloes in the water, white egrets.",
+   "assumed": [
+    "That they were at the works. Nuniz writes that two thousand pack oxen came into the city every day."
+   ],
+   "sources": [
+    {
+     "id": "nuniz",
+     "says": "Fernão Nuniz, some years later: rocks thrown into the valley, work destroyed again and again, a Portuguese master who asked for lime, sluices and pipes."
+    }
+   ],
+   "phases": {
+    "lake": "standing"
+   }
+  },
+  {
+   "id": "groves",
+   "building": "land",
+   "name": "Trees seen from above",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Trees and scrub that are drawn on the flight at the start.",
+   "assumed": [
+    "All of them."
+   ],
+   "sources": [
+    {
+     "id": "dem",
+     "says": "The shape of the hills."
+    }
+   ],
+   "phases": {
+    "lake": "standing"
+   },
+   "afar": true
+  },
+  {
+   "id": "outskirts",
+   "building": "camp",
+   "name": "Hamlets and the new town from above",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Roofs seen on the flight at the start. The king built a new town near the lake, where Hospet stands today.",
+   "assumed": [
+    "Every roof."
+   ],
+   "sources": [
+    {
+     "id": "paes",
+     "says": "Domingo Paes, who was there: a lake between two hills, three carved pillars with pipes, fifteen or twenty thousand people at work, a bank that burst two or three times."
+    }
+   ],
+   "phases": {
+    "lake": "standing"
+   },
+   "afar": true
+  }
+ ],
+ "not_shown": [
+  {
+   "name": "The killing of prisoners",
+   "why": "Two Portuguese writers say that people were put to death so that the bank would hold. We tell of it and do not show it.",
+   "sources": [
+    "paes",
+    "nuniz"
+   ]
+  },
+  {
+   "name": "The temples and streets of Hampi",
+   "why": "They stand about 14 kilometres away. This walk shows the lake works first.",
+   "sources": [
+    "longhurst"
+   ]
+  },
+  {
+   "name": "The bridge of stone pillars, the great Narasimha and the temple of Achyutaraya",
+   "why": "They are often shown with this king, but they are younger than this scene.",
+   "sources": [
+    "longhurst"
+   ]
+  }
+ ],
+ "marks": [
+  {
+   "name": "The bank, south-west part",
+   "elements": [
+    "facing"
+   ],
+   "found": true,
+   "phases": [
+    "lake"
+   ],
+   "outline": [
+    [
+     -530,
+     -30
+    ],
+    [
+     -40,
+     -28
+    ],
+    [
+     -40,
+     44
+    ],
+    [
+     -530,
+     48
+    ]
+   ]
+  },
+  {
+   "name": "The bank, north-east part",
+   "elements": [
+    "facing"
+   ],
+   "found": true,
+   "phases": [
+    "lake"
+   ],
+   "outline": [
+    [
+     40,
+     -28
+    ],
+    [
+     540,
+     -30
+    ],
+    [
+     540,
+     48
+    ],
+    [
+     40,
+     44
+    ]
+   ]
+  }
+ ],
+ "guessed": [
+  "works",
+  "shrine",
+  "huts",
+  "tools",
+  "yard",
+  "people",
+  "crowd",
+  "animals",
+  "trees",
+  "scrub",
+  "stream",
+  "groves",
+  "outskirts"
+ ],
+ "finds": [],
+ "music": [],
+ "guide": {
+  "voice": "af_heart",
+  "reader": "sentence",
+  "pace": 0.84,
+  "credit": "Read by a computer voice (Kokoro, Apache 2.0). The words are ours, from the sources on this page.",
+  "respell": {
+   "1521": "fifteen twenty one",
+   "1369": "thirteen sixty nine",
+   "1518": "fifteen eighteen",
+   "1100": "eleven hundred"
+  }
+ },
+ "voices": [],
+ "path": {
+  "lake": [
+   {
+    "id": "two-hills",
+    "title": "Between two hills",
+    "at": [
+     -48.5,
+     -1
+    ],
+    "look": [
+     30,
+     1,
+     4
+    ],
+    "elements": [
+     "facing",
+     "land"
+    ],
+    "via": [],
+    "text": "You are in southern India, in the year 1521 or close to it. Look at the hill ahead. Fourteen kilometres beyond it lies one of the largest cities in the world. Its people call it Vijayanagara, the City of Victory. Today we call the place Hampi. It is a hot city among dry rocks, and it is always thirsty. So its king wants a lake here. You are standing on the wall that is to hold it: a bank of earth from one hill to the other, about a kilometre long. But look down in front of you. The middle is missing.",
+    "know": "The bank still stands, with a road on top. In 1900 Robert Sewell thought that it was the lake the traveller Domingo Paes saw. Archaeologists also describe it as a royal dam of this time. We found no inscription that settles it."
+   },
+   {
+    "id": "like-ants",
+    "title": "Looking like ants",
+    "at": [
+     -98,
+     -3.6
+    ],
+    "look": [
+     20,
+     2,
+     14
+    ],
+    "elements": [
+     "people",
+     "crowd",
+     "tools"
+    ],
+    "via": [],
+    "text": "All of this came here on somebody’s head. One basket of earth, tipped out and beaten hard. Then the next. A visitor from Portugal, Domingo Paes, stood at these works. He guessed that there were fifteen or twenty thousand people, looking like ants, so many that you could not see the ground. The king had shared out the bank among his captains, and each one answered for his own part. We know the names of kings and captains. But the wall was made by people whose names nobody wrote down.",
+    "know": "The number is a guess by Paes, who was there. An inscription of 1369 about another lake in this kingdom speaks of a thousand workers a day for two years. That women carried here is likely, but he does not say it."
+   },
+   {
+    "id": "broken-bank",
+    "title": "Where it broke",
+    "at": [
+     -23,
+     31
+    ],
+    "look": [
+     -38,
+     -4,
+     8
+    ],
+    "elements": [
+     "gap",
+     "stream"
+    ],
+    "via": [
+     [
+      -118,
+      12
+     ],
+     [
+      -118,
+      22.5
+     ],
+     [
+      -44,
+      47.5
+     ],
+     [
+      -31,
+      50
+     ]
+    ],
+    "text": "Here the lake won. Paes says that the bank burst two or three times. See how the torn side still shows its layers, every one a few days of work. Water does not need a big hole. It finds a small way through, and carries a little earth with it. Then the way is wider, and it carries more. By the time somebody sees it, it is a river. After that there is only one thing to do. Go back to the pit, and fill the basket again.",
+    "know": "Paes tells of the bursting. Where it broke and how it looked are our guess. What we say about water is how earth banks often fail. Nobody at the time wrote down the cause."
+   },
+   {
+    "id": "red-stones",
+    "title": "Stone against water",
+    "at": [
+     -71,
+     -63
+    ],
+    "look": [
+     -80,
+     -38,
+     10
+    ],
+    "elements": [
+     "facing",
+     "yard",
+     "people"
+    ],
+    "via": [
+     [
+      -25,
+      14
+     ],
+     [
+      -27,
+      -30
+     ],
+     [
+      -44,
+      -52
+     ]
+    ],
+    "text": "Now you are where the water should be. These red blocks are the skin of the bank. Waves would eat bare earth, so the whole slope must be covered with stone. Another writer, Nuniz, tells of a master from Portugal, João della Ponte. He came to help, and asked for lime, to bind the stones. The king laughed a great deal, Nuniz says, because nobody here knew how to use it. That was not quite so. Builders in this land had long set their bricks in lime. But they fitted big stones so closely that the stones held by their own weight. And the bank, in the end, held too. Today a road runs along the top.",
+    "know": "The red facing is reported by archaeologists. The story of the lime comes from Nuniz, who wrote about fifteen years later. That bricks were set in lime here, and stones without it, is from A. H. Longhurst, who looked after these ruins. That this facing has no lime is our guess."
+   },
+   {
+    "id": "three-pillars",
+    "title": "A temple for a tap",
+    "at": [
+     -113,
+     -57.5
+    ],
+    "look": [
+     -112,
+     -43,
+     9.6
+    ],
+    "elements": [
+     "sluice",
+     "god"
+    ],
+    "via": [
+     [
+      -90,
+      -56
+     ]
+    ],
+    "text": "A lake is only useful if you can let a little of it out. Paes saw three large pillars here, handsomely carved with figures. They held the works that gave water to gardens and rice fields. Perhaps it went like this. A stone plug closes a hole in the floor. A rod goes up from it between the pillars. Pull the rod, and a whole valley drinks. And over the gate sits Ganesha, the god you greet before you begin anything. Somebody thought that a water tap deserved the same beauty as a temple.",
+    "know": "The three pillars are told by Paes. Archaeologists report a sluice at this dam with Ganesha on it, made like a temple. The rod and the plug are our guess, from other old sluices of southern India."
+   },
+   {
+    "id": "the-price",
+    "title": "The price of a lake",
+    "at": [
+     -146.3,
+     -69.6
+    ],
+    "look": [
+     -152.6,
+     -72.2,
+     6.1
+    ],
+    "elements": [
+     "shrine",
+     "god",
+     "people"
+    ],
+    "via": [],
+    "text": "Here is the darkest thing that was written about this place. Paes and Nuniz both say that when the bank kept breaking, prisoners were put to death, as a gift to the god, so that it would hold. Perhaps they saw it. Perhaps they wrote down a story they had heard. Did the people who built lakes say anything themselves? They did, in songs. The Voddas are a community of builders in this land, and they are builders today. Their songs remember a promise of gold that was paid in sweets. And some songs of this land tell of a lake that would not hold until a life was given. So listen to both. Then look at the flowers. Somebody came here this morning and asked for the wall to stand.",
+    "know": "The killings are a claim by two Portuguese writers, and we do not show them. The songs are told of by the historian Anirudh Kanisetti, from the work of Esha Shah. They are not about this lake, and nobody can say how old they are. The shrine is our invention."
+   },
+   {
+    "id": "a-kings-words",
+    "title": "What a king owes",
+    "at": [
+     -24,
+     -115.5
+    ],
+    "look": [
+     2,
+     0,
+     9
+    ],
+    "elements": [
+     "land",
+     "gap",
+     "crowd"
+    ],
+    "via": [
+     [
+      -138,
+      -84
+     ],
+     [
+      -96,
+      -112
+     ],
+     [
+      -52,
+      -118
+     ]
+    ],
+    "text": "The king who ordered this was a poet. His name is Krishnadevaraya. In a long poem in the Telugu language he wrote how a king should rule. Even a small country, he says, must be given wells and canals. And be gentle when you ask poor farmers for tax. Every spring, in the great temple by the river, his city celebrates a wedding: the god Virupaksha marries Pampa, the goddess of that river. People still come to it today. And this lake? Nuniz says that it fed the fields. Archaeologists think that the ground let the water through, and that it never filled. Perhaps both are partly true. But the wall is here. They went back to the pit, again and again, until it stood.",
+    "know": "The king’s advice is from his poem Amuktamalyada, in the summary of K. Lakshmiranjanam. The wedding is held each year in March or April. Whether the lake ever held water is debated."
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "paes",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Domingo Paes, Narrative, about 1520 to 1522, in: Robert Sewell, A Forgotten Empire (Vijayanagar), London 1900",
+   "url": "https://www.gutenberg.org/ebooks/3310",
+   "note": "A traveller from Portugal who saw the works. English by Sewell."
+  },
+  {
+   "id": "nuniz",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Fernão Nuniz, Chronicle, about 1535 to 1537, in: Robert Sewell, A Forgotten Empire (Vijayanagar), London 1900",
+   "url": "https://www.gutenberg.org/ebooks/3310",
+   "note": "Written later, partly from what he was told."
+  },
+  {
+   "id": "sewell",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Robert Sewell, A Forgotten Empire (Vijayanagar), London 1900, chapter XII",
+   "url": "https://www.gutenberg.org/ebooks/3310",
+   "note": "Places the lake of Paes at the bank south-west of Hospet: “I think”."
+  },
+  {
+   "id": "archaeology",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "Samir S. Patel, feature on Vijayanagara, Archaeology, September/October 2009",
+   "url": "https://archive.archaeology.org/0909/features/india.html",
+   "note": "With the archaeologist Kathleen Morrison. Size of the dam, red stone, the sluice with Ganesha, and the doubt that it ever held water."
+  },
+  {
+   "id": "barbosa",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "The Book of Duarte Barbosa, about 1518, translated by M. Longworth Dames, London 1918, volume 1",
+   "url": "https://archive.org/details/in.ernet.dli.2015.47302",
+   "note": "Clothes of men and women in the city."
+  },
+  {
+   "id": "longhurst",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "A. H. Longhurst, Hampi Ruins, third edition, Delhi 1933",
+   "url": "https://archive.org/details/in.ernet.dli.2015.536410",
+   "note": "The ruins, the country, and the lake works near Hospet."
+  },
+  {
+   "id": "lakshmiranjanam",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "K. Lakshmiranjanam, Political Maxims of Sri Krishna Deva Raya, Triveni",
+   "url": "https://www.wisdomlib.org/history/compilation/triveni-journal/d/doc69568.html",
+   "note": "A summary in English of the king’s advice in his Telugu poem Amuktamalyada. We have not read the poem itself."
+  },
+  {
+   "id": "festival",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Hampi: festivals",
+   "url": "https://hampi.in/festivals",
+   "note": "The yearly wedding of the god and the goddess at the Virupaksha temple, in March or April."
+  },
+  {
+   "id": "shah",
+   "tier": "scholarly",
+   "opened": "excerpt",
+   "cite": "Esha Shah, Seeing like a subaltern: historical ethnography of pre-modern and modern tank irrigation technology in Karnataka, India, Water Alternatives 5(2), 2012, pages 507 to 538",
+   "url": "https://cris.maastrichtuniversity.nl/en/publications/seeing-like-a-subaltern-historical-ethnography-of-pre-modern-and-/",
+   "note": "We read only the summary: a history of the lakes drawn largely from folk tales and songs."
+  },
+  {
+   "id": "kanisetti",
+   "tier": "news",
+   "opened": "yes",
+   "cite": "Anirudh Kanisetti, column on the lakes and canals of medieval southern India, ThePrint, 11 June 2026",
+   "url": "https://theprint.in/opinion/india-water-future-medieval-past/2957188/",
+   "note": "The Voddas, their songs about wages and about lakes that ask for a life, after Esha Shah and others."
+  },
+  {
+   "id": "porumamilla",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "The Porumamilla tank inscription, 1369, Epigraphia Indica 14",
+   "url": "https://jainqq.org/pagetext/Epigraphia_Indica_Vol_14/032568/132",
+   "note": "A thousand workers a day and a hundred carts for two years."
+  },
+  {
+   "id": "dem",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Copernicus DEM GLO-30, European Space Agency",
+   "url": "https://registry.opendata.aws/copernicus-dem/",
+   "note": "Heights every 30 metres. © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  }
+ ]
+}

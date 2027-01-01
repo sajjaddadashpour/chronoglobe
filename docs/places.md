@@ -839,6 +839,19 @@ on 7 November 1455, when Joan of Arc's mother stood before the bishops (5 stops)
 - The music and singing are computed by us (`music.py`) in the manner of the time. No old piece is copied. The murmur (`voices.py`) is everyday French in an order without sense; it speaks as people do now.
 - To check: no specialist has read the texts, no French speaker has heard the names, nobody has listened to the whole guide, and no real phone was used.
 
+## Hampi: sources and what still needs checking
+
+The lake works of Vijayanagara near Hospet, about 1521 (7 stops): a valley between two ridges, the bank that was to close it, its broken gap, the facing of red stone, the sluice, and the people who carried the earth. This is the first finished corner. The river, the bazaar and the Virupaksha temple are still to be built, and so are other dates.
+
+- Main sources: Domingo Paes and Fernão Nuniz in Robert Sewell's translation; Archaeology Magazine (2009) for the measures of the bank; Longhurst for lime and brick; the Porumamilla inscription of 1369 for how such lakes were built; Esha Shah (an excerpt) and Anirudh Kanisetti for the songs of the Voddas, who built them and still work on building sites. All are in `place.json`.
+- Land: Copernicus DEM GLO-30 (`terrain.py`), which also shows the bank itself, 15.2465 N 76.3605 E to 15.2520 N 76.3690 E.
+- Everything is modelled by us (`land.mjs`, `bank.mjs`, `sluice.mjs`, `life.mjs`, `afar.mjs`, `people.py`, `sculptures.py`, `surfaces.py`). No photograph, drawing or scan is in the model. The dancers, elephants, lions, geese and lotus on the pillars are ours, in the manner of the time, and copy no real relief.
+- Debated, and said so: that this bank is the one Paes saw (Sewell: "I think"), and the killings that both visitors tell of. They are told as a claim and never shown.
+- Guesses: how wide the gap was, how far the work had come, where each gang stood, the shrine, the camp, clothes and colours, and every face.
+- Left out because they are later: the Narasimha statue, the Achyutaraya temple and the stone bridge.
+- **`dug: [r, g, b, amount]`** in `view.nature` turns bare ground into earth that is being dug and carried, with clods, gravel, footprints and dust. It is off unless a place asks for it. Put the works in `aloft.town` as well, or the painted fields of the opening flight cover the red earth until the visitor comes down.
+- To check: no specialist and nobody from the Vodda community has read the texts, no Kannada or Telugu speaker has heard the names, and no real phone was used.
+
 ## Animals and people that stand a close look
 `tools/places/amarna/stallions.py` and `royal.py` hold the horses, the king and the skin of the chariot. What they taught:
 - Loose hair, threads and feathers need a smooth shape for the light figure (`under`, made by `wrap()`), or the picture breaks up into thousands of scraps.

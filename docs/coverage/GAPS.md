@@ -20,7 +20,7 @@ empires (Rashidun, Umayyad, Abbasid) are counted once each, under Iran.
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Iran | 28 | 1 | 2 | 2 | 25 | 15 | 0 |
 | Korea | 16 | 4 | 4 | 2 | 16 | 1 | 0 |
-| South Asia | 95 | 36 | 38 | 13 | 1 | 6 | 0 |
+| South Asia | 95 | 36 | 38 | 13 | 1 | 7 | 0 |
 | Central Asia | 35 | 20 | 21 | 10 | 0 | 0 | 1 |
 | West Asia | 26 | 6 | 6 | 4 | 0 | 14 | 6 |
 | Europe | 113 | 12 | 23 | 12 | 0 | 8 | 7 |
@@ -64,7 +64,7 @@ Each cell: polities active in that era / of those, with no source. A polity coun
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Iran | 9 | 2 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Korea | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| South Asia | 3 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| South Asia | 3 | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | Central Asia | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | West Asia | 9 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Europe | 4 | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |

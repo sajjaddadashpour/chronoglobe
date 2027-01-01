@@ -1,0 +1,51 @@
+{
+ "_doc": "Written by tools/places/build.mjs. Do not edit.",
+ "inputs": {
+  "public/places/hampi/place.json": "7f3fe95900b7641f234bad698fa404496388ab421fecfb3026a8041e47484bb0",
+  "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
+  "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
+  "tools/places/hampi/model.mjs": "cacd2e5e81e800929fcacfc5f7063961e02faa130fa833fe4d181f5e746f2bf7",
+  "public/places/hampi/reliefs.json": "748034085316e64d5866781ea60180831127328880225ec94b622c42dbfe7c35",
+  "tools/places/nature.mjs": "29b22a2bfa3fed574c4b62c9294c7adfbb5a68857a01c7510d88287ac1443b6c",
+  "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
+  "tools/places/hampi/afar.mjs": "937a9e349883226c595420ceaf2712debccfc23593bf4a88237738aecfe219ef",
+  "tools/places/hampi/bank.mjs": "dd65c11d772b686f94b029a69dece2aa06af5953b359c1e0ddc34dc4c6207e7f",
+  "tools/places/hampi/land.json": "9e2251f797ccf709a65f6bb501f3ea02b8f24c1651d34757bba10ae925dda215",
+  "tools/places/hampi/land.mjs": "f6a971ceccf6e33fc206077ef19faa2f988127a45406bae7b1d767127c44a600",
+  "tools/places/hampi/life.mjs": "69dde20e178e1a6c2c74dc6912def1f2141a34c4e31bda9ed0711fd38c4e756b",
+  "tools/places/hampi/sluice.mjs": "b3daa43659a7fa18549a245daf83e9f9eafbb6c4b46426f464aec921fa450a69",
+  "tools/places/trees.mjs": "f8d5ca8106cd90f3283f453da8673fcce3fe013e643b656ae014bb5974002dc8",
+  "tools/places/solid.mjs": "00ceaa76b740046b72ebf5663beb29abf658d7b86af8b9e154184047717f08c6"
+ },
+ "phases": {
+  "lake": {
+   "elements": [
+    "animals",
+    "crowd",
+    "facing",
+    "gap",
+    "god",
+    "huts",
+    "land",
+    "people",
+    "scrub",
+    "shrine",
+    "sluice",
+    "stream",
+    "tools",
+    "trees",
+    "works",
+    "yard"
+   ],
+   "triangles": 5196764,
+   "bytes": 5220348,
+   "shape": "c40b425f43b434862f69869d9fb1c697bdc2c97f27b8de803175aeaa92520ab9",
+   "files": {
+    "model-lake.glb": "d8b95b012b7b9281534506c6274fc98e7888664989edce3e696295c10978c9f1",
+    "walk-lake.json": "16794f08993101ec070f1c0ec743afda9cbbec1807594e9e3536e1402685ec15",
+    "afar-lake.glb": "16124e8240fced98a02afa6b97f27708d6f8789e02fb8af2e7d7c2eab8ca976e",
+    "nature-lake.bin.gz": "4a7e0be8130591912b0577b965637789b1d0ed75b1c2791b4658aa1f2a9de06c"
+   }
+  }
+ }
+}
