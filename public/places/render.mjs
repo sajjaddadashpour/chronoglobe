@@ -1458,7 +1458,7 @@ export class View {
     const d = this.group?.userData, home = d?.nav.boat; if (!home) return; d.hull ??= { parts: d.parts.filter(m => m.userData.element === 'your-boat'), turn: home[2], M: new THREE.Matrix4(), N: new THREE.Matrix4() }; const h = d.hull, t = still ? 0 : performance.now() / 1000;
     h.turn += Math.atan2(Math.sin(turn - h.turn), Math.cos(turn - h.turn)) * (still ? 1 : 1 - Math.exp(-dt * 1.8)); const e = new THREE.Euler(.014 * Math.sin(t * 1.3), h.turn, .008 * Math.sin(t * .9 + 1), 'YXZ');
     h.M.makeRotationFromEuler(e).setPosition(x, d.nav.sail + .012 * Math.sin(t * 1.1), -y); h.N.makeRotationY(-home[2]).multiply(new THREE.Matrix4().makeTranslation(-home[0], -d.nav.sail, home[1])); h.M.multiply(h.N);
-    for (const m of h.parts) { m.matrixAutoUpdate = false; m.matrix.copy(h.M); m.matrixWorldNeedsUpdate = true; m.frustumCulled = false; }
+    for (const m of h.parts) { m.matrixAutoUpdate = false; m.matrix.copy(h.M); m.updateMatrixWorld(true); /* the scene does not do this by itself */ m.frustumCulled = false; }
   }
   draw({ x, y, z, yaw, pitch, moving, ink = 0, time = 7, dt = 1 / 60, real = dt, glide = null }) {
     { const near = glide ? Math.max(.12, Math.min(glide.near ?? 30, (glide.up - 10) * .2, (glide.by ?? 1e9) * .2)) : .12; /* by: how far the nearest place where one stands is. On top of a pyramid the land lies far below, yet the floor is close */ if (Math.abs(this.camera.near - near) > 1e-6) { this.camera.near = near; this.camera.updateProjectionMatrix(); } } // from high up, a near edge of 12 cm leaves too few steps of depth: roofs and ground would fight for the front

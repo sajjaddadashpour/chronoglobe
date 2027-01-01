@@ -127,7 +127,9 @@ def bamboo(S, rng):  # split bamboo, flattened and woven over and under in broad
 
 
 C.TONE = {'earth': (.36, .30, .225), 'mudbrick': (.40, .32, .24), 'plaster': (.78, .745, .67), 'cedar': (.43, .30, .205), 'steppe': (.36, .37, .17)}  # river mud; lime stucco; teak
-C.KINDS = [C.limestone, C.polished, masonry, ashlar, C.plaster, C.mudbrick, C.cedar, C.earth, C.steppe, C.rock, C.cloth, rooftile, H.thatch, bamboo, stencil]  # fifteen layers of 1,024 dots are the most that one picture can hold
+C.KINDS = [C.limestone, C.polished, masonry, ashlar, C.plaster, stencil, C.cedar, C.earth, C.steppe, C.rock, C.cloth, rooftile, H.thatch, bamboo]
+C.QUALITY = [72, 50, 50, 34]  # the halls and the town of today are large models, so the pictures are packed harder
+# fifteen layers of 1,024 dots are the most that one picture can hold
 
 if __name__ == '__main__':
     C.main()

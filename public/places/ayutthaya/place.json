@@ -1138,7 +1138,21 @@
     "complete": "standing",
     "fall": "absent",
     "after": "absent"
-   }
+   },
+   "readings": [
+    {
+     "says": "The Thai text, written from memory after 1767, counts twenty thousand houses and shops on rafts.",
+     "sources": [
+      "markets"
+     ]
+    },
+    {
+     "says": "The maps of the seventeenth century draw none, so they may be later or fewer.",
+     "sources": [
+      "pom-phet"
+     ]
+    }
+   ]
   },
   {
    "id": "floating-market",
@@ -1786,16 +1800,32 @@
     ],
     "via": [
      [
-      -23.05,
-      -5.18
+      1.0,
+      -19.4
      ],
      [
-      -30.55,
-      13.82
+      -23.6,
+      -7.6
      ],
      [
-      -7.05,
-      21.32
+      -33.2,
+      12.6
+     ],
+     [
+      -31.2,
+      16.4
+     ],
+     [
+      -17,
+      21.5
+     ],
+     [
+      -5,
+      21.5
+     ],
+     [
+      -4,
+      15
      ],
      [
       8.45,
@@ -2627,12 +2657,16 @@
     ],
     "via": [
      [
-      136.88,
-      -240.21
+      150,
+      -240
      ],
      [
-      137.88,
-      -234.21
+      133,
+      -241.5
+     ],
+     [
+      133,
+      -233
      ],
      [
       182.88,
@@ -2698,19 +2732,23 @@
     ],
     "via": [
      [
-      214.63,
-      -220.97
+      230.1,
+      -224.16
      ],
      [
-      169.63,
-      -187.47
+      222,
+      -224.9
      ],
      [
-      166.63,
-      -181.47
+      172,
+      -221
      ],
      [
-      168.13,
+      168,
+      -200
+     ],
+     [
+      168,
       -160.47
      ]
     ],

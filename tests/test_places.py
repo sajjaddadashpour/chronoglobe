@@ -191,8 +191,16 @@ class Models(unittest.TestCase):
                     print(f'{s}: {full / 1e6:.1f} MB, on a phone {phone / 1e6:.1f} MB')
             self.assertLess(sum(n for f, n in large.items() if f.endswith('.mp3')), 1.5e6)
             near = {f: n for f, n in large.items() if f.startswith('piece-')}  # showpieces come when a visitor walks up to them
-            self.assertLess(sum(near.values()), 11e6)
-            self.assertLess(sum({**near, **small_own}.get(f, 0) for f in near), 4.2e6)
+            plan = os.path.join(ROOT, 'tools', 'places', s, 'pieces.json')
+            made = []
+            if os.path.exists(plan):
+                with open(plan, encoding='utf-8') as fh:
+                    made = json.load(fh)['pieces']
+            for ph in [x['id'] for x in load(s)['phases']]:  # a visitor fetches the showpieces of the date one walks in, and no others
+                mine = [q for q in made if ph in q['phases']]
+                here = [f for f in near if not made or any(f == f'piece-{q["name"]}.glb' or f.startswith(tuple(f'piece-{g}-' for g in q['groups'])) for q in mine) and ('-light-' not in f or f.endswith(f'-light-{ph}.webp'))]
+                self.assertLess(sum(near[f] for f in here), 11e6, ph)
+                self.assertLess(sum({**near, **small_own}[f] for f in here), 4.2e6, ph)
             for c in load(s).get('crews', []):  # a company of figures, fetched near its building
                 crew = {f: n for f, n in large.items() if f.startswith(f'crew-{c["name"]}')}
                 self.assertEqual(len(crew), 3, c['name'])
