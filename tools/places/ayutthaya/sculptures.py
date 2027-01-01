@@ -13,6 +13,7 @@ import sys
 import numpy as np
 from PIL import Image
 import fast_simplification
+from scipy.spatial import cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
@@ -23,25 +24,32 @@ OUT = os.path.join(HERE, '..', '..', '..', 'public', 'places', 'ayutthaya', 'scu
 
 
 def both(folder, state):
-    V, F, n = [], [], 0
+    """The light mesh of the fine figure, and for each of its points the true direction of the fine surface, read from the stored picture of normals."""
+    V, F, N, n = [], [], [], 0
     for p in ('head', 'body'):
         z = np.load(f'{folder}/{state}/buddha-{state}-{p}.npz')
+        im = np.asarray(Image.open(f'{folder}/{state}/buddha-{state}-{p}-normal.png').convert('RGB'), np.float32) / 127.5 - 1
+        h, w = im.shape[:2]
+        x, y = np.clip((z['uv'] * (w, h)).astype(int), 2, w - 3).T
+        m = sum(im[y + a, x + b] for a in range(-2, 3) for b in range(-2, 3))
         v, back = np.unique(np.round(z['p'], 4), axis=0, return_inverse=True)
+        s = np.zeros_like(v)
+        np.add.at(s, back.ravel(), m)
         V.append(v)
+        N.append(s)
         F.append(back.ravel()[z['i']] + n)
         n += len(v)
-    v, f = np.concatenate(V), np.concatenate(F)
-    return np.stack([v[:, 0], -v[:, 2], v[:, 1]], 1), f  # plan axes: looks to -y
-
-
-def plain(v, f, count, size, rgb):
-    v, f = fast_simplification.simplify(v.astype(np.float32), f.astype(np.uint32), target_count=count)
-    N = np.zeros_like(v)
-    c = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
-    for k in range(3):
-        np.add.at(N, f[:, k], c)
+    v, f, N = np.concatenate(V), np.concatenate(F), np.concatenate(N)
     N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-9
-    return {'v': v * size, 'n': N, 'f': f, 'rgb': np.tile(np.array(rgb, np.uint8), (len(v), 1)), 'ao': np.clip(.72 + .28 * N[:, 2], .35, 1)}
+    up = lambda a: np.stack([a[:, 0], -a[:, 2], a[:, 1]], 1)  # plan axes: looks to -y
+    return up(v), f, up(N)
+
+
+def plain(v, f, n, count, size, rgb):
+    w, g = fast_simplification.simplify(v.astype(np.float32), f.astype(np.uint32), target_count=count)
+    N = n[cKDTree(v).query(w, k=3)[1]].mean(1)
+    N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-9
+    return {'v': w * size, 'n': N, 'f': g, 'rgb': np.tile(np.array(rgb, np.uint8), (len(w), 1)), 'ao': np.clip(.72 + .28 * N[:, 2], .35, 1)}
 
 
 def sheet(nu, nv, at, rgb, shut=False):
@@ -134,11 +142,11 @@ if __name__ == '__main__':
         for s_ in ('gilt', 'first', 'scarred'):
             turn(sys.argv[1], s_)
     else:
-        v, f = both(sys.argv[1], 'gilt')
+        v, f, n = both(sys.argv[1], 'gilt')
         h = v[:, 2].max()
         shapes = {}
-        for name, size, a, b, rgb in (('greatbuddha', 1, 12000, 3000, (255, 255, 255)), ('smallbuddha', 1 / h, 1500, 220, (255, 255, 255)), ('middlebuddha', 1 / h, 9000, 900, (255, 255, 255))):
-            shapes[name], shapes[name + '_far'] = plain(v, f, a, size, rgb), plain(v, f, b, size, rgb)
+        for name, size, a, b, rgb in (('greatbuddha', 1, 12000, 3000, (255, 255, 255)), ('smallbuddha', 1 / h, 1500, 220, (255, 255, 255)), ('middlebuddha', 1 / h, 12000, 900, (255, 255, 255))):
+            shapes[name], shapes[name + '_far'] = plain(v, f, n, a, size, rgb), plain(v, f, n, b, size, rgb)
             print(name, [len(shapes[name + t]['f']) for t in ('', '_far')])
         for name, a in (('run-goods', (6.2, 1.15, .46, .16, 'goods')), ('run-covered', (8.4, 1.7, .62, .2, 'covered')), ('run-ferry', (8.8, 1.9, .72, .22, 'ferry')), ('run-empty', (5.4, 1.05, .44, .14, ''))):
             shapes[name], shapes[name + '_far'] = passing(*a), passing(*a, fine=False)

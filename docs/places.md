@@ -844,3 +844,28 @@ on 7 November 1455, when Joan of Arc's mother stood before the bishops (5 stops)
 - Loose hair, threads and feathers need a smooth shape for the light figure (`under`, made by `wrap()`), or the picture breaks up into thousands of scraps.
 - Points that lie on each other must be made one (`whole()`) before a shape is made lighter.
 - A thin collar or cloth on skin needs its light shape a centimetre out, or the lighter body hides it.
+
+## New in the shared viewer with Ayutthaya: a river that is travelled by boat
+Four small things, and a place without them is not touched:
+- `S.nav.sail = <level of the water>`: where the ground lies more than 40 cm under that level, a visitor sits in a boat instead of standing in the river (`walk.mjs`: `bed` is the ground, `ground` is where one stands or sits). One sits lower and goes faster, and the guide rows too.
+- `S.nav.boat = [x, y, turn]` and an element called `your-boat`: the visitor's own boat. It lies there until it is used, goes along under the visitor, turns slowly, rocks a little, and stays where one steps ashore (`render.mjs`, `boat`).
+- Landings are ordinary floors and ramps: a stage that floats 30 cm over the water, and a stair up the bank. `tools/places/check.mjs` walks and rows every way of the guide.
+- Other boats that move are troupes (`S.troupes`) whose figures are boats with people in them (`run-...` in `ayutthaya/sculptures.py`).
+
+More that other places may borrow, all in `tools/places/ayutthaya/`:
+- `thai.mjs`: `planks()` (a wall of single boards, each with its own grain), `scrolls()` (carved tendrils on a gable), `slope()` (a curved roof in overlapping layers; `skirt` closes the gap to the roof below), `capital()`.
+- Polished metal: give a small statue `bump: .06`. With the usual bump it looks like marble. Take its normals from the fine figure (`sculptures.py`, `both`), not from the light mesh.
+- `town.mjs`: today's houses from real outlines. Windows, frames and rails are copies of one shape, which brought one date from 22 MB down to 6.
+
+## Ayutthaya: sources and what still needs checking
+
+Ayutthaya, the old capital of Siam, at the river corner of Bang Kaja, south-east of the city island: a morning in early December 1685 (11 stops, told first), 1324, before the city (4 stops), April 1767, after the fall (5 stops), and today (6 stops). Visitors go by boat. One question runs through it: who keeps a city when the city is gone? One great Buddha sits at Wat Phanan Choeng at all four dates.
+
+- The place: river banks, fort, temple and today's houses after OpenStreetMap (© OpenStreetMap contributors, ODbL) and Overture Maps; heights after Copernicus DEM GLO-30, smoothed. The river ran otherwise before 1857, so today's map is not a map of 1685. Where the old banks lay is a guess.
+- The fort Pom Phet, the walls and the Buddha's measures: the pages of History of Ayutthaya, and for 1655 the words of Gijsbert Heeck quoted there. 1324: first entry of the Luang Prasoet chronicle. Markets and raft houses: the "Description of Ayutthaya" (Chris Baker), which was written from memory after 1767, so they are marked as debated. All sources are in `place.json`.
+- Everything is modelled by us (`buddha.py` and `sculptures.py` the figures, `temple.mjs` the halls, `fort.mjs`, `boats.mjs`, `town.mjs`, `afar.mjs`, `people.py` 20 people, `life.mjs` who is where, `music.py`, `voices.py`). No photograph or scan is in the model. Our Buddha is our own and copies no real image; the small ones too.
+- Thai law (the Act of 1961 as amended in 1992) speaks of copies of listed antiquities. We read it as not touching a free rebuild with our own sculptures. That is our reading, not legal advice, and we have not asked the Fine Arts Department.
+- Respect: nobody stands on or above a Buddha, and the tears of 1767 are told as what people said. The siege is told without villains, and the last word at 1767 belongs to the people who were led away and to the village in Myanmar where their families still keep the memory.
+- Guesses: which way the hall faced in 1685, the hall itself before 1767, the scaffold of 1324, how the temple looked in 1767, where the market lay, the colours of the boats, every face and every house.
+- The murmur is made of Siamese-like syllables without sense, spoken by Chinese voices of a free model, because no free Siamese voice was found. No speaker of Thai has heard it, nor the Thai names in the guide. The music is ours and follows no Siamese piece.
+- To check: no specialist has read the texts, nobody has listened to the whole guide, and no real phone was used.
