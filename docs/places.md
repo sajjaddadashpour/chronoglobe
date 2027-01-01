@@ -708,6 +708,17 @@ shell of rock, such as the cave, is hidden under single beds.
 - Peace has the last word: the saying on deeds of loving kindness, Yavneh, the new village at Shuafat, a lamp and bread.
 - People: `ashes_people.py`. `wrap` hangs a mantle or cloak round a dressed figure, over the head if wanted, and lets it fall in the cloth solver. The faces of the garment below must look outward, or the mantle falls through it. `helmet`, `arms_of` and `shoes` fit a helmet, a soldier's belt and sandals to any figure. Merge small rods into one part: each part is baked by itself.
 
+## One Hill, the eleventh age: Aelia Capitolina, a spring morning about 150 CE
+
+- `aelia.mjs` builds the ruined platform of `ashes.mjs` with `wear.k = .42` (eighty years of carrying stone away) and round it the Roman town. The street runs on a slant: `on(s, v)` gives the spot `s` metres along it and `v` across, `where` the way back, `level` its height.
+- Found: the eastern arch and a tower of the northern gate, some fifty metres of the broad street with its slanting slabs and its shops cut in the rock, arches of the causeway, the small theatre under Wilson's Arch, the stone that Claudia Ionice set for the centurion Fatalis, the base with the name of Antoninus Pius. Ours: the rest of the street's course, most houses, every roof, how far the work had come.
+- Argued and kept as `readings`: two statues on the hill, or a temple of Jupiter (one line of Cassius Dio); where the Tenth Legion camped. Said by the guide: how strict the ban on Jews was, and for how long.
+- Not shown: Akiva and his three companions, Hadrian at work on the war, anyone dying. The war of 132 to 135 is told in numbers that are Dio's and are said to be argued.
+- Peace: a woman's gratitude, a game scratched in the paving, bread, the promise of old people in the sun, and the Mishnah as a way of building.
+- A strip of slabs (`SLANT`) repeats every five metres; `putX(… pitch)` tilts it along the street. Roofs have boards and rafters below (`RAFTER`): a tile seen from beneath is a red sheet.
+- A wall that stands on a raised floor needs its stones down to the next floor once the raised floor is broken: see `innerwall` in `ashes.mjs`, where stones hung in the air.
+- People: `aelia_people.py`. Bronzes: `emperors.py`.
+
 ## Shushtar: sources and what still needs checking
 
 The water system in three times: the dam-bridge about 268 CE, almost finished; the dividing dam, the castle and the canal about 272; and the gorge of the mills

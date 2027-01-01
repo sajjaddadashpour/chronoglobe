@@ -1381,6 +1381,136 @@
      }
     }
    }
+  },
+  "aelia": {
+   "origin": [
+    -470.0,
+    -270.0,
+    -125.0
+   ],
+   "size": [
+    86,
+    101,
+    19
+   ],
+   "hour": {
+    "step": 8,
+    "sun": [
+     0.62,
+     -0.46,
+     0.6
+    ],
+    "sun_colour": [
+     4.0,
+     3.45,
+     2.75
+    ],
+    "zenith": [
+     0.17,
+     0.33,
+     0.68
+    ],
+    "horizon": [
+     0.78,
+     0.82,
+     0.86
+    ],
+    "ground": [
+     0.2,
+     0.2,
+     0.11
+    ],
+    "view": {
+     "surfaces": true,
+     "steady": true,
+     "nature": {
+      "thick": 3,
+      "growth": [
+       0.08,
+       0.17,
+       0.26
+      ],
+      "green": [
+       0.118,
+       0.158,
+       0.05
+      ],
+      "straw": [
+       0.25,
+       0.215,
+       0.09
+      ],
+      "sedge": [
+       0.09,
+       0.115,
+       0.034
+      ],
+      "gust": 0.7,
+      "pebble": [
+       3,
+       3.2,
+       1.4,
+       0.35
+      ],
+      "soil": [
+       1.0,
+       1.0,
+       1.0,
+       0
+      ],
+      "brook": [
+       0,
+       0.05,
+       0.55,
+       2.2
+      ],
+      "peat": [
+       1.0,
+       0.5,
+       0.62
+      ],
+      "peatdeep": [
+       0.03,
+       0.07,
+       0.06
+      ],
+      "slope": [
+       1.35,
+       0.86,
+       2.0
+      ]
+     },
+     "shadow": {
+      "at": [
+       -400,
+       480
+      ],
+      "r": 120,
+      "follow": true
+     },
+     "air": 1,
+     "exposure": 0.72,
+     "adapt": 1.12,
+     "far": 26000,
+     "ground": {
+      "worn": [
+       0,
+       0,
+       100000,
+       -0.9,
+       0.9
+      ],
+      "fields": [
+       90000,
+       99000
+      ],
+      "wooded": true,
+      "turf": 0.3,
+      "bare": []
+     },
+     "flames": {}
+    }
+   }
   }
  },
  "made_from": {
@@ -1394,7 +1524,8 @@
   "return": "382d1d2ef74cf59ba55baf850af530d0479a2e680d171acca6302d7595d339e4",
   "lights": "514b8640d621ac2f7e9eb6a7a7e6f914ceab40f353f017e91afc29e36e287935",
   "herod": "bef10b1670929de9596fb9f5fd9a502167bff2fecb04e1050e2e36ec1ef6dc9e",
-  "ashes": "1bb73603b4f1b68ab5da684e38ca36885a0a53a1a59a2597506903c874350102"
+  "ashes": "51564c3e984040fea2c37ed662e40d3c079e98515aa16f807290b718cd32bdb8",
+  "aelia": "eaa91f561eb97c4d5bd2d4b0d7365576558360be897f68279363f79386aee0db"
  },
  "fine": {
   "town": "80d86efa1b695b5e3af72d8cd865382048be8a5a925f7bb6c52d689c5c8093c3",
@@ -1406,6 +1537,7 @@
   "return": "382d1d2ef74cf59ba55baf850af530d0479a2e680d171acca6302d7595d339e4",
   "lights": "514b8640d621ac2f7e9eb6a7a7e6f914ceab40f353f017e91afc29e36e287935",
   "herod": "bef10b1670929de9596fb9f5fd9a502167bff2fecb04e1050e2e36ec1ef6dc9e",
-  "ashes": "1bb73603b4f1b68ab5da684e38ca36885a0a53a1a59a2597506903c874350102"
+  "ashes": "51564c3e984040fea2c37ed662e40d3c079e98515aa16f807290b718cd32bdb8",
+  "aelia": "eaa91f561eb97c4d5bd2d4b0d7365576558360be897f68279363f79386aee0db"
  }
 }

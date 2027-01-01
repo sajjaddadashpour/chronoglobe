@@ -55,4 +55,6 @@ export function flowers(S, clear) {
 }
 export const rockFlowers = (S, spots) => { const q = random(9), [mat, m, r, s, p, h, cup] = FLOWERS.cyclamen; for (const [x, y] of spots) S.put('flowers', mat, 'cyclamen', patch(m, r, s, p, h, 700, cup), { x, y, z: ground(x, y), rot: q() * 6.283 }, patch(3, r, s * 1.8, 3, h, 701, 0), 12); };
 // one bush of mastic or young oak, for places where it grows by itself
+// bushes that come up between ruins: mastic, young oak and thorn, each where it is put
+export const scrubs = (S, el, q, x, y, z, s) => { const k = q() < .5 ? 0 : 1, o = { x, y, z, rot: q() * 6.283, s }; if (q() < .6) S.put(el, k ? 'oakleaf' : 'mastic', 'bush' + k, shrub(1500, BUSH[k], .075, 101 + k), o, shrub(80, BUSH[k], .46, 111 + k, true), 26); else S.put(el, 'thorn', 'cushion', crown(200, CUSHION[0], .15, 121, 0, 1), o, crown(10, CUSHION[0], .5, 122, 0, 1), 16); };
 export const shrubs = (S, el) => (x, y, s, q, up = 0) => { const k = q() < .5 ? 0 : 1; S.put(el, k ? 'oakleaf' : 'mastic', 'bush' + k, shrub(1500, BUSH[k], .075, 101 + k), { x, y, z: ground(x, y) - .06 + up, rot: q() * 6.283, s }, shrub(80, BUSH[k], .46, 111 + k, true), 30); if (s > .9 && !up) S.post(x, y, .45 * s, ground(x, y) - 1, ground(x, y) + 1.2); };

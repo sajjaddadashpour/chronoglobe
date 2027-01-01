@@ -28,13 +28,15 @@ const GONE = /^(run|cap$|merlon|spike|lattice|pierwin|leaf|jamb|frame|glass|half
 const houseLeft = (x, y) => { // the outer and inner walls stand as stumps, one corner and one side of the porch higher; between them lies what fell
   const e = Math.min(x - HOUSE.west, HOUSE.front - x, (x > HOUSE.body ? HOUSE.wide : HOUSE.side) - Math.abs(y)), w = e < 3.4 || Math.abs(Math.abs(y) - 9.6) < 1.7 || Math.abs(x - 1) < 1.6, n = noise(x / 7.5, y / 7.5, 70), f = noise(x / 2.2, y / 2.2, 71);
   let h = w ? 3.2 + 4.6 * n + 1.5 * f : .9 + .9 * n; if (x < -2 && y > 4) h += 9.5 * ease(-2, -11, x) * ease(4, 13, y) + 2 * f; if (x > HOUSE.body && y > 6) h += 13 * ease(6, 13, y) * ease(27, 17, y) + 3 * f; return Z.priests + clamp(h, .5, 26) * ease(2.2, 13, Math.hypot(x - EYE[0], y - EYE[1])) + .12; };
-const wild = (x, y, k, lo, hi, a = 9) => lo + (hi - lo) * clamp(.42 + .72 * noise(x / a, y / a, k) + .30 * noise(x / 2.6, y / 2.6, k + 1), 0, 1) ** 1.5;
+export const wear = { k: 1 }; // how much of it is still there: eighty years later most of the stone has been carried off
+const wild = (x, y, k, lo, hi, a = 9) => lo + (hi - lo) * wear.k * clamp(.42 + .72 * noise(x / a, y / a, k) + .30 * noise(x / 2.6, y / 2.6, k + 1), 0, 1) ** 1.5;
 const left = (el, x, y) => {
   if (el === 'herod-temple' || el === 'golden-vine') return houseLeft(x, y);
   if (el === 'porticoes' || el === 'royal-stoa') return Z.court + wild(x, y, 72, .3, 13.4, 14) * (Math.hypot(x - POST[0], y - POST[1]) < 27 ? .25 : 1);
   if (el === 'antonia') return 3.4 + wild(x, y, 73, 0, 6); if (el === 'robinson-arch') return ground(x, y) + (x > -126 && x < -121 ? wild(x, y, 74, 1.5, 7) : .5);
   if (el === 'herod-city') return TOWERS.some(([a, b, w]) => Math.abs(x - a) < w && Math.abs(y - b) < w) ? 999 : ground(x, y) + wild(x, y, 75, .6, 5);
   if (el === 'great-altar') return Z.priests; if (el === 'inner-courts' || el === 'corban-chests') return (Math.abs(y) < IN.y + .2 && x < IN.x1 ? Z.priests : Z.hel) + wild(x, y, 76, .5, x > WOMEN.x1 - 3 ? 15 : 9.5, 11) * ease(3, 11, Math.hypot(x - EYE[0], y - EYE[1])); return 999; };
+export const stone = (S, el, x, y, z, rot, w, d, h, k) => near(S, el, x, y, z, rot, w, d, h, k);
 const near = (S, el, x, y, z, rot, w, d, h, k) => S.put(el, ['whitestone', 'ashlarpale', 'ashlarwarm', 'scorched'][k % 4], 'broken' + k % 5, STONE(k % 5, true), { x, y, z: z + h / 2, rot, s: [w, d, h] }, STONE(k % 5, false), 28);
 
 const STONE = (k, f) => CHIPPED(k, f ? 7 : 1);
@@ -59,7 +61,7 @@ export function ruin(S) {
       if (el === 'robinson-arch' && kind === 'voussoir') { if (x > -108.2 && at.z < -9) out(); return; }
       if (el === 'herod-street') { if (kind === 'shop') { shell(t, x, y, at.z); return; } if (kind === 'shopdark') return; if (x > DRAIN.x0 - 2.6 && x < DRAIN.x1 + 2.6 && y > DRAIN.y0 - 2.2 && y < DRAIN.y1 + 2.2 || (y > HEAP.y0 && y < HEAP.y1 && noise(x / 3, y / 3, 80) > .3)) return; out(); return; }
       if (kind === 'citywall' || kind === 'citytower') { if (x < -470) out(); else if (noise(x / 20, y / 20, 81) > -.1) out({ ...at, z: at.z - 7.2 }); return; }
-      if (el === 'herod-temple') return; if (kind === 'innerwall') { stack(t, el2(el), x, y, at.z, at.rot, 5 * s[0], s[2], L); return; }
+      if (el === 'herod-temple') return; if (kind === 'innerwall') { const down = Math.max(0, Math.ceil(at.z - Z.hel - .05)); stack(t, el2(el), x, y, at.z - down, at.rot, 5 * s[0], s[2] + down, L); return; } // from the terrace up: where the floor behind the wall is gone, its stones hung in the air
       if (kind.startsWith('gatehouse')) { for (const [a, b] of [[-8.4, -5.2], [5.2, 8.4]]) { const c = Math.cos(at.rot || 0), q = Math.sin(at.rot || 0), u = (a + b) / 2, X = x + u * c, Y = y + u * q, tall = Math.min(20, left(el, X, Y) - at.z + 1.5); const turned = Math.abs(c) < .5; crumble(el, t.mesh(el2(el), 'whitestone')).box(X - (turned ? 2.4 : 1.6), X + (turned ? 2.4 : 1.6), Y - (turned ? 1.6 : 2.4), Y + (turned ? 1.6 : 2.4), at.z - 6, at.z + tall); } return; }
       if (kind === 'colshaft') { const h = Math.min(s[2], L - at.z); if (h > .5) t.put(el2(el), mat, kind, make, { ...at, s: [s[0], s[1], +h.toFixed(2)] }, far, nr); return; } if (kind === 'corinth') { if (at.z + s[2] * 2 < L) out(); return; }
       if (at.z + .55 * (/^(laid|houseblock|plate)/.test(kind) ? s[2] : 0) > L) return; out(); };

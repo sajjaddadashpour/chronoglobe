@@ -9,7 +9,7 @@ export let RING = FIRSTRING;
 export const inCity = phase => phase === 'city' || phase === 'fallen';
 export const isReturn = phase => phase === 'return' || phase === 'lights'; // 407 and 164 BCE: the small town lies on the old ridge again, the great city round it is in ruins
 export { CITYRING };
-export const isHerod = phase => phase === 'herod' || phase === 'ashes'; // about 30 CE, and the same city after the fire of 70
+export const isHerod = phase => phase === 'herod' || phase === 'ashes' || phase === 'aelia'; // (and 150, when Rome built anew beside it) about 30 CE, and the same city after the fire of 70
 export const setRing = phase => { RING = inCity(phase) || isHerod(phase) ? CITYRING : FIRSTRING; CLOSED = [...RING, RING[0]]; };
 export const GATE = { x: 9.5, y: -503, wide: 2.6 }; // in the eastern wall, a few steps north of the way down to the spring
 export const POOL = { x0: 13, x1: 29, y0: -532.2, y1: -522.2, floor: -102.6, water: -101.25 }; // cut into the rock south of the passage

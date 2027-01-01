@@ -113,6 +113,18 @@ class OneHill(unittest.TestCase):
             self.assertIn(name, hidden)
         self.assertLessEqual({w[0] for c in p['crews'] if c['name'] == 'ashes' for w in c['who']}, {'spearman', 'cloaked', 'digger', 'elder', 'younger', 'mother', 'girl', 'grandmother'})
 
+    def test_aelia_keeps_its_quarrel_open(self):
+        """A temple on the hill or only statues can be switched, the war is not hidden, the ban is said to be argued, and the town has people who live in peace."""
+        p = rules.load(SLUG)
+        e = {x['id']: x for x in p['elements']}
+        self.assertEqual({r['id'] for r in e['hill-marks']['readings']}, {'statues', 'temple'})
+        self.assertEqual(len(e['tenth-camp']['readings']), 2)
+        text = [s['text'] for s in p['path']['aelia']]
+        for i, words in ((1, 'may rest quietly'), (4, 'We do not know'), (5, 'one of the great quarrels about this hill'), (5, 'Not one agreed stone of it was ever found'), (6, 'old men and old women would sit again'), (6, 'Rome killed him, for teaching'), (7, 'How strictly that was kept, and for how long, is argued'), (7, 'That is also a way of building')):
+            self.assertIn(words, text[i])
+        self.assertTrue(any('Akiva' in n['name'] for n in p['not_shown']))
+        self.assertLessEqual({w[0] for c in p['crews'] if c['name'] == 'aelia' for w in c['who']}, {'ionice', 'player', 'watcher', 'baker', 'mother', 'boy', 'mason', 'veteran'})
+
     def test_the_stone_of_the_trumpets_and_the_weight_are_written_as_they_were_found(self):
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools', 'places', SLUG, 'ashes.mjs'), encoding='utf-8') as fh:
             text = fh.read()
@@ -127,7 +139,7 @@ class OneHill(unittest.TestCase):
 
     def test_every_age_since_the_temple_stands_once_on_the_same_spot(self):
         p = rules.load(SLUG)
-        for i in ('temple', 'city', 'fallen', 'return', 'lights', 'herod', 'ashes'):
+        for i in ('temple', 'city', 'fallen', 'return', 'lights', 'herod', 'ashes', 'aelia'):
             self.assertIn([11, -19.5], [s['at'] for s in p['path'][i]], i)
         for a, b in zip(p['phases'][-3:], p['phases'][-2:]):
             self.assertEqual(a['to'] + 1, b['from'])

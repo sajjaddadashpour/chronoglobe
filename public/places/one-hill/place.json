@@ -5,7 +5,7 @@
  "slug": "one-hill",
  "name": "One Hill",
  "site": "Jerusalem",
- "summary": "The hill of Jerusalem from the beginning. First the bare hill, about 7000 BCE. Then the first town by the spring, about 1780 BCE. Then the town of about 1350 BCE, whose ruler wrote to Pharaoh. Then the time of David, about 1000 BCE. Then the first Temple, told as about 950 BCE. Then the last city before Babylon, about 600 BCE, and the same streets after the fire, 586 BCE. Then the return and the second Temple, 407 BCE. Then the feast of lights, 164 BCE. Then Herod’s Temple in the time of Jesus, about 30 CE. Then the fire of the year 70, and what was carried away from it.",
+ "summary": "The hill of Jerusalem from the beginning. First the bare hill, about 7000 BCE. Then the first town by the spring, about 1780 BCE. Then the town of about 1350 BCE, whose ruler wrote to Pharaoh. Then the time of David, about 1000 BCE. Then the first Temple, told as about 950 BCE. Then the last city before Babylon, about 600 BCE, and the same streets after the fire, 586 BCE. Then the return and the second Temple, 407 BCE. Then the feast of lights, 164 BCE. Then Herod’s Temple in the time of Jesus, about 30 CE. Then the fire of the year 70, and what was carried away from it. Then the Roman town of Aelia, on a quiet morning after another war.",
  "reviewed": "2026-12-30",
  "frame": {
   "_doc": "Zero is the top of the rock, 743.7 m above the sea.",
@@ -454,7 +454,7 @@
    "id": "ashes",
    "name": "After Rome’s fire",
    "from": 70,
-   "to": null,
+   "to": 129,
    "year": 70,
    "date": "70 CE, an afternoon in late autumn",
    "text": "Some weeks after Rome burned the Temple and the city. We tell of the siege and of the dead, and show no one dying.",
@@ -508,6 +508,65 @@
    ],
    "picture": "ages/ashes.webp",
    "invite": "an autumn after the second fire"
+  },
+  {
+   "id": "aelia",
+   "name": "Aelia, a Roman town",
+   "from": 130,
+   "to": null,
+   "year": 150,
+   "date": "About 150 CE, a morning in spring",
+   "text": "The emperor Hadrian founded a Roman town beside the ruined hill and gave it a new name. We come some years after the war that followed.",
+   "start": {
+    "at": [
+     -403.5,
+     536
+    ],
+    "look": [
+     -407,
+     478,
+     20
+    ],
+    "above": {
+     "from": [
+      20,
+      -360,
+      150
+     ],
+     "look": [
+      -60,
+      -20,
+      0
+     ],
+     "r": 340,
+     "secs": 20,
+     "by": [
+      [
+       -170,
+       -250,
+       120
+      ],
+      [
+       -330,
+       60,
+       85
+      ],
+      [
+       -400,
+       420,
+       60
+      ]
+     ]
+    }
+   },
+   "sources": [
+    "dio-69",
+    "legion-camp-src",
+    "aelia-review",
+    "wilson-theatre"
+   ],
+   "picture": "ages/aelia.webp",
+   "invite": "a Roman town with a new name"
   }
  ],
  "evidence_kinds": {
@@ -567,7 +626,8 @@
     "return": "standing",
     "lights": "standing",
     "herod": "standing",
-    "ashes": "standing"
+    "ashes": "standing",
+    "aelia": "standing"
    },
    "dates": "reconstructed"
   },
@@ -607,7 +667,8 @@
     "return": "standing",
     "lights": "standing",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    },
    "dates": "reconstructed"
   },
@@ -642,7 +703,8 @@
     "return": "standing",
     "lights": "standing",
     "herod": "standing",
-    "ashes": "standing"
+    "ashes": "standing",
+    "aelia": "standing"
    },
    "why": "Beds of this limestone are certain. Which ones stood bare is not known."
   },
@@ -683,7 +745,8 @@
     "return": "standing",
     "lights": "standing",
     "herod": "standing",
-    "ashes": "standing"
+    "ashes": "standing",
+    "aelia": "standing"
    },
    "dates": "reconstructed"
   },
@@ -722,7 +785,8 @@
     "return": "standing",
     "lights": "standing",
     "herod": "standing",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "standing"
    },
    "readings": [
     {
@@ -771,7 +835,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    },
    "why": "The tree is well attested 5 kilometres away. On this hill nobody has found it."
   },
@@ -802,7 +867,8 @@
     "return": "standing",
     "lights": "standing",
     "herod": "standing",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "standing"
    },
    "why": "It follows the plants of today."
   },
@@ -837,7 +903,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    },
    "why": "It follows the plants of today."
   },
@@ -872,7 +939,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -902,7 +970,8 @@
     "return": "standing",
     "lights": "standing",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    },
    "why": "Every village of this age kept animals. These are ours."
   },
@@ -938,7 +1007,8 @@
     "return": "standing",
     "lights": "standing",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    },
    "why": "No picture of a person from this town is known. The clothes follow a painting in Egypt."
   },
@@ -970,7 +1040,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    },
    "why": "The town is well attested. The smoke of this morning is ours."
   },
@@ -1012,7 +1083,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    },
    "readings": [
     {
@@ -1071,7 +1143,8 @@
     "return": "standing",
     "lights": "standing",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    },
    "readings": [
     {
@@ -1126,7 +1199,8 @@
     "return": "standing",
     "lights": "standing",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    },
    "dates": "reconstructed"
   },
@@ -1157,7 +1231,8 @@
     "return": "standing",
     "lights": "standing",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    },
    "why": "On a slope this steep there must have been terraces and steps. Where they ran is not known."
   },
@@ -1193,7 +1268,8 @@
     "return": "standing",
     "lights": "standing",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    },
    "why": "Only pieces of walls and floors are left in this town. The houses follow the village in the next valley."
   },
@@ -1224,7 +1300,8 @@
     "return": "standing",
     "lights": "standing",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    },
    "why": "The kinds of things are known from villages of this age. Which house had what is not known."
   },
@@ -1259,7 +1336,8 @@
     "return": "standing",
     "lights": "standing",
     "herod": "standing",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "standing"
    },
    "why": "People here lived from their fields. Where they lay is not known."
   },
@@ -1300,7 +1378,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -1330,7 +1409,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -1370,7 +1450,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -1407,7 +1488,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    },
    "readings": [
     {
@@ -1481,7 +1563,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -1522,7 +1605,8 @@
     "return": "standing",
     "lights": "standing",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    },
    "dates": "reconstructed"
   },
@@ -1554,7 +1638,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -1594,7 +1679,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -1685,7 +1771,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -1724,7 +1811,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -1762,7 +1850,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -1795,7 +1884,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -1827,7 +1917,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -1862,7 +1953,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -1898,7 +1990,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -1935,7 +2028,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -1967,7 +2061,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -2000,7 +2095,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -2031,7 +2127,8 @@
     "return": "ruin",
     "lights": "ruin",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -2066,7 +2163,8 @@
     "return": "standing",
     "lights": "standing",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -2112,7 +2210,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -2153,7 +2252,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -2198,7 +2298,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -2235,7 +2336,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -2266,7 +2368,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -2305,7 +2408,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -2341,7 +2445,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -2383,7 +2488,8 @@
     "return": "standing",
     "lights": "standing",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -2417,7 +2523,8 @@
     "return": "standing",
     "lights": "standing",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -2448,7 +2555,8 @@
     "return": "standing",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -2487,7 +2595,8 @@
     "return": "standing",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -2518,7 +2627,8 @@
     "return": "ruin",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -2554,7 +2664,8 @@
     "return": "ruin",
     "lights": "ruin",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -2614,7 +2725,8 @@
     "return": "standing",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -2650,7 +2762,8 @@
     "return": "standing",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -2687,7 +2800,8 @@
     "return": "absent",
     "lights": "standing",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -2720,7 +2834,8 @@
     "return": "absent",
     "lights": "standing",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -2757,7 +2872,8 @@
     "return": "absent",
     "lights": "standing",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -2789,7 +2905,8 @@
     "return": "absent",
     "lights": "standing",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -2821,7 +2938,8 @@
     "return": "absent",
     "lights": "standing",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -2852,7 +2970,8 @@
     "return": "absent",
     "lights": "ruin",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -2890,7 +3009,8 @@
     "return": "absent",
     "lights": "ruin",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -2927,7 +3047,8 @@
     "return": "absent",
     "lights": "standing",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -2991,7 +3112,8 @@
     "return": "absent",
     "lights": "standing",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -3029,7 +3151,8 @@
     "return": "absent",
     "lights": "standing",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -3060,7 +3183,8 @@
     "return": "absent",
     "lights": "standing",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -3091,7 +3215,8 @@
     "return": "absent",
     "lights": "standing",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -3122,7 +3247,8 @@
     "return": "absent",
     "lights": "standing",
     "herod": "absent",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -3163,7 +3289,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "standing",
-    "ashes": "ruin"
+    "ashes": "ruin",
+    "aelia": "ruin"
    }
   },
   {
@@ -3196,7 +3323,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "standing",
-    "ashes": "ruin"
+    "ashes": "ruin",
+    "aelia": "ruin"
    }
   },
   {
@@ -3233,7 +3361,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "standing",
-    "ashes": "standing"
+    "ashes": "standing",
+    "aelia": "standing"
    }
   },
   {
@@ -3266,7 +3395,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "standing",
-    "ashes": "standing"
+    "ashes": "standing",
+    "aelia": "standing"
    }
   },
   {
@@ -3298,7 +3428,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "standing",
-    "ashes": "standing"
+    "ashes": "standing",
+    "aelia": "standing"
    }
   },
   {
@@ -3330,7 +3461,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "standing",
-    "ashes": "standing"
+    "ashes": "standing",
+    "aelia": "standing"
    }
   },
   {
@@ -3366,7 +3498,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "standing",
-    "ashes": "ruin"
+    "ashes": "ruin",
+    "aelia": "ruin"
    }
   },
   {
@@ -3404,7 +3537,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "standing",
-    "ashes": "ruin"
+    "ashes": "ruin",
+    "aelia": "ruin"
    }
   },
   {
@@ -3435,7 +3569,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "standing",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3468,7 +3603,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "standing",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3501,7 +3637,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "standing",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3535,7 +3672,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "standing",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3568,7 +3706,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "standing",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -3606,7 +3745,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "standing",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -3642,7 +3782,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "standing",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3679,7 +3820,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "standing",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3716,7 +3858,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "standing",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3778,7 +3921,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "standing",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -3813,7 +3957,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "standing",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3845,7 +3990,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "standing",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3878,7 +4024,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "standing",
-    "ashes": "standing"
+    "ashes": "standing",
+    "aelia": "standing"
    }
   },
   {
@@ -3915,7 +4062,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "standing",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3948,7 +4096,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "standing",
-    "ashes": "ruin"
+    "ashes": "ruin",
+    "aelia": "absent"
    }
   },
   {
@@ -3983,7 +4132,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "standing",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -4014,7 +4164,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "standing",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -4045,7 +4196,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "standing",
-    "ashes": "absent"
+    "ashes": "absent",
+    "aelia": "absent"
    }
   },
   {
@@ -4078,7 +4230,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "ruin"
+    "ashes": "ruin",
+    "aelia": "ruin"
    }
   },
   {
@@ -4110,7 +4263,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "ruin"
+    "ashes": "ruin",
+    "aelia": "ruin"
    }
   },
   {
@@ -4142,7 +4296,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "ruin"
+    "ashes": "ruin",
+    "aelia": "ruin"
    }
   },
   {
@@ -4193,7 +4348,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "ruin"
+    "ashes": "ruin",
+    "aelia": "absent"
    }
   },
   {
@@ -4230,7 +4386,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "standing"
+    "ashes": "standing",
+    "aelia": "absent"
    }
   },
   {
@@ -4264,7 +4421,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "ruin"
+    "ashes": "ruin",
+    "aelia": "absent"
    }
   },
   {
@@ -4295,7 +4453,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "standing"
+    "ashes": "standing",
+    "aelia": "absent"
    }
   },
   {
@@ -4331,7 +4490,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "standing"
+    "ashes": "standing",
+    "aelia": "absent"
    }
   },
   {
@@ -4385,7 +4545,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "standing"
+    "ashes": "standing",
+    "aelia": "standing"
    }
   },
   {
@@ -4421,7 +4582,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "standing"
+    "ashes": "standing",
+    "aelia": "absent"
    }
   },
   {
@@ -4452,7 +4614,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "standing"
+    "ashes": "standing",
+    "aelia": "absent"
    }
   },
   {
@@ -4489,7 +4652,8 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "ruin"
+    "ashes": "ruin",
+    "aelia": "ruin"
    }
   },
   {
@@ -4525,7 +4689,582 @@
     "return": "absent",
     "lights": "absent",
     "herod": "absent",
-    "ashes": "standing"
+    "ashes": "standing",
+    "aelia": "absent"
+   }
+  },
+  {
+   "id": "north-gate",
+   "building": "land",
+   "name": "The gate of the north",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "Three arches between two towers, with columns on high bases.",
+   "assumed": [
+    "The middle and the western arch, the upper storey and the columns follow the eastern arch and gates of the same kind elsewhere.",
+    "The first line of letters: only the end of the text was found."
+   ],
+   "sources": [
+    {
+     "id": "hadrian-walk",
+     "says": "The eastern arch and its tower stand under today’s Damascus Gate; the broken line of letters names the council of Aelia Capitolina."
+    },
+    {
+     "id": "aelia-review",
+     "says": "No town walls belonged to it yet."
+    }
+   ],
+   "why": "You can walk through the eastern arch today.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "standing"
+   }
+  },
+  {
+   "id": "gate-square",
+   "building": "land",
+   "name": "The square inside the gate",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A paved square with rows of columns, and one tall column in the middle.",
+   "assumed": [
+    "The oval form and the column are read from a mosaic map of the sixth century. What stood on top of the column is not known, so we leave it bare.",
+    "The exact game that was scratched here."
+   ],
+   "sources": [
+    {
+     "id": "hadrian-walk",
+     "says": "The paving, with lines of a game cut into it."
+    }
+   ],
+   "why": "Part of the paving was dug out; the rest is under houses.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "standing"
+   }
+  },
+  {
+   "id": "east-cardo",
+   "building": "land",
+   "name": "The broad street in the valley",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "A road eight metres wide with walks and rows of columns, twenty-four metres in all, shops cut into the rock on the west.",
+   "assumed": [
+    "Found over some fifty metres near the Western Wall. The rest of its way to the gate follows today’s street.",
+    "The height of the columns, the roofs, the eastern shops, and how far the work had come by this year."
+   ],
+   "sources": [
+    {
+     "id": "legion-camp-src",
+     "says": "Roadway, walks and covered ways measured; slabs laid on the slant; the latest coin below is of Hadrian."
+    },
+    {
+     "id": "aelia-review",
+     "says": "Others date the street some decades later, or the south of it to the third century."
+    }
+   ],
+   "why": "The stones of this street lie open beside the Western Wall square.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "standing"
+   }
+  },
+  {
+   "id": "great-causeway",
+   "building": "land",
+   "name": "The causeway on arches",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "A road on arches from the town to the hill, with two lanes below it.",
+   "assumed": [
+    "The stair at its western end and the parapet.",
+    "The number of arches we draw."
+   ],
+   "sources": [
+    {
+     "id": "legion-camp-src",
+     "says": "A northern row of arches built soon after 70, a southern one under Hadrian or later."
+    },
+    {
+     "id": "wilson-theatre",
+     "says": "Wilson’s Arch: the last arch against the wall of the hill."
+    }
+   ],
+   "why": "The arches still carry a street.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "standing"
+   }
+  },
+  {
+   "id": "propylaeum",
+   "building": "land",
+   "name": "The gate to the lanes",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "Columns and an arch on the east side of the broad street.",
+   "assumed": [
+    "Its form above the ground."
+   ],
+   "sources": [
+    {
+     "id": "legion-camp-src",
+     "says": "A gate building between two lanes that lead east to the hill."
+    }
+   ],
+   "why": "Only the lowest part was found.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "standing"
+   }
+  },
+  {
+   "id": "small-theatre",
+   "building": "land",
+   "name": "The theatre nobody finished",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "Curved rows of seats under the great arch. One stair is cut, the next one is only marked.",
+   "assumed": [
+    "Where the lines stop and which blocks are missing. That the stage wall was hardly begun.",
+    "Tools and chips."
+   ],
+   "sources": [
+    {
+     "id": "wilson-theatre",
+     "says": "Mortar and earth under the seats date it to about the time of Hadrian; it was never finished."
+    }
+   ],
+   "why": "Dug out from 2015 on, eight metres under the ground. It can be visited.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "standing"
+   }
+  },
+  {
+   "id": "hill-marks",
+   "building": "land",
+   "name": "What Rome set on the hill",
+   "evidence": "disagree",
+   "label": "debated",
+   "what": "Two bronze emperors on high bases, or a temple of Jupiter.",
+   "assumed": [
+    "Which opinion is right.",
+    "The look of both: size, place and direction.",
+    "On the first opinion: that the base with the name of Antoninus stood here, and that he stood beside a rider."
+   ],
+   "sources": [
+    {
+     "id": "dio-69",
+     "says": "On the place of the temple of the god he raised a new temple to Jupiter."
+    },
+    {
+     "id": "murphy-capitol",
+     "says": "Only statues were seen here by travellers."
+    },
+    {
+     "id": "almagor-2019",
+     "says": "Doubts about the line in Dio."
+    },
+    {
+     "id": "hadrian-walk",
+     "says": "The base with the name of Antoninus Pius."
+    }
+   ],
+   "why": "No stone of such a temple is agreed on. The base of a statue is real: it is built into the southern wall, upside down.",
+   "readings": [
+    {
+     "id": "statues",
+     "name": "Two statues among the ruins",
+     "says": "A traveller from Bordeaux saw two statues of Hadrian here in 333, and no temple. Jerome speaks of a rider. Jerome Murphy-O’Connor and Eran Almagor think that no temple was built on the hill.",
+     "sources": [
+      "murphy-capitol",
+      "almagor-2019"
+     ]
+    },
+    {
+     "id": "temple",
+     "name": "A temple of Jupiter",
+     "says": "Cassius Dio, in the short version that has come down to us, says that Hadrian raised a temple to Jupiter on the place of the temple of the god. Many scholars have followed him. Nothing of it was found.",
+     "sources": [
+      "dio-69",
+      "aelia-review"
+     ]
+    }
+   ],
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "standing"
+   }
+  },
+  {
+   "id": "hill-floor",
+   "building": "land",
+   "name": "A swept floor",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Old paving, cleared round the statues, and stones stacked to be carried off.",
+   "assumed": [
+    "All of it."
+   ],
+   "sources": [
+    {
+     "id": "murphy-capitol",
+     "says": "Statues stood here, so people came here."
+    }
+   ],
+   "why": "The top of the hill has never been dug.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "standing"
+   }
+  },
+  {
+   "id": "ruin-green",
+   "building": "land",
+   "name": "What grows in the ruins",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Bushes and thorns in the courts of the old Temple.",
+   "assumed": [
+    "Every bush."
+   ],
+   "sources": [
+    {
+     "id": "makkot-24",
+     "says": "A fox came out of the place of the Holy of Holies."
+    }
+   ],
+   "why": "Eighty years without a gardener.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "standing"
+   }
+  },
+  {
+   "id": "colony-town",
+   "building": "land",
+   "name": "The houses of the town",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Scattered houses with tiled roofs, gardens and olive trees between them.",
+   "assumed": [
+    "Nearly every house. Few houses of this time were found."
+   ],
+   "sources": [
+    {
+     "id": "aelia-review",
+     "says": "No more people than in a large village, by one count."
+    }
+   ],
+   "why": "The town was smaller than its streets.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "standing"
+   }
+  },
+  {
+   "id": "venus-temple",
+   "building": "land",
+   "name": "The temple in the west",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A temple in a walled yard, beside the market square.",
+   "assumed": [
+    "Its look and size. Only walls of its yard and foundations were found.",
+    "Whose it was: Venus, say Christian writers; Jupiter, think some scholars."
+   ],
+   "sources": [
+    {
+     "id": "murphy-capitol",
+     "says": "A great temple stood where the church of the Holy Sepulchre stands now."
+    },
+    {
+     "id": "hadrian-walk",
+     "says": "Remains of the yard."
+    }
+   ],
+   "why": "Christians will tell that it was built over the tomb of Jesus.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "standing"
+   }
+  },
+  {
+   "id": "east-arch",
+   "building": "land",
+   "name": "The arch in the east",
+   "evidence": "survives",
+   "label": "debated",
+   "what": "Three arches over the road to the east.",
+   "assumed": [
+    "Its upper part."
+   ],
+   "sources": [
+    {
+     "id": "hadrian-walk",
+     "says": "The middle arch still spans a street, and a small one stands in a church."
+    }
+   ],
+   "why": "Later called Ecce Homo, after words of Pilate. It is a hundred years younger than Pilate.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "standing"
+   }
+  },
+  {
+   "id": "tenth-camp",
+   "building": "land",
+   "name": "The camp of the Tenth Legion",
+   "evidence": "disagree",
+   "label": "debated",
+   "what": "Rows of long low houses on the south-western hill, under the old towers.",
+   "assumed": [
+    "Every house, and that the camp lay just there. Seen only from afar."
+   ],
+   "sources": [
+    {
+     "id": "legion-camp-src",
+     "says": "The south-western hill, twenty to twenty-five hectares."
+    },
+    {
+     "id": "legion-corner",
+     "says": "A corner of the camp may have been found."
+    }
+   ],
+   "why": "The legion stayed for more than two hundred years. Its camp is still looked for.",
+   "readings": [
+    {
+     "id": "camp-southwest",
+     "name": "On the south-western hill",
+     "says": "Most scholars, among them Shlomit Weksler-Bdolah. We show this.",
+     "sources": [
+      "legion-camp-src"
+     ]
+    },
+    {
+     "id": "camp-elsewhere",
+     "name": "Elsewhere",
+     "says": "On the platform itself, or smaller and spread out. On this reading the hill under the towers is empty.",
+     "sources": [
+      "legion-corner",
+      "aelia-review"
+     ]
+    }
+   ],
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "standing"
+   }
+  },
+  {
+   "id": "ionice-stone",
+   "building": "land",
+   "name": "The stone that Ionice set",
+   "evidence": "excavated",
+   "label": "debated",
+   "what": "A gravestone with a centurion’s name, his years, and the name of the woman who set it.",
+   "assumed": [
+    "The form of the stone, where it stood, and the small things before it.",
+    "The text is shortened: the real one names every legion he served in, and ends with a wish that his bones may rest quietly."
+   ],
+   "sources": [
+    {
+     "id": "iip-fatalis",
+     "says": "The names, 42 years of life, 23 of service, the words for what he had earned."
+    }
+   ],
+   "why": "The stone was found in Jerusalem. Graves lay along the roads outside Roman towns.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "standing"
+   }
+  },
+  {
+   "id": "aelia-people",
+   "building": "land",
+   "name": "People of Aelia",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A woman at a grave, soldiers at a game, a baker, a mother and her boy, a mason.",
+   "assumed": [
+    "That these people stood here.",
+    "Every face, body and pose. Ionice’s face too is ours."
+   ],
+   "sources": [
+    {
+     "id": "legion-camp-src",
+     "says": "Bread stamps of a baker of the legion, lamps, cups, a dump of kitchen waste."
+    },
+    {
+     "id": "iip-fatalis",
+     "says": "Claudia Ionice."
+    }
+   ],
+   "why": "Names and things are known. The people are ours.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "standing"
    }
   }
  ],
@@ -4732,6 +5471,20 @@
    "sources": [
     "avot-natan"
    ]
+  },
+  {
+   "name": "The dead of the war of 132 to 136",
+   "why": "Cassius Dio gives terrible numbers that no one can check. We tell of the war and show none of it.",
+   "sources": [
+    "dio-69"
+   ]
+  },
+  {
+   "name": "Rabbi Akiva and his friends",
+   "why": "Jews honour them as teachers. We tell the story as the Talmud tells it and show no one as them.",
+   "sources": [
+    "makkot-24"
+   ]
   }
  ],
  "marks": [],
@@ -4817,7 +5570,15 @@
   "legion-camp",
   "survivors",
   "ashes-people",
-  "ashes-soldiers"
+  "ashes-soldiers",
+  "gate-square",
+  "hill-marks",
+  "hill-floor",
+  "ruin-green",
+  "colony-town",
+  "venus-temple",
+  "tenth-camp",
+  "aelia-people"
  ],
  "finds": [],
  "music": [],
@@ -5038,7 +5799,8 @@
   "return": [],
   "lights": [],
   "herod": [],
-  "ashes": []
+  "ashes": [],
+  "aelia": []
  },
  "path": {
   "hill": [
@@ -9784,6 +10546,497 @@
      }
     ]
    }
+  ],
+  "aelia": [
+   {
+    "title": "A new name",
+    "at": [
+     -404.5,
+     519
+    ],
+    "look": [
+     -407,
+     478,
+     20.5
+    ],
+    "via": [],
+    "elements": [
+     "north-gate",
+     "ionice-stone"
+    ],
+    "text": "Jerusalem, about the year one hundred and fifty, a spring morning. Eighty years after the fire, the city has a new gate and a new name. The emperor Hadrian came here around the year one hundred and thirty, and founded a Roman town beside the ruins. He called it Aelia Capitolina: Aelia for his own family, Capitolina for Jupiter. Then the Jews of this land rose once more, under a man called Simon, and held out for more than three years. A Roman writer, Cassius Dio, counts almost a thousand villages destroyed, and more than half a million killed. Nobody can check his numbers. Rome, he says, lost many men too. Now it is quiet.",
+    "know": "Cassius Dio, book sixty-nine, in a short version made in the eleventh century. He gives 985 villages and 580,000 dead. Whether the town was founded before the war or after it was long argued; most now say before.",
+    "shows": [
+     {
+      "on": "He called it Aelia",
+      "look": [
+       -413.9,
+       481.2,
+       18.9
+      ]
+     }
+    ],
+    "lens": 1.6,
+    "upright": 1.35
+   },
+   {
+    "title": "The stone of Ionice",
+    "at": [
+     -419.4,
+     506.1
+    ],
+    "look": [
+     -421.6,
+     505.5,
+     13.5
+    ],
+    "via": [
+     [
+      -409,
+      514
+     ]
+    ],
+    "elements": [
+     "ionice-stone",
+     "aelia-people"
+    ],
+    "text": "Outside a Roman town, the dead lie along the road, so that people who pass will read their names. Read this one. Tiberius Claudius Fatalis, from the city of Rome, a centurion. He lived forty-two years, twenty-three of them as a soldier, in legion after legion, and at last in the Tenth, here. And who remembered him? Claudia Ionice. She had been his slave. He set her free, and he left her what he had. She had them write: because of what he deserved. At the end stands a wish, that his bones may rest quietly. In a country full of graves without names, one woman saw to it that a name stayed. So now we know hers too.",
+    "know": "The stone was found in Jerusalem, and is dated between 70 and about 140. Our text is shortened, and its place by this road is ours.",
+    "shows": [
+     {
+      "on": "And who remembered him",
+      "look": [
+       -421.5,
+       505.2,
+       13.3
+      ]
+     }
+    ],
+    "lens": 1.0,
+    "upright": 0.82
+   },
+   {
+    "title": "The gate of the north",
+    "at": [
+     -403.2,
+     460.9
+    ],
+    "look": [
+     -405.5,
+     446,
+     19
+    ],
+    "via": [
+     [
+      -409,
+      514
+     ],
+     [
+      -407,
+      492
+     ],
+     [
+      -407,
+      470
+     ]
+    ],
+    "elements": [
+     "north-gate",
+     "gate-square",
+     "aelia-people"
+    ],
+    "text": "Three arches, two towers, and no wall on either side. Aelia had none for a long time. This gate was there to be looked at, and it said: here begins Rome. The eastern arch still stands, below the Damascus Gate of today. Over it you can read the end of a line: by decree of the council of Aelia Capitolina. Inside opens a square with one tall column. It is long gone, but in Arabic, this gate is still called Bab al-Amud, the Gate of the Column. And look down, at the paving. Somebody had time here, and scratched lines into the stone for a game. Soldiers, perhaps, on a long warm morning with nothing to guard. Peace looks like that too: two men at a game, and nobody in a hurry.",
+    "know": "The column is drawn on the Madaba map, a mosaic of the sixth century. The lines of a game are in the paving; which game it was, and who played, we do not know.",
+    "shows": [
+     {
+      "on": "And look down, at",
+      "look": [
+       -404.1,
+       454.7,
+       12.7
+      ]
+     }
+    ],
+    "lens": 1.3,
+    "upright": 1.1
+   },
+   {
+    "title": "The broad street",
+    "at": [
+     -220.6,
+     -59
+    ],
+    "look": [
+     -205,
+     -101,
+     -10
+    ],
+    "via": [
+     [
+      -410.5,
+      455
+     ],
+     [
+      -410.5,
+      441
+     ],
+     [
+      -402,
+      430
+     ],
+     [
+      -388.8,
+      401.8
+     ],
+     [
+      -375.2,
+      364.2
+     ],
+     [
+      -361.7,
+      326.5
+     ],
+     [
+      -348.1,
+      288.9
+     ],
+     [
+      -334.5,
+      251.3
+     ],
+     [
+      -320.9,
+      213.6
+     ],
+     [
+      -307.4,
+      176.0
+     ],
+     [
+      -293.8,
+      138.4
+     ],
+     [
+      -280.2,
+      100.8
+     ],
+     [
+      -266.6,
+      63.1
+     ],
+     [
+      -253.1,
+      25.5
+     ],
+     [
+      -239.5,
+      -12.1
+     ],
+     [
+      -225.9,
+      -49.8
+     ]
+    ],
+    "elements": [
+     "east-cardo",
+     "propylaeum",
+     "great-causeway",
+     "aelia-people"
+    ],
+    "text": "This street was laid in the valley, where the old city had burned. Twenty-four metres wide, with covered walks on both sides, and shops cut into the rock. The slabs lie on a slant, so that the wheels of carts do not catch in the joints. Under the paving, people found the rubbish of the legion. Cups, lamps, bones, most of them of pigs. And stamps for marking bread. One says: from the company of Casperius, the work of Caninus. So we know a baker by name. He got up in the dark, in a strange country, and made bread. Soldiers had wives and children here, and grew old. A new town is a cruel thing when it covers another. And still, in the morning, it smells of bread.",
+    "know": "The stamps and the bones lay in a dump from 70 to about 130, below the street. Most shops, all the wares and the roofs are ours.",
+    "shows": [
+     {
+      "on": "The slabs lie on",
+      "look": [
+       -219,
+       -64,
+       -12.6
+      ]
+     },
+     {
+      "on": "And stamps for marking",
+      "look": [
+       -226.6,
+       -69.6,
+       -11.6
+      ]
+     }
+    ],
+    "lens": 1.4,
+    "upright": 1.2
+   },
+   {
+    "title": "The theatre nobody finished",
+    "at": [
+     -117.6,
+     -90.4
+    ],
+    "look": [
+     -117,
+     -78,
+     -17.3
+    ],
+    "via": [
+     [
+      -213.5,
+      -82
+     ],
+     [
+      -206,
+      -90.5
+     ],
+     [
+      -190,
+      -90.5
+     ],
+     [
+      -150,
+      -90.5
+     ],
+     [
+      -128,
+      -90.5
+     ]
+    ],
+    "elements": [
+     "small-theatre",
+     "great-causeway"
+    ],
+    "text": "Under this great arch somebody began to build a small theatre. Two hundred people could have sat here, for music, or for the town council. Look closely. One stair is cut into the seats. For the next there is only a line, scratched into the stone. And there the work stops. As far as we can tell, no one ever sat here. Was it the war? Did the money run out, when Hadrian died? We do not know. Later the place was filled with earth, and lay there for some seventeen hundred years, below the feet of people who prayed at the wall, and was found in our own time. Of all the things Rome planned in this valley, this may be the most honest: a stage on which nobody ever played a part.",
+    "know": "Found by Joe Uziel, Tehillah Lieberman and Avi Solomon. Samples of the mortar date it to about Hadrian’s time. The stage wall, the stones lying ready and the basket are ours.",
+    "shows": [
+     {
+      "on": "One stair is cut",
+      "look": [
+       -114.9,
+       -77.2,
+       -17.6
+      ]
+     },
+     {
+      "on": "For the next there",
+      "look": [
+       -118.8,
+       -77.4,
+       -17.6
+      ]
+     }
+    ],
+    "lens": 1.3,
+    "upright": 1.0
+   },
+   {
+    "title": "Our place",
+    "at": [
+     11,
+     -19.5
+    ],
+    "look": [
+     12.0,
+     -6.5,
+     7.0
+    ],
+    "via": [
+     [
+      -128,
+      -90.5
+     ],
+     [
+      -150,
+      -90.5
+     ],
+     [
+      -190,
+      -90.5
+     ],
+     [
+      -206,
+      -90.5
+     ],
+     [
+      -212,
+      -80
+     ],
+     [
+      -206,
+      -74.5
+     ],
+     [
+      -186,
+      -74.5
+     ],
+     [
+      -150,
+      -74.5
+     ],
+     [
+      -110,
+      -74.5
+     ],
+     [
+      -95.6,
+      -73.1
+     ],
+     [
+      -50,
+      -66
+     ],
+     [
+      20,
+      -66
+     ],
+     [
+      58.3,
+      -60
+     ],
+     [
+      58.3,
+      -44
+     ],
+     [
+      58.3,
+      -32
+     ],
+     [
+      46,
+      -29
+     ],
+     [
+      24,
+      -28
+     ],
+     [
+      14,
+      -22
+     ]
+    ],
+    "elements": [
+     "hill-marks",
+     "hill-floor",
+     "ruined-temple"
+    ],
+    "text": "Our place again. What did Rome set here? It is one of the great quarrels about this hill, so we show both answers. Change them under Readings. The first: two statues of emperors, among the ruins. A traveller saw them here in the year three hundred and thirty-three, and he speaks of no temple. One was a rider. The second answer: a temple of Jupiter. So says Cassius Dio, in one line, shortened by a monk nine hundred years later. Not one agreed stone of it was ever found. But this is certain. The base of a statue with the name of the emperor Antoninus is still here. Later builders used it as an ordinary stone. It sits in the southern wall, upside down.",
+    "know": "The traveller came from Bordeaux. Jerome, about 400, speaks of a rider and of a figure of Jupiter. The base is built in above the Double Gate. That it stood in just this spot is ours.",
+    "shows": [
+     {
+      "on": "But this is certain",
+      "look": [
+       14.4,
+       -7.6,
+       5.0
+      ]
+     }
+    ],
+    "lens": 1.2,
+    "upright": 0.9
+   },
+   {
+    "title": "Akiva laughs",
+    "at": [
+     58.3,
+     -61.5
+    ],
+    "look": [
+     38,
+     -36,
+     1
+    ],
+    "via": [
+     [
+      14,
+      -22
+     ],
+     [
+      24,
+      -28
+     ],
+     [
+      46,
+      -29
+     ],
+     [
+      58.3,
+      -32
+     ],
+     [
+      58.3,
+      -44
+     ]
+    ],
+    "elements": [
+     "ruined-courts",
+     "ruin-green",
+     "ruined-temple"
+    ],
+    "text": "A story is told of the years after the fire. Four teachers came up to Jerusalem, and when they saw the hill they tore their clothes. A fox ran out of the place where the Holy of Holies had been. Three of them wept. The fourth, Rabbi Akiva, laughed. Why do you laugh, they asked. Because two things were promised, he said. That Zion would be ploughed like a field, and that one day old men and old women would sit again in the streets of Jerusalem. Now that the first has come true, I know the second will come. And they said: Akiva, you have comforted us. Later Rome killed him, for teaching. His hope is still alive: old people sitting in the sun, and children playing in the street.",
+    "know": "Babylonian Talmud, Makkot 24b, written down centuries later. The promise is in Zechariah, chapter eight. That Rome put Akiva to death is told in several old Jewish texts.",
+    "shows": [
+     {
+      "on": "A fox ran out",
+      "look": [
+       54.2,
+       -57.1,
+       -5.3
+      ]
+     }
+    ],
+    "lens": 1.2,
+    "upright": 1.1
+   },
+   {
+    "title": "Who comes back",
+    "at": [
+     188.9,
+     -25
+    ],
+    "look": [
+     330,
+     -125,
+     -24
+    ],
+    "via": [
+     [
+      58.3,
+      -66
+     ],
+     [
+      100,
+      -68
+     ],
+     [
+      150,
+      -62
+     ],
+     [
+      170,
+      -40
+     ],
+     [
+      182,
+      -26
+     ]
+    ],
+    "elements": [
+     "herod-platform",
+     "kidron-tombs",
+     "hill"
+    ],
+    "text": "Christian writers tell us that after the war, Jews were forbidden to come to this city. How strictly that was kept, and for how long, is argued. Followers of Jesus lived in the town, people from other nations, and chose a bishop, Marcus, the first who was not born a Jew. And the Jews of the land? They went north, to Galilee. There they began to write down what their teachers had known by heart. It became the Mishnah. It describes this hill, each gate, each step, each song, as if all were standing. That is also a way of building. In the year three hundred and thirty-three, a traveller will see Jews come here once a year, to weep at a stone. Look across the valley. From there one sees it all.",
+    "know": "The ban: Eusebius, Church History, book four, and later writers. Marcus: the same book. The Mishnah was finished about 200. The traveller is the one from Bordeaux, in 333.",
+    "shows": [
+     {
+      "on": "Look across the valley",
+      "look": [
+       420,
+       -120,
+       -5
+      ]
+     }
+    ],
+    "lens": 1.4,
+    "upright": 1.1
+   }
   ]
  },
  "sources": [
@@ -10942,6 +12195,70 @@
    "cite": "Shuafat, Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Shuafat",
    "note": "A Jewish village north of the city, founded after 70 and lived in until about 130: stone vessels, baths, coins, wine."
+  },
+  {
+   "id": "dio-69",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Cassius Dio, Roman History, book 69, chapters 12 to 14",
+   "url": "https://avande1.sites.luc.edu/jerusalem/sources/cassiusDio-69.htm",
+   "note": "Hadrian founds Aelia Capitolina, a new temple, the war, 50 strongholds and 985 villages destroyed, 580,000 killed in fighting, heavy Roman losses. This part of Dio is lost; we have a summary written by a monk in the eleventh century."
+  },
+  {
+   "id": "aelia-review",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Review of Avni and Stiebel (eds), Roman Jerusalem, Bryn Mawr Classical Review",
+   "url": "https://bmcr.brynmawr.edu/?p=31726",
+   "note": "What was dug of the Roman town: the broad street, the causeway, graves. Jon Seligman counts no more people than in a large village. No town walls until the fifth century."
+  },
+  {
+   "id": "wilson-theatre",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Johanna Regev and others, Radiocarbon dating and microarchaeology untangle the history of Jerusalem’s Temple Mount, PLOS ONE 2020",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269203",
+   "note": "A small theatre under Wilson’s Arch, begun in the time of Hadrian and never finished. Why the work stopped is open."
+  },
+  {
+   "id": "almagor-2019",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Eran Almagor, article in Electrum 26, 2019",
+   "url": "https://ejournals.eu/en/journal_article_files/full_text/018ecedc-fcd6-7163-89e3-f5c45848fe01/download",
+   "note": "Holds that the temple of Jupiter on the hill is the view of the man who shortened Dio, not of Dio."
+  },
+  {
+   "id": "murphy-capitol",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Jerome Murphy-O’Connor, Where was the Capitol in Roman Jerusalem?, Bible Review 13, 1997",
+   "url": "https://cojs.org/jerome-murphy-oconnor-where-was-the-capitol-in-roman-jersusalem-bible-review-13-6-1997/",
+   "note": "Looks for the temple of Jupiter where the church of the Holy Sepulchre stands now. On the hill, two statues of emperors: a traveller saw them in 333, and Jerome knew a rider."
+  },
+  {
+   "id": "iip-fatalis",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Gravestone of Tiberius Claudius Fatalis, Inscriptions of Israel/Palestine, Brown University",
+   "url": "https://search.inscriptionsisraelpalestine.org/inscriptions?page=58",
+   "note": "A centurion from Rome who lived 42 years and served 23. Claudia Ionice, his freedwoman and heir, set the stone for what he had earned. Dated between 70 and about 140."
+  },
+  {
+   "id": "makkot-24",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Babylonian Talmud, Makkot 24b, Sefaria",
+   "url": "https://www.sefaria.org/Makkot.24b",
+   "note": "Four teachers see a fox on the ruins. Three weep and Akiva laughs. Written down centuries later."
+  },
+  {
+   "id": "hadrian-walk",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Carole Raddato, Exploring Aelia Capitolina, Hadrian’s Jerusalem, Following Hadrian, 2014",
+   "url": "https://followinghadrian.com/2014/11/05/exploring-aelia-capitolina-hadrians-jerusalem/",
+   "note": "Photographs of the gate with its broken line of letters, the game scratched into the paving, the arch in the east, and the base of a statue of Antoninus Pius, built upside down into the southern wall of the hill."
   }
  ],
  "crews": [
@@ -12217,6 +13534,140 @@
      1
     ]
    ]
+  },
+  {
+   "name": "aelia",
+   "element": "aelia-people",
+   "phases": [
+    "aelia"
+   ],
+   "at": [
+    -420,
+    506
+   ],
+   "near": 45,
+   "who": [
+    [
+     "ionice",
+     -421.95,
+     506.35,
+     11.97,
+     -1.18,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "aelia",
+   "element": "aelia-people",
+   "phases": [
+    "aelia"
+   ],
+   "at": [
+    -403,
+    457
+   ],
+   "near": 60,
+   "who": [
+    [
+     "player",
+     -402.85,
+     454.5,
+     12.6,
+     2.83,
+     1
+    ],
+    [
+     "watcher",
+     -405.0,
+     453.6,
+     12.6,
+     1.0,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "aelia",
+   "element": "aelia-people",
+   "phases": [
+    "aelia"
+   ],
+   "at": [
+    -219,
+    -66
+   ],
+   "near": 60,
+   "who": [
+    [
+     "baker",
+     -223.9,
+     -76.7,
+     -12.86,
+     1.25,
+     1
+    ],
+    [
+     "mother",
+     -216.6,
+     -67.6,
+     -12.64,
+     1.82,
+     1
+    ],
+    [
+     "boy",
+     -217.5,
+     -67.0,
+     -12.62,
+     1.87,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "aelia",
+   "element": "aelia-people",
+   "phases": [
+    "aelia"
+   ],
+   "at": [
+    -118,
+    -88
+   ],
+   "near": 45,
+   "who": [
+    [
+     "mason",
+     -118.5,
+     -83.6,
+     -19.9,
+     1.34,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "aelia",
+   "element": "aelia-people",
+   "phases": [
+    "aelia"
+   ],
+   "at": [
+    11,
+    -18
+   ],
+   "near": 55,
+   "who": [
+    [
+     "veteran",
+     12.6,
+     -12.0,
+     2.7,
+     1.25,
+     1
+    ]
+   ]
   }
  ],
  "opens": "hill",
@@ -12231,6 +13682,7 @@
   "return",
   "lights",
   "herod",
-  "ashes"
+  "ashes",
+  "aelia"
  ]
 }
