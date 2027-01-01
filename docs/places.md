@@ -64,6 +64,8 @@ A place may bring its own surfaces: write `"surfaces": true` under `view` in its
 `public/places/<slug>/surfaces/`. The first ten layers must keep their order, because the shader knows them by number. Phone
 copies are made with `phones.py <slug>`, and the size test counts the place's own set instead of the shared one.
 
+`"lee"` under `view` (default .06) is the share of light that a surface facing away from the light still gets from the walls around it. In halls of pale stone .06 leaves pillars black on one side; Angkor Wat uses .14.
+
 `"sight": true` under `view` stops the eye from measuring light that lies behind a wall. Without it, a visitor who faces a wall in a
 shaded gallery sees it too dark whenever the far side of the wall is in the sun.
 
