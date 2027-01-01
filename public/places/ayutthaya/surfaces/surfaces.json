@@ -1,0 +1,141 @@
+{
+ "_doc": "Written by tools/places/ayutthaya/surfaces.py. Do not edit.",
+ "px": 1024,
+ "layers": [
+  {
+   "name": "limestone",
+   "size": 1.6,
+   "mean": [
+    0.4544,
+    0.402,
+    0.3137
+   ]
+  },
+  {
+   "name": "polished",
+   "size": 1.0,
+   "mean": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "name": "masonry",
+   "size": 2.56,
+   "mean": [
+    0.4095,
+    0.1374,
+    0.0626
+   ]
+  },
+  {
+   "name": "ashlar",
+   "size": 1.9,
+   "mean": [
+    0.492,
+    0.1935,
+    0.1127
+   ]
+  },
+  {
+   "name": "plaster",
+   "size": 3.4,
+   "mean": [
+    0.78,
+    0.745,
+    0.67
+   ]
+  },
+  {
+   "name": "mudbrick",
+   "size": 3.2,
+   "mean": [
+    0.4,
+    0.32,
+    0.24
+   ]
+  },
+  {
+   "name": "cedar",
+   "size": 1.4,
+   "mean": [
+    0.43,
+    0.3,
+    0.205
+   ]
+  },
+  {
+   "name": "earth",
+   "size": 3.0,
+   "mean": [
+    0.36,
+    0.3,
+    0.225
+   ]
+  },
+  {
+   "name": "steppe",
+   "size": 6.0,
+   "mean": [
+    0.36,
+    0.37,
+    0.17
+   ]
+  },
+  {
+   "name": "rock",
+   "size": 1.0,
+   "mean": [
+    0.3,
+    0.3,
+    0.3
+   ]
+  },
+  {
+   "name": "cloth",
+   "size": 0.8,
+   "mean": [
+    0.7232,
+    0.7232,
+    0.7232
+   ]
+  },
+  {
+   "name": "rooftile",
+   "size": 1.6,
+   "mean": [
+    0.391,
+    0.1023,
+    0.041
+   ]
+  },
+  {
+   "name": "thatch",
+   "size": 1.8,
+   "mean": [
+    0.3624,
+    0.2588,
+    0.1168
+   ]
+  },
+  {
+   "name": "bamboo",
+   "size": 1.2,
+   "mean": [
+    0.4653,
+    0.3491,
+    0.1887
+   ]
+  },
+  {
+   "name": "stencil",
+   "size": 1.2,
+   "mean": [
+    0.4505,
+    0.1736,
+    0.0613
+   ]
+  }
+ ]
+}
