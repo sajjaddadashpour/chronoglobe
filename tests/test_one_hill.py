@@ -2,6 +2,7 @@
 python3 -m unittest -v tests/test_one_hill.py"""
 import json
 import os
+import re
 import sys
 import unittest
 from unittest import mock
@@ -246,6 +247,38 @@ class OneHill(unittest.TestCase):
     def test_the_guide_leads_through_every_age(self):
         p = rules.load(SLUG)
         self.assertEqual(p['story'], [x['id'] for x in p['phases']])
+
+    def test_the_record_since_1865_uses_the_same_words_for_everyone(self):
+        """After the last walk: a dated record. Every entry has a source and a label we can stand behind; no side's own word for a killing; quiet days stand among the hard ones."""
+        place, rec = rules.load(SLUG, 'place.json'), rules.load(SLUG, 'record.json')
+        self.assertEqual(place['record']['after'], place['phases'][-1]['id'])
+        L = rec['entries']
+        self.assertGreater(len(L), 30)
+        years = [int(re.search(r'\d{4}', e['when'])[0]) for e in L if re.search(r'\d{4}', e['when'])]
+        self.assertEqual(years, sorted(years))
+        for e in L:
+            self.assertTrue(e['sources'] and all(s['url'].startswith('https://') and s['says'] for s in e['sources']), e['title'])
+            checked = any(rules.labels.is_checking_source(s['tier'], 'yes') for s in e['sources'])
+            self.assertIn(e['label'], rules.labels.KEYS)
+            self.assertFalse(e['label'] == 'confirmed' and not checked, e['title'])
+            self.assertLess(len(e['text']), 560, e['title'])
+        words = ' '.join(e['title'] + ' ' + e['text'] for e in L) + ' '.join(rec['intro'])
+        self.assertNotRegex(words.lower(), r'terroris|massacre|martyr|liberat|slaughter|butcher|genocid|pogrom|savage|barbar|heroic')
+        self.assertGreaterEqual(sum(1 for e in L if e.get('quiet')), 10)
+        self.assertTrue(L[0].get('quiet') and L[-1].get('quiet'))
+        by = {e['title']: e['text'] for e in L}
+        for title, both in {'A quarrel at the Wall': ('133 Jews', '116 Arabs'), 'A village and a convoy': ('107 people of the Arab village', '78 Jews'), 'The city is cut in two': ('Arabs of western Jerusalem', 'all its Jews'),
+                            'The second uprising': ('Palestinians', '1,000 Israelis'), 'The attack and the war': ('1,200 people', '75,000 Palestinians')}.items():
+            for part in both:
+                self.assertIn(part, by[title])
+
+    def test_today_ends_on_the_question(self):
+        today = rules.load(SLUG, 'record.json')['today']
+        self.assertEqual(today['ask'], 'What do we want to draw?')
+        self.assertIn('the brush is in our hands', today['text'][-1])
+        self.assertIn('not sent or kept', today['hint'])
+        with open(os.path.join(rules.PLACES, '..', 'places', 'record.mjs'), encoding='utf-8') as fh:
+            self.assertNotRegex(fh.read(), r'fetch\(|localStorage|sendBeacon|XMLHttp|toDataURL')  # what is drawn goes nowhere
 
     def test_every_age_since_the_temple_stands_once_on_the_same_spot(self):
         p = rules.load(SLUG)

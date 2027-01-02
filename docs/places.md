@@ -336,6 +336,13 @@ phases and sources from it, so a correction shows in both.
 Nobody has to know the place already. The first one or two stops say where on earth this is, in which year, who the people are, where they came from
 and why they are here, in plain words and before any story starts. Say what they did not come for as well, if visitors are likely to think so.
 
+### A dated record
+
+A place whose story runs on to living people can end in a page to read instead of a scene. `record` in `place.json` names the time it follows (`after`), what the last button says (`go`) and
+its tiles in the row of dates (`tiles`: page, date, name). The words lie in `record.json`, which is fetched only when a visitor opens it, by `record.mjs`: `title`, `intro`, `entries` (`when`, `title`,
+`text`, `label`, `quiet` for a good or a quiet day, `sources` with `says`, `cite`, `url`, `tier`), `until`, and `today` (`title`, `text`, `ask`, `hint`, and `lines`, the thin drawing under the blank sheet).
+The page without 3D prints the entries too. A place without `record` is not changed by any of this.
+
 ## Labels
 
 | Evidence | Labels allowed |
@@ -804,6 +811,15 @@ shell of rock, such as the cave, is hidden under single beds.
 - A flame is drawn about one metre above its own point (`LIFT` in `rain.mjs`): put it that much lower, or the fire burns above the pot.
 - No new surface: colours on surfaces that were there.
 - People: `rain_people.py`, with red caps, branches, bowls and books, and `rain_west.py`, three men of the survey in straight trousers, which borrows the clothes tools of Notre-Dame. Both write into one work folder; `rain_people.py pack` joins them into two companies, `crew-rain` and `crew-hearth`.
+
+## One Hill, after the last age: the record since 1865, and Today
+
+- `record.json` holds 37 dated entries, 1892 to the end of 2026, and the words of the page Today. They are written by hand; the numbers of both sides stand in the same entry, where sources differ both numbers are given, and where the sides tell it differently both are told.
+- The same plain words for everyone: killed, hurt, made to leave, burned, rebuilt. No word that belongs to one side; `tests/test_one_hill.py` looks for them.
+- A leaf marks a good or a quiet day: about every third entry, and the first and the last.
+- Labels follow the rule of the site: confirmed only where we opened a primary or scholarly source; "not yet checked" where we have read only a general page or a newspaper.
+- Today shows the hill from the Mount of Olives as thin lines, with no flags and no people, drawn from the directions in our model of 1865 and not from a photograph. The visitor may draw on it. The drawing is never stored and never sent.
+- To check before it goes live: a Palestinian and an Israeli historian should read the record line by line. Weakest: the losses of 1917 on the Ottoman side (we found no number to trust), the riots of 1920, April 1948, and the days of July 2017.
 
 ## Shushtar: sources and what still needs checking
 

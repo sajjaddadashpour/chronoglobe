@@ -180,7 +180,7 @@ class Models(unittest.TestCase):
             stones = f'{s}/surfaces' if load(s, 'light.json').get('view', {}).get('surfaces') else 'surfaces'  # a place may bring its own
             large, small = {**folder(stones), **folder(s)}, {**folder(f'{stones}/small'), **folder(f'{s}/small')}
             self.assertEqual({f for f in small if not f.endswith('.glb')}, {f for f in large if f.endswith('.webp') and f != 'stones.webp'}, 'run python3 tools/places/phones.py')
-            shared = {f: n for f, n in large.items() if not f.startswith(('model-', 'afar-', 'light-', 'nature-', 'fine-', 'piece-', 'crew-', 'walk-', 'build')) and not f.endswith('.mp3')}  # voices come later, with the sound
+            shared = {f: n for f, n in large.items() if not f.startswith(('model-', 'afar-', 'light-', 'nature-', 'fine-', 'piece-', 'crew-', 'walk-', 'build', 'record')) and not f.endswith('.mp3')}  # voices come later, with the sound
             small_own = {k: small.pop(k) for k in list(small) if k.startswith(('fine-', 'piece-', 'crew-'))}
             for ph in load(s)['phases']:
                 fine = f'fine-{ph["id"]}.webp'

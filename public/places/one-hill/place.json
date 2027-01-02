@@ -30664,5 +30664,21 @@
   "ransom",
   "mamluk",
   "rain"
- ]
+ ],
+ "record": {
+  "after": "rain",
+  "go": "Go on: the years since 1865, and today",
+  "tiles": [
+   [
+    "record",
+    "Since 1865",
+    "The record"
+   ],
+   [
+    "today",
+    "Today",
+    "The brush is in our hands"
+   ]
+  ]
+ }
 }
