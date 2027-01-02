@@ -171,6 +171,18 @@ class OneHill(unittest.TestCase):
             self.assertIn(name, hidden)
         self.assertLessEqual({w[0] for c in p['crews'] if c['name'] == 'traveller' for w in c['who']}, {'measurer', 'doctor', 'sister', 'mason', 'glasscleaner', 'student', 'girl', 'pilgrim'})
 
+    def test_the_age_of_the_knights_and_saladin_is_told_fairly(self):
+        """Both conquests, both prices and both mercies have their place; numbers are said to be argued; rulers and lords are never shown."""
+        p = rules.load(SLUG)
+        text = [s['text'] for s in p['path']['ransom']]
+        for i, words in ((0, 'Some cried for joy, he says, and some for pain'), (1, 'For another, it is being taken away'), (2, 'In the morning they were killed'), (2, 'Jews died too'), (2, 'had sworn to take the city in the same way'), (3, 'writes that they were his friends'), (4, 'have become people of the East'), (5, 'Muslims and Jews were cared for here as well'), (6, 'Christians believe'), (6, 'The doors were opened again'), (7, 'would be a slave'), (7, 'eleven thousand or more were led away'), (7, 'Jews were called home')):
+            self.assertIn(words, text[i])
+        self.assertIn('All numbers are argued', p['path']['ransom'][2]['know'])
+        hidden = ' '.join(n['name'] for n in p['not_shown'])
+        for name in ('Saladin', 'Balian', 'Usama', 'July 1099'):
+            self.assertIn(name, hidden)
+        self.assertLessEqual({w[0] for c in p['crews'] if c['name'] == 'ransom' for w in c['who']}, {'washer', 'carver', 'cook', 'brother', 'mother', 'child', 'oldman', 'keeper'})
+
     def test_the_writing_in_the_dome_has_all_its_letters(self):
         """Eight sides on each face, every letter with a shape, and no side wider or emptier than its wall allows."""
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools', 'places', SLUG, 'writing.json'), encoding='utf-8') as fh:
@@ -200,7 +212,7 @@ class OneHill(unittest.TestCase):
 
     def test_every_age_since_the_temple_stands_once_on_the_same_spot(self):
         p = rules.load(SLUG)
-        for i in ('temple', 'city', 'fallen', 'return', 'lights', 'herod', 'ashes', 'aelia', 'feast', 'umar', 'dome', 'traveller'):
+        for i in ('temple', 'city', 'fallen', 'return', 'lights', 'herod', 'ashes', 'aelia', 'feast', 'umar', 'dome', 'traveller', 'ransom'):
             self.assertIn([11, -19.5], [s['at'] for s in p['path'][i]], i)
         for a, b in zip(p['phases'][-3:], p['phases'][-2:]):
             self.assertEqual(a['to'] + 1, b['from'])

@@ -769,6 +769,18 @@ shell of rock, such as the cave, is hidden under single beds.
 - `light.box` reaches west to the church and the hospital (x from -520). Rooms outside the box get no light from lamps or through doors.
 - People: `traveller_people.py`.
 
+## One Hill, the sixteenth age: one shout, 1099 to 1187, told in October 1187
+
+- `ransom.mjs` builds on `traveller.mjs`, `dome.mjs` and `feast.mjs`. A proxy (`less`) leaves out what had gone by then, and the market street is vaulted between y 8 and 62.
+- The guide stands in the days after 2 October 1187 and looks back on eighty-eight years: the killing of July 1099 is told at the same standing spot as every age, and the year 1187 ends with who could pay and who could not.
+- Known: the cross on the dome and its fall, the marble and the iron screen round the rock, the Latin lines on the dome (John of Wuerzburg and Theoderic wrote them down), the church blessed on 15 July 1149 and its front, the rules of the hospital of 1181/82, the price of ten, five and two coins, the pulpit of Nur al-Din and the day Saladin kept the church.
+- Ours: where the cross lay and how it bent, how far the work on the marble had come, the look of the mosque's porch, the hospital's plan, which shop stood where, the table at the gate, every face.
+- Argued and said by the guide or the place file: how many were killed in 1099 and how many were led away in 1187; when the pulpit came.
+- Saladin, Balian, the patriarch, Usama and Fulcher are spoken of and never shown. No killing is shown.
+- The long paving shape `LAY` has to lie with its y along a slope: `tilt` lifts the far side (y) before the turn. The western street had it across from 384 on, so half of every strip lay under the earth; mended in `feast.mjs` for all five ages.
+- A cut in the ground works only where the grid of `land.mjs` is fine enough. A raw cell that lies across the border of two zones stays coarse: let one zone cover both.
+- People: `ransom_people.py`.
+
 ## Shushtar: sources and what still needs checking
 
 The water system in three times: the dam-bridge about 268 CE, almost finished; the dividing dam, the castle and the canal about 272; and the gorge of the mills
