@@ -136,6 +136,17 @@ class OneHill(unittest.TestCase):
             self.assertIn(name, hidden)
         self.assertLessEqual({w[0] for c in p['crews'] if c['name'] == 'feast' for w in c['who']}, {'egeria', 'deacon', 'singer', 'singer2', 'interpreter', 'monk', 'needy', 'pilgrim'})
 
+    def test_when_umar_comes_every_memory_is_told(self):
+        """Three memories of who knew the rock, one side's voice named as such, the price of the promise, stories called stories, and no holy figure shown."""
+        p = rules.load(SLUG)
+        text = [s['text'] for s in p['path']['umar']]
+        for i, words in ((0, 'the people asked for an oath'), (1, 'No one can check that number'), (1, 'That is one side’s voice, in grief'), (1, 'Jews were killed, and driven out'), (2, 'How much of it is his own wording is argued'), (2, 'And it had a price'), (2, 'And a story, written down much later'), (4, 'Jews came to help'), (4, 'it was the bishop who showed it'), (4, 'an Armenian'), (4, 'Three memories, one rock'), (5, 'A story tells of an argument'), (6, 'Other books say the opposite'), (7, 'It was not a good end for everyone'), (7, 'That is what a kept promise looks like')):
+            self.assertIn(words, text[i])
+        hidden = ' '.join(n['name'] for n in p['not_shown'])
+        for name in ('Umar', 'Sophronius', '614'):
+            self.assertIn(name, hidden)
+        self.assertLessEqual({w[0] for c in p['crews'] if c['name'] == 'umar' for w in c['who']}, {'keeper', 'carrier', 'tribesman', 'elder', 'mother', 'girl', 'clerk', 'carpenter'})
+
     def test_the_line_of_isaiah_runs_from_right_to_left(self):
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools', 'places', SLUG, 'feast.mjs'), encoding='utf-8') as fh:
             self.assertIn('וראיתם', fh.read().replace(' ', ''))
@@ -154,7 +165,7 @@ class OneHill(unittest.TestCase):
 
     def test_every_age_since_the_temple_stands_once_on_the_same_spot(self):
         p = rules.load(SLUG)
-        for i in ('temple', 'city', 'fallen', 'return', 'lights', 'herod', 'ashes', 'aelia', 'feast'):
+        for i in ('temple', 'city', 'fallen', 'return', 'lights', 'herod', 'ashes', 'aelia', 'feast', 'umar'):
             self.assertIn([11, -19.5], [s['at'] for s in p['path'][i]], i)
         for a, b in zip(p['phases'][-3:], p['phases'][-2:]):
             self.assertEqual(a['to'] + 1, b['from'])

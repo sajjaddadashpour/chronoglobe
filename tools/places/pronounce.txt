@@ -32,6 +32,7 @@ arachosians ˌ æ ɹ ə k ˈ O ʒ ə n z
 araunah ə ɹ ˈ ɔ n ə
 archaeologists ˌ ɑ ɹ k i ˈ ɑ l ə ʤ ᵻ s t s
 archives ˈ ɑ ɹ k ˌ I v z
+arculf ˈ ɑ ɹ k ʌ l f
 aretas ˈ æ ɹ ə t ə s
 arguments ˈ ɑ ɹ ɡ j ə m ə n t s
 arians ˈ ɛ ɹ i ə n z
@@ -97,6 +98,7 @@ bull's b ˈ ʊ l z
 butternuts b ˈ ʌ ɾ ə ɹ n ˌ ʌ t s
 buzheng b ˌ u ʤ ˈ ʌ ŋ
 byrsa b ˈ ɜ ɹ s ə
+cairo k ˈ I ɹ O
 caninus k ə n ˈ I n ə s
 cao t s ˈ W
 capitolina k ˌ æ p ɪ t ə l ˈ I n ə
@@ -211,6 +213,7 @@ erich ˈ ɛ ɹ ɪ k
 eunuchs j ˈ u n ə k s
 europeans j ˌ ʊ ɹ ə p ˈ i ə n z
 eusebius j u s ˈ i b i ə s
+eutychius j u t ˈ ɪ k i ə s
 evaluators ɪ v ˈ æ l j u ˌ A ɾ ə ɹ z
 events ᵻ v ˈ ɛ n t s
 excavated ˈ ɛ k s k ə v ˌ A ɾ ᵻ d
@@ -316,6 +319,7 @@ johann j ˈ O h ɑ n
 josephus ʤ O s ˈ i f ə s
 judahtown ʤ ˈ u d ə t ˌ W n
 juyi ʤ ˌ u ˈ i
+kaab k ˈ ɑ b
 karl k ˈ ɑ ɹ l
 karlsefni k ˈ ɑ ɹ l s ˌ ɛ v n i
 karun k ɑ ɹ ˈ u n
@@ -380,6 +384,7 @@ mau m ˈ W
 maurice m ɔ ɹ ˈ i s
 mazar m ə z ˈ ɑ ɹ
 measurements m ˈ ɛ ʒ ə ɹ m ə n t s
+mecca m ˈ ɛ k ə
 melech m ˈ ɛ l ɛ k
 meleke m ə l ˈ ɛ k ə
 memoirs m ˈ ɛ m w ˌ ɑ ɹ z
@@ -396,10 +401,12 @@ ministers m ˈ ɪ n ə s t ə ɹ z
 minutes m ˈ ɪ n ə t s
 mithra m ˈ ɪ θ ɹ ə
 mizan m i z ˈ ɑ n
+modestus m O d ˈ ɛ s t ə s
 montreuil m ɔ n t ɹ ˈ Y
 monuments m ˈ ɑ n j ə m ə n t s
 moriah m ə ɹ ˈ I ə
 morimoto m ˌ ɔ ɹ i m ˈ O t O
+moschus m ˈ ɑ s k ə s
 motza m ˈ O t s ə
 mountains m ˈ W n t ə n z
 muhammad's m O h ˈ ɑ m ə d z
@@ -407,6 +414,7 @@ mulberries m ˈ ʌ l b ˌ ɛ ɹ i z
 mummies m ˈ ʌ m i z
 muqaddasi m ʊ k ˌ ɑ d ə s ˈ i
 murals m j ˈ ʊ ɹ ᵊ l z
+muslim m ˈ ʊ z l ə m
 muslims m ˈ ʊ z l ə m z
 mutsu m ˈ u t s u
 na'aman n ˈ ɑ m ɑ n
@@ -545,6 +553,7 @@ scythians s ˈ ɪ θ i ə n z
 sealed s ˈ i ᵊ l d
 seals s ˈ i l z
 season's s ˈ i z ᵊ n z
+sebeos s ˈ ɛ b i ˌ O s
 sermoise s ɜ ɹ m w ˈ ɑ z
 settlers s ˈ ɛ ɾ ᵊ l ə ɹ z
 seung s ˈ ʊ ŋ
@@ -575,6 +584,7 @@ snorri s n ˈ ɔ ɹ i
 sockets s ˈ ɑ k ᵻ t s
 sogdians s ˈ ɑ ɡ d i ə n z
 solstices s ˈ O l s t ə s ᵻ z
+sophronius s ə f ɹ ˈ O n i ə s
 sozomen s ˈ O z ə m ə n
 specialists s p ˈ ɛ ʃ ᵊ l ɪ s t s
 spirits s p ˈ ɪ ɹ ə t s
@@ -582,6 +592,7 @@ stallions s t ˈ æ l j ə n z
 stonecutters s t ˈ O n k ˌ ʌ ɾ ə ɹ z
 storerooms s t ˈ ɔ ɹ ɹ ˌ u m z
 straightened s t ɹ ˈ A t ᵊ n d
+strategius s t ɹ ə t ˈ i ʤ i ə s
 su s ˈ u
 sulpicius s ʌ l p ˈ ɪ ʃ ə s
 suryavarman s ˌ ʊ ɹ j ə v ˈ ɑ ɹ m ə n
@@ -591,6 +602,7 @@ syam s i ˈ ɑ m
 syllaeus s ᵻ l ˈ A ə s
 sylvie s ˈ ɪ l v i
 syriac s ˈ ɪ ɹ i æ k
+tabari t ə b ˈ ɑ ɹ i
 takechi t ɑ k ˈ A ʧ i
 tamukkan t ˈ ɑ m ʊ k ˌ ɑ n
 tanit t ˈ ɑ n ɪ t
@@ -606,6 +618,7 @@ theophilus θ i ˈ ɑ f ɪ l ə s
 thirties θ ˈ ɜ ɹ ɾ i z
 thorhall θ ˈ ɔ ɹ h ˌ ɔ l
 thutmose t ˈ u t m O s
+tiberias t I b ˈ ɪ ɹ i ə s
 tickets t ˈ ɪ k ə t s
 todaiji t ˈ O d I ʤ i
 today's t ə d ˈ A z
@@ -621,6 +634,7 @@ turfan t ˈ ʊ ɹ f ˌ ɑ n
 twenties t w ˈ ɛ n t i z
 ubaydu u b ˈ I d u
 ukuku u k ˈ u k u
+umar ˈ u m ɑ ɹ
 umbrellas ʌ m b ɹ ˈ ɛ l ə z
 unesco j u n ˈ ɛ s k O
 unesco's j u n ˈ ɛ s k O z

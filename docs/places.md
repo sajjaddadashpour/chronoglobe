@@ -731,6 +731,19 @@ shell of rock, such as the cave, is hidden under single beds.
 - A flight (`above`) should keep the subject of the age in view nearly all the way: put `look` on it, not on the place as a whole.
 - People: `feast_people.py`. Its cache (`~/.cache/chronoglobe-places/people-feast`) has to be emptied for a figure whose `bare` or `long` changes, or Blender stops with "invalid next size".
 
+## One Hill, the thirteenth age: when Umar comes, about 638 CE
+
+- `umar.mjs` builds on `feast.mjs`: the western gate with its cross, the chapel before the cave of the dead of 614, the mended church with a sheet on a stand, the inn of the age before with camels and coins, the rock in its pit of rubbish, the first house of prayer of planks and beams, the camp of the seventy families by the southern wall, tents on the Mount of Olives. Its opening tells the storm of 614, so the age runs from 614.
+- Found: the small chapel near the Jaffa Gate with its mosaic (crosses, and the line "for the redemption and salvation of those, God knows their names") and the cave of bones behind it; the gate's place; the rock itself. Written: Strategius (the man Thomas, who buried and counted the dead), Arculf as Adomnan wrote it down (the house of planks, three thousand people), Sebeos, Theophanes, Eutychius, the page from the Cairo Geniza (seventy families).
+- Argued and said by the guide: the number of the dead; whether Jews of the city took part in 614 (one side's voice); how much of Umar's promise is his own wording; who showed him the rock (Jews, the bishop, or Jews who already prayed there); whether Jews were let in at once.
+- Called a story by the guide: Umar and the hour of prayer in the church; Kaab and the rock.
+- Ours: the look of the gate's upper part, the painting in the chapel, the sheet of the promise, how deep the rubbish lay and how the rock lay in it, every beam of the house of prayer, the camp, the tents, every face.
+- Not shown: Umar, Sophronius and Kaab (spoken of, never seen), the storm of 614, anyone dying.
+- Peace: a promise that was kept, an inn that goes on as before, a friend carried home to be buried, seventy families with their scroll, a city that wakes on the morning after.
+- Each of the three traditions remembers its own people as those who knew the rock. The guide gives all three, in the same breath.
+- `dig()` is the height of the pit and the heaps. `open()` cuts the older floor away above it; without it an older floor hides the new shape. A flame needs its ball at 1.40 in its own shape, and is then set 1.40 lower.
+- Camels with one hump: `dromedaries.py` (written into `sculptures.glb`, which all ages share). People: `umar_people.py`.
+
 ## Shushtar: sources and what still needs checking
 
 The water system in three times: the dam-bridge about 268 CE, almost finished; the dividing dam, the castle and the canal about 272; and the gorge of the mills

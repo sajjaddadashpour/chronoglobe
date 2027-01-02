@@ -5,7 +5,7 @@
  "slug": "one-hill",
  "name": "One Hill",
  "site": "Jerusalem",
- "summary": "The hill of Jerusalem from the beginning. First the bare hill, about 7000 BCE. Then the first town by the spring, about 1780 BCE. Then the town of about 1350 BCE, whose ruler wrote to Pharaoh. Then the time of David, about 1000 BCE. Then the first Temple, told as about 950 BCE. Then the last city before Babylon, about 600 BCE, and the same streets after the fire, 586 BCE. Then the return and the second Temple, 407 BCE. Then the feast of lights, 164 BCE. Then Herod’s Temple in the time of Jesus, about 30 CE. Then the fire of the year 70, and what was carried away from it. Then the Roman town of Aelia, on a quiet morning after another war. Then the Christian city, on the first morning of a feast, about 384 CE.",
+ "summary": "The hill of Jerusalem from the beginning. First the bare hill, about 7000 BCE. Then the first town by the spring, about 1780 BCE. Then the town of about 1350 BCE, whose ruler wrote to Pharaoh. Then the time of David, about 1000 BCE. Then the first Temple, told as about 950 BCE. Then the last city before Babylon, about 600 BCE, and the same streets after the fire, 586 BCE. Then the return and the second Temple, 407 BCE. Then the feast of lights, 164 BCE. Then Herod’s Temple in the time of Jesus, about 30 CE. Then the fire of the year 70, and what was carried away from it. Then the Roman town of Aelia, on a quiet morning after another war. Then the Christian city, on the first morning of a feast, about 384 CE. Then the year when Umar comes, about 638 CE, and the rock is dug free.",
  "reviewed": "2026-12-30",
  "frame": {
   "_doc": "Zero is the top of the rock, 743.7 m above the sea.",
@@ -572,7 +572,7 @@
    "id": "feast",
    "name": "The Christian city, a feast",
    "from": 335,
-   "to": null,
+   "to": 613,
    "year": 384,
    "date": "About 384 CE, a morning in September",
    "text": "Rome’s emperors are Christians now, and a great church stands in the west of the city. It is the first day of its feast, and people have come from half the world.",
@@ -631,6 +631,70 @@
    ],
    "picture": "ages/feast.webp",
    "invite": "a Christian city, on the morning of a feast"
+  },
+  {
+   "id": "umar",
+   "name": "When Umar comes",
+   "from": 614,
+   "to": null,
+   "year": 638,
+   "date": "About 638 CE, an afternoon in spring",
+   "text": "The city has opened its gate to a new army and a young faith, by agreement. On the hill, earth is carried away in cloaks and baskets, and the rock sees the light again.",
+   "start": {
+    "at": [
+     -757,
+     -202.6
+    ],
+    "look": [
+     -706,
+     -196,
+     31
+    ],
+    "above": {
+     "from": [
+      210,
+      -210,
+      125
+     ],
+     "look": [
+      0,
+      0,
+      2
+     ],
+     "r": 330,
+     "secs": 20,
+     "by": [
+      [
+       30,
+       -120,
+       62
+      ],
+      [
+       -250,
+       -60,
+       88
+      ],
+      [
+       -560,
+       -150,
+       74
+      ],
+      [
+       -748,
+       -206,
+       42
+      ]
+     ]
+    }
+   },
+   "sources": [
+    "eutychius",
+    "sebeos",
+    "geniza-seventy",
+    "avni-614"
+   ],
+   "picture": "ages/umar.webp",
+   "invite": "a city that opens its gate, and a rock that sees the light again"
   }
  ],
  "evidence_kinds": {
@@ -692,7 +756,8 @@
     "herod": "standing",
     "ashes": "standing",
     "aelia": "standing",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    },
    "dates": "reconstructed"
   },
@@ -734,7 +799,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "standing"
    },
    "dates": "reconstructed"
   },
@@ -771,7 +837,8 @@
     "herod": "standing",
     "ashes": "standing",
     "aelia": "standing",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    },
    "why": "Beds of this limestone are certain. Which ones stood bare is not known."
   },
@@ -814,7 +881,8 @@
     "herod": "standing",
     "ashes": "standing",
     "aelia": "standing",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    },
    "dates": "reconstructed"
   },
@@ -855,7 +923,8 @@
     "herod": "standing",
     "ashes": "absent",
     "aelia": "standing",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    },
    "readings": [
     {
@@ -906,7 +975,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    },
    "why": "The tree is well attested 5 kilometres away. On this hill nobody has found it."
   },
@@ -939,7 +1009,8 @@
     "herod": "standing",
     "ashes": "absent",
     "aelia": "standing",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    },
    "why": "It follows the plants of today."
   },
@@ -976,7 +1047,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    },
    "why": "It follows the plants of today."
   },
@@ -1013,7 +1085,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -1045,7 +1118,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    },
    "why": "Every village of this age kept animals. These are ours."
   },
@@ -1083,7 +1157,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    },
    "why": "No picture of a person from this town is known. The clothes follow a painting in Egypt."
   },
@@ -1117,7 +1192,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    },
    "why": "The town is well attested. The smoke of this morning is ours."
   },
@@ -1161,7 +1237,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    },
    "readings": [
     {
@@ -1222,7 +1299,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    },
    "readings": [
     {
@@ -1279,7 +1357,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    },
    "dates": "reconstructed"
   },
@@ -1312,7 +1391,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    },
    "why": "On a slope this steep there must have been terraces and steps. Where they ran is not known."
   },
@@ -1350,7 +1430,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    },
    "why": "Only pieces of walls and floors are left in this town. The houses follow the village in the next valley."
   },
@@ -1383,7 +1464,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    },
    "why": "The kinds of things are known from villages of this age. Which house had what is not known."
   },
@@ -1420,7 +1502,8 @@
     "herod": "standing",
     "ashes": "absent",
     "aelia": "standing",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    },
    "why": "People here lived from their fields. Where they lay is not known."
   },
@@ -1463,7 +1546,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -1495,7 +1579,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -1537,7 +1622,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -1576,7 +1662,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    },
    "readings": [
     {
@@ -1652,7 +1739,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -1695,7 +1783,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    },
    "dates": "reconstructed"
   },
@@ -1729,7 +1818,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -1771,7 +1861,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -1864,7 +1955,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -1905,7 +1997,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -1945,7 +2038,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -1980,7 +2074,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -2014,7 +2109,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -2051,7 +2147,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -2089,7 +2186,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -2128,7 +2226,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -2162,7 +2261,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -2197,7 +2297,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -2230,7 +2331,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -2267,7 +2369,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -2315,7 +2418,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -2358,7 +2462,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -2405,7 +2510,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -2444,7 +2550,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -2477,7 +2584,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -2518,7 +2626,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -2556,7 +2665,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -2600,7 +2710,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -2636,7 +2747,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -2669,7 +2781,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -2710,7 +2823,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -2743,7 +2857,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -2781,7 +2896,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -2843,7 +2959,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -2881,7 +2998,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -2920,7 +3038,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -2955,7 +3074,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -2994,7 +3114,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -3028,7 +3149,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -3062,7 +3184,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -3095,7 +3218,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -3135,7 +3259,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -3174,7 +3299,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -3240,7 +3366,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -3280,7 +3407,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -3313,7 +3441,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -3346,7 +3475,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -3379,7 +3509,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -3422,7 +3553,8 @@
     "herod": "standing",
     "ashes": "ruin",
     "aelia": "ruin",
-    "feast": "ruin"
+    "feast": "ruin",
+    "umar": "ruin"
    }
   },
   {
@@ -3457,7 +3589,8 @@
     "herod": "standing",
     "ashes": "ruin",
     "aelia": "ruin",
-    "feast": "ruin"
+    "feast": "ruin",
+    "umar": "ruin"
    }
   },
   {
@@ -3496,7 +3629,8 @@
     "herod": "standing",
     "ashes": "standing",
     "aelia": "standing",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -3531,7 +3665,8 @@
     "herod": "standing",
     "ashes": "standing",
     "aelia": "standing",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -3565,7 +3700,8 @@
     "herod": "standing",
     "ashes": "standing",
     "aelia": "standing",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -3599,7 +3735,8 @@
     "herod": "standing",
     "ashes": "standing",
     "aelia": "standing",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -3637,7 +3774,8 @@
     "herod": "standing",
     "ashes": "ruin",
     "aelia": "ruin",
-    "feast": "ruin"
+    "feast": "ruin",
+    "umar": "ruin"
    }
   },
   {
@@ -3677,7 +3815,8 @@
     "herod": "standing",
     "ashes": "ruin",
     "aelia": "ruin",
-    "feast": "ruin"
+    "feast": "ruin",
+    "umar": "ruin"
    }
   },
   {
@@ -3710,7 +3849,8 @@
     "herod": "standing",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3745,7 +3885,8 @@
     "herod": "standing",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3780,7 +3921,8 @@
     "herod": "standing",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3816,7 +3958,8 @@
     "herod": "standing",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3851,7 +3994,8 @@
     "herod": "standing",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -3891,7 +4035,8 @@
     "herod": "standing",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -3929,7 +4074,8 @@
     "herod": "standing",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3968,7 +4114,8 @@
     "herod": "standing",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    },
    "dates": "reconstructed"
   },
@@ -4007,7 +4154,8 @@
     "herod": "standing",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    },
    "dates": "reconstructed"
   },
@@ -4071,7 +4219,8 @@
     "herod": "standing",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -4108,7 +4257,8 @@
     "herod": "standing",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    },
    "dates": "reconstructed"
   },
@@ -4142,7 +4292,8 @@
     "herod": "standing",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    },
    "dates": "reconstructed"
   },
@@ -4177,7 +4328,8 @@
     "herod": "standing",
     "ashes": "standing",
     "aelia": "standing",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -4216,7 +4368,8 @@
     "herod": "standing",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    },
    "dates": "reconstructed"
   },
@@ -4251,7 +4404,8 @@
     "herod": "standing",
     "ashes": "ruin",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -4288,7 +4442,8 @@
     "herod": "standing",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -4321,7 +4476,8 @@
     "herod": "standing",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -4354,7 +4510,8 @@
     "herod": "standing",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -4389,7 +4546,8 @@
     "herod": "absent",
     "ashes": "ruin",
     "aelia": "ruin",
-    "feast": "ruin"
+    "feast": "ruin",
+    "umar": "ruin"
    }
   },
   {
@@ -4423,7 +4581,8 @@
     "herod": "absent",
     "ashes": "ruin",
     "aelia": "ruin",
-    "feast": "ruin"
+    "feast": "ruin",
+    "umar": "ruin"
    }
   },
   {
@@ -4457,7 +4616,8 @@
     "herod": "absent",
     "ashes": "ruin",
     "aelia": "ruin",
-    "feast": "ruin"
+    "feast": "ruin",
+    "umar": "ruin"
    }
   },
   {
@@ -4510,7 +4670,8 @@
     "herod": "absent",
     "ashes": "ruin",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -4549,7 +4710,8 @@
     "herod": "absent",
     "ashes": "standing",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -4585,7 +4747,8 @@
     "herod": "absent",
     "ashes": "ruin",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -4618,7 +4781,8 @@
     "herod": "absent",
     "ashes": "standing",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -4656,7 +4820,8 @@
     "herod": "absent",
     "ashes": "standing",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -4712,7 +4877,8 @@
     "herod": "absent",
     "ashes": "standing",
     "aelia": "standing",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -4750,7 +4916,8 @@
     "herod": "absent",
     "ashes": "standing",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -4783,7 +4950,8 @@
     "herod": "absent",
     "ashes": "standing",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -4822,7 +4990,8 @@
     "herod": "absent",
     "ashes": "ruin",
     "aelia": "ruin",
-    "feast": "ruin"
+    "feast": "ruin",
+    "umar": "ruin"
    }
   },
   {
@@ -4860,7 +5029,8 @@
     "herod": "absent",
     "ashes": "standing",
     "aelia": "absent",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -4899,7 +5069,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "standing",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -4934,7 +5105,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "standing",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -4973,7 +5145,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "standing",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -5012,7 +5185,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "standing",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -5046,7 +5220,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "standing",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -5081,7 +5256,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "standing",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -5148,7 +5324,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "standing",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -5181,7 +5358,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "standing",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -5214,7 +5392,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "standing",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -5247,7 +5426,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "standing",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -5286,7 +5466,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "standing",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -5320,7 +5501,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "standing",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -5376,7 +5558,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "standing",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -5411,7 +5594,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "standing",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -5449,7 +5633,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "standing",
-    "feast": "absent"
+    "feast": "absent",
+    "umar": "absent"
    }
   },
   {
@@ -5488,7 +5673,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -5526,7 +5712,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -5569,7 +5756,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -5603,7 +5791,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "absent"
    }
   },
   {
@@ -5640,7 +5829,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "absent"
    }
   },
   {
@@ -5678,7 +5868,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -5716,7 +5907,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -5749,7 +5941,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -5788,7 +5981,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -5826,7 +6020,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -5864,7 +6059,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -5901,7 +6097,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -5934,7 +6131,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -5967,7 +6165,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "absent"
    }
   },
   {
@@ -6006,7 +6205,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "absent"
    }
   },
   {
@@ -6040,7 +6240,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "absent"
    }
   },
   {
@@ -6079,7 +6280,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -6112,7 +6314,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -6150,7 +6353,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -6188,7 +6392,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -6221,7 +6426,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "standing"
    }
   },
   {
@@ -6254,7 +6460,8 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "absent"
    }
   },
   {
@@ -6291,7 +6498,730 @@
     "herod": "absent",
     "ashes": "absent",
     "aelia": "absent",
-    "feast": "standing"
+    "feast": "standing",
+    "umar": "absent"
+   }
+  },
+  {
+   "id": "western-gate",
+   "building": "land",
+   "name": "The western gate",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "An arched gate between two towers, with a cross in a ring over it.",
+   "assumed": [
+    "All of its form. Its place follows the Jaffa Gate of today.",
+    "That anyone came in by this gate: no old book names it."
+   ],
+   "sources": [
+    {
+     "id": "arculf",
+     "says": "Six gates and eighty-four towers, seen about thirty years later."
+    },
+    {
+     "id": "avni-614",
+     "says": "The cave lies about 120 metres west of the gate of today."
+    }
+   ],
+   "why": "The gate that stands there now is nine hundred years younger.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "standing"
+   }
+  },
+  {
+   "id": "byzantine-wall",
+   "building": "land",
+   "name": "The city wall",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A wall with towers round the city.",
+   "assumed": [
+    "Its height, its stones, its towers, and its line in the north-east."
+   ],
+   "sources": [
+    {
+     "id": "arculf",
+     "says": "Eighty-four towers."
+    }
+   ],
+   "why": "Much of the wall of today stands on this line.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "standing"
+   }
+  },
+  {
+   "id": "herod-tower",
+   "building": "land",
+   "name": "The old tower by the gate",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A tower of King Herod’s time, built of great stones.",
+   "assumed": [
+    "Its height above the lower part.",
+    "Its exact place: ours may be some metres out."
+   ],
+   "sources": [
+    {
+     "id": "arculf",
+     "says": "The towers of the wall were counted; this one was the greatest."
+    }
+   ],
+   "why": "Its lower half still stands in the Citadel.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "standing"
+   }
+  },
+  {
+   "id": "west-road",
+   "building": "land",
+   "name": "The road from the west",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A paved road that goes up to the gate and on, as a street with shops, into the city.",
+   "assumed": [
+    "The paving and every shop. Inside the gate it follows a street of today."
+   ],
+   "sources": [
+    {
+     "id": "avni-614",
+     "says": "The cave and the pool lay by the road outside the gate."
+    }
+   ],
+   "why": "The same line leads from the Jaffa Gate to the markets.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "standing"
+   }
+  },
+  {
+   "id": "mamilla-chapel",
+   "building": "land",
+   "name": "A small chapel before a cave",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "One room with painted plaster, a small apse in the east and a floor of small stones with three crosses.",
+   "assumed": [
+    "The walls above the lowest stones, the roof, the lamps, the colours.",
+    "Our room is a little larger than the one that was found."
+   ],
+   "sources": [
+    {
+     "id": "avni-614",
+     "says": "An apse with traces of an angel who stretches out his hands, three crosses in the floor."
+    }
+   ],
+   "why": "Found in 1989 and 1992. The floor was saved.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "standing"
+   }
+  },
+  {
+   "id": "names-mosaic",
+   "building": "land",
+   "name": "A prayer for people without names",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Four lines of Greek in a frame, before the mouth of the cave.",
+   "assumed": [
+    "The letters follow printed translations, so single words may differ from the floor itself."
+   ],
+   "sources": [
+    {
+     "id": "avni-614",
+     "says": "For the redemption and salvation of those, God knows their names."
+    }
+   ],
+   "why": "They had no list of the dead, so they wrote this.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "standing"
+   }
+  },
+  {
+   "id": "mamilla-cave",
+   "building": "land",
+   "name": "The cave of the dead",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A long cave in the rock. Hundreds of people were laid in it.",
+   "assumed": [
+    "Its inner shape. We show earth, and no bones."
+   ],
+   "sources": [
+    {
+     "id": "avni-614",
+     "says": "About twelve metres long and three wide. Mostly young people, more women than men. The latest coin is from just before 614."
+    },
+    {
+     "id": "strategius",
+     "says": "Many were killed near the pool outside the city."
+    }
+   ],
+   "why": "The people of the cave were buried again after the dig.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "standing"
+   }
+  },
+  {
+   "id": "promise-sheet",
+   "building": "land",
+   "name": "A sheet with a promise",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A sheet of parchment on a stand.",
+   "assumed": [
+    "The sheet itself. Its lines are not real words. No original is known."
+   ],
+   "sources": [
+    {
+     "id": "assurance",
+     "says": "Lives, goods, churches and crosses are safe; no one is forced in matters of faith."
+    }
+   ],
+   "why": "The text is known only from later books.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "standing"
+   }
+  },
+  {
+   "id": "two-coins",
+   "building": "land",
+   "name": "Money of two empires",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Gold, silver and copper on one table.",
+   "assumed": [
+    "The coins and the table."
+   ],
+   "sources": [
+    {
+     "id": "early-muslim",
+     "says": "For many years after this the daily life of the city went on as before."
+    }
+   ],
+   "why": "New coins with Arabic words came only about sixty years later.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "standing"
+   }
+  },
+  {
+   "id": "caravan",
+   "building": "land",
+   "name": "Camels in the yard",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Two camels and some sacks.",
+   "assumed": [
+    "All of it."
+   ],
+   "sources": [
+    {
+     "id": "arculf",
+     "says": "At the yearly fair the streets were full of camels, horses, donkeys and oxen."
+    }
+   ],
+   "why": "The traveller Arculf writes of the camels, and of the dirt they leave.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "standing"
+   }
+  },
+  {
+   "id": "cleared-rock",
+   "building": "land",
+   "name": "The hill, half cleared",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Earth, broken stone and old wood are carried off. The rock lies open again.",
+   "assumed": [
+    "How deep the rubbish lay, where the heaps were, the tools.",
+    "How much of the rock was covered."
+   ],
+   "sources": [
+    {
+     "id": "eutychius",
+     "says": "Dirt had been thrown over the rock until it was a great heap. All helped to carry it away."
+    },
+    {
+     "id": "geniza-seventy",
+     "says": "Whenever a part was free, the elders were asked: is this the rock?"
+    }
+   ],
+   "why": "The rock is now under the Dome of the Rock.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "standing"
+   }
+  },
+  {
+   "id": "cloak",
+   "building": "land",
+   "name": "A cloak full of earth",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A cloak on the ground, with earth and sherds in it.",
+   "assumed": [
+    "Whose it is: no one’s. We do not show Umar."
+   ],
+   "sources": [
+    {
+     "id": "eutychius",
+     "says": "Umar filled his own cloak with earth, and the others did as he did."
+    }
+   ],
+   "why": "A later story, but told by Christians, Jews and Muslims alike.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "standing"
+   }
+  },
+  {
+   "id": "plank-house",
+   "building": "land",
+   "name": "The house of planks",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A plain hall for prayer: old columns, great beams, walls and a roof of boards.",
+   "assumed": [
+    "Its exact place, size and plan. Scholars differ; some look for it elsewhere on the hill.",
+    "That it was being built in this very year: Arculf saw it about thirty years later."
+   ],
+   "sources": [
+    {
+     "id": "arculf",
+     "says": "Raised planks and great beams on some remains of ruins; room for three thousand."
+    },
+    {
+     "id": "mourad",
+     "says": "The choice of a place to pray belongs to Umar’s visit."
+    }
+   ],
+   "why": "The Aqsa Mosque stands in the south of the hill today.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "standing"
+   }
+  },
+  {
+   "id": "left-sandals",
+   "building": "land",
+   "name": "A row of sandals",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Sandals at the edge of the mats.",
+   "assumed": [
+    "All of them."
+   ],
+   "sources": [
+    {
+     "id": "kaab",
+     "says": "In the story of the argument, Kaab takes off his sandals, out of respect for the place."
+    }
+   ],
+   "why": "Shoes are still left at the edge of the mats.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "standing"
+   }
+  },
+  {
+   "id": "tiberias-families",
+   "building": "land",
+   "name": "Families from Tiberias",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Awnings, an oven, bundles, goats, and the first stones of a house.",
+   "assumed": [
+    "All of it, and where exactly they settled."
+   ],
+   "sources": [
+    {
+     "id": "geniza-seventy",
+     "says": "Seventy families. They asked for the south of the city, near the water and the gates of the Temple."
+    },
+    {
+     "id": "early-muslim",
+     "says": "Other accounts say that the agreement kept Jews out."
+    }
+   ],
+   "why": "Jews lived in this part of the city in the next centuries.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "standing"
+   }
+  },
+  {
+   "id": "scroll-chest",
+   "building": "land",
+   "name": "A scroll",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A scroll on a small chest, half covered with a cloth.",
+   "assumed": [
+    "The scroll and the chest."
+   ],
+   "sources": [
+    {
+     "id": "geniza-seventy",
+     "says": "The families came to live near the place of the Temple."
+    }
+   ],
+   "why": "We show no words on it.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "standing"
+   }
+  },
+  {
+   "id": "desert-tents",
+   "building": "land",
+   "name": "Tents on the mount",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Long tents of goat hair, and camels.",
+   "assumed": [
+    "All of it. Where the army camped is not known."
+   ],
+   "sources": [
+    {
+     "id": "early-muslim",
+     "says": "The army came from the camp at Jabiya, east of the Jordan."
+    }
+   ],
+   "why": "Tents like these are still woven by hand.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "standing"
+   }
+  },
+  {
+   "id": "hill-workers",
+   "building": "land",
+   "name": "People who carry earth",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Men with baskets, in a line to the eastern edge.",
+   "assumed": [
+    "Every one of them."
+   ],
+   "sources": [
+    {
+     "id": "eutychius",
+     "says": "Baskets, cloaks and shields."
+    },
+    {
+     "id": "geniza-seventy",
+     "says": "Jews among them."
+    }
+   ],
+   "why": "The books agree that many hands did it.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "standing"
+   }
+  },
+  {
+   "id": "umar-neighbours",
+   "building": "land",
+   "name": "People close by",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A woman with a lamp, a young carrier, a tribesman, an old man from Tiberias, a mother and her girl, a clerk, a carpenter.",
+   "assumed": [
+    "Every face, body, dress and pose."
+   ],
+   "sources": [
+    {
+     "id": "geniza-seventy",
+     "says": "The elders and the families."
+    },
+    {
+     "id": "eutychius",
+     "says": "Those who carried the earth."
+    }
+   ],
+   "why": "All of them are ours. Umar, Sophronius and Kaab are only spoken of.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "standing"
+   }
+  },
+  {
+   "id": "city-folk",
+   "building": "land",
+   "name": "People of the city",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "People in the streets and in the church.",
+   "assumed": [
+    "Every one of them."
+   ],
+   "sources": [
+    {
+     "id": "early-muslim",
+     "says": "Most of them were Christians, and stayed so for centuries."
+    }
+   ],
+   "why": "No one knows their names.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "standing"
    }
   }
  ],
@@ -6534,6 +7464,23 @@
    "sources": [
     "egeria"
    ]
+  },
+  {
+   "name": "Umar, Sophronius and Kaab",
+   "why": "They are honoured people, and no one drew them in their own time. The guide tells of them; no figure here is one of them.",
+   "sources": [
+    "eutychius",
+    "kaab"
+   ]
+  },
+  {
+   "name": "The killings of 614 and of 630",
+   "why": "We tell of them at the cave and show neither the dead nor their bones.",
+   "sources": [
+    "strategius",
+    "avni-614",
+    "expelled-630"
+   ]
   }
  ],
  "marks": [],
@@ -6572,7 +7519,6 @@
   "palace",
   "western-city",
   "cistern",
-  "city-people",
   "those-who-stayed",
   "second-temple",
   "second-court",
@@ -6647,7 +7593,28 @@
   "olives-churches",
   "guest-house",
   "feast-people",
-  "feast-guests"
+  "feast-guests",
+  "city-people",
+  "western-gate",
+  "byzantine-wall",
+  "herod-tower",
+  "west-road",
+  "mamilla-chapel",
+  "names-mosaic",
+  "mamilla-cave",
+  "promise-sheet",
+  "two-coins",
+  "caravan",
+  "cleared-rock",
+  "cloak",
+  "plank-house",
+  "left-sandals",
+  "tiberias-families",
+  "scroll-chest",
+  "desert-tents",
+  "hill-workers",
+  "city-folk",
+  "umar-neighbours"
  ],
  "finds": [],
  "music": [],
@@ -6870,7 +7837,8 @@
   "herod": [],
   "ashes": [],
   "aelia": [],
-  "feast": []
+  "feast": [],
+  "umar": []
  },
  "path": {
   "hill": [
@@ -12774,6 +13742,745 @@
     "lens": 1.9,
     "upright": 1.1
    }
+  ],
+  "umar": [
+   {
+    "title": "The open gate",
+    "at": [
+     -740,
+     -200.6
+    ],
+    "look": [
+     -706,
+     -196,
+     31.4
+    ],
+    "via": [],
+    "elements": [
+     "western-gate",
+     "byzantine-wall",
+     "herod-tower",
+     "west-road",
+     "city-folk"
+    ],
+    "text": "Jerusalem, about the year six hundred and thirty-eight, an afternoon in spring. This is the western gate. There is a cross over the arch, and the doors stand open. For four years a new army has moved through this land. Arabs, from the south, with a young faith: Islam. Jerusalem was cut off, and no help came. Then its old bishop, Sophronius, agreed to hand it over, against a promise. Books written long after tell that the caliph himself, Umar, came to receive it, dusty from the road, in worn clothes of camel hair. And the oldest book we have says one thing clearly: the people asked for an oath, and then they gave up the city. To feel what that was worth, we go to a cave first.",
+    "know": "The year is argued: 636, 637 or 638. By which gate he came, no one wrote down. The oldest account is that of Sebeos, an Armenian of the same century.",
+    "shows": [
+     {
+      "on": "There is a cross",
+      "look": [
+       -706,
+       -196,
+       34.2
+      ]
+     },
+     {
+      "on": "Then its old bishop",
+      "look": [
+       -704,
+       -196,
+       29
+      ]
+     }
+    ],
+    "lens": 1.15,
+    "upright": 1.0
+   },
+   {
+    "title": "God knows their names",
+    "at": [
+     -830.5,
+     -205.75
+    ],
+    "look": [
+     -830.5,
+     -200.9,
+     7.75
+    ],
+    "via": [
+     [
+      -760,
+      -203
+     ],
+     [
+      -800,
+      -209
+     ],
+     [
+      -818,
+      -212.6
+     ],
+     [
+      -830.5,
+      -213.4
+     ],
+     [
+      -830.5,
+      -209
+     ]
+    ],
+    "elements": [
+     "mamilla-chapel",
+     "names-mosaic",
+     "mamilla-cave",
+     "umar-neighbours"
+    ],
+    "text": "Twenty-four years ago, in six hundred and fourteen, the Persians took this city by storm. A monk, Strategius, tells of a man, Thomas, who buried the dead, and counted them: more than sixty thousand. No one can check that number. But this cave is real. Behind the square opening lay hundreds of people, most of them young, more women than men. Someone built this room before it, and wrote a prayer in small stones: for the redemption and salvation of those, God knows their names. There was no list. Strategius blames the Jews of the city for part of it. That is one side’s voice, in grief. And sixteen years later, when the emperor was back, Jews were killed, and driven out. Hate had gone round in a circle.",
+    "know": "The cave was found in the years around 1990. Its latest coin is from just before 614. The number of the dead differs from copy to copy of the book.",
+    "shows": [
+     {
+      "on": "Behind the square opening",
+      "look": [
+       -830.5,
+       -199.8,
+       8.0
+      ]
+     },
+     {
+      "on": "Someone built this room",
+      "look": [
+       -830.5,
+       -201.1,
+       7.3
+      ]
+     }
+    ],
+    "lens": 1.2,
+    "upright": 1.0
+   },
+   {
+    "title": "What was promised",
+    "at": [
+     -528.6,
+     131.5
+    ],
+    "look": [
+     -534.6,
+     131.3,
+     15.6
+    ],
+    "via": [
+     [
+      -830.5,
+      -209
+     ],
+     [
+      -830.5,
+      -213.4
+     ],
+     [
+      -818,
+      -212.6
+     ],
+     [
+      -800,
+      -209
+     ],
+     [
+      -760,
+      -203
+     ],
+     [
+      -730,
+      -199
+     ],
+     [
+      -712,
+      -196
+     ],
+     [
+      -700,
+      -194.3
+     ],
+     [
+      -690,
+      -192
+     ],
+     [
+      -650,
+      -170
+     ],
+     [
+      -600,
+      -140
+     ],
+     [
+      -500,
+      -110
+     ],
+     [
+      -450,
+      -92
+     ],
+     [
+      -418,
+      -78.5
+     ],
+     [
+      -404,
+      -72
+     ],
+     [
+      -404,
+      0
+     ],
+     [
+      -404,
+      60
+     ],
+     [
+      -404,
+      118
+     ],
+     [
+      -409,
+      131
+     ],
+     [
+      -420,
+      131
+     ],
+     [
+      -436,
+      131
+     ],
+     [
+      -450,
+      131.5
+     ],
+     [
+      -482.2,
+      132.5
+     ],
+     [
+      -482.2,
+      147.3
+     ],
+     [
+      -495.2,
+      147.3
+     ],
+     [
+      -495.2,
+      143
+     ],
+     [
+      -506,
+      138
+     ],
+     [
+      -514,
+      131.5
+     ],
+     [
+      -524,
+      131.5
+     ]
+    ],
+    "elements": [
+     "round-hall",
+     "tomb-house",
+     "promise-sheet",
+     "great-church"
+    ],
+    "text": "The great church burned in the year of the storm. A monk, Modestus, mended it, and the lamps are lit again. On the stand lies a sheet, as we imagine it. A text has come down to us as Umar’s promise to the people of this city. Their lives are safe, it says, their goods, their churches and their crosses, and no one will be forced in matters of faith. How much of it is his own wording is argued. And it had a price: a yearly tax for all who were not Muslims, and a lower place. And a story, written down much later: Umar was in this church when the hour of prayer came. He would not pray in it, so that no one could ever take it from the Christians in his name. And it is a church to this day.",
+    "know": "The text stands in the history of al-Tabari, some 270 years later. The story of the refused prayer comes from Christian writers; some scholars think that they invented it.",
+    "shows": [
+     {
+      "on": "On the stand lies",
+      "look": [
+       -532.2,
+       133.4,
+       15.0
+      ]
+     },
+     {
+      "on": "And it is a church",
+      "look": [
+       -540,
+       131,
+       18.5
+      ]
+     }
+    ],
+    "lens": 1.25,
+    "upright": 1.0
+   },
+   {
+    "title": "The same yard",
+    "at": [
+     -390.2,
+     216.3
+    ],
+    "look": [
+     -383.6,
+     213.6,
+     12.6
+    ],
+    "via": [
+     [
+      -524,
+      131.5
+     ],
+     [
+      -514,
+      131.5
+     ],
+     [
+      -506,
+      138
+     ],
+     [
+      -495.2,
+      143
+     ],
+     [
+      -495.2,
+      147.3
+     ],
+     [
+      -482.2,
+      147.3
+     ],
+     [
+      -482.2,
+      132.5
+     ],
+     [
+      -450,
+      131.5
+     ],
+     [
+      -436,
+      131
+     ],
+     [
+      -420,
+      131
+     ],
+     [
+      -409,
+      131
+     ],
+     [
+      -404.6,
+      140
+     ],
+     [
+      -404,
+      211.6
+     ],
+     [
+      -394.5,
+      211.8
+     ],
+     [
+      -391.6,
+      213.8
+     ]
+    ],
+    "elements": [
+     "pilgrims-inn",
+     "caravan",
+     "two-coins",
+     "umar-neighbours"
+    ],
+    "text": "Two hundred and fifty years ago we sat in this yard with the pilgrims. Who sits here now? On the table lie coins of two empires, Rome and Persia. They fought each other for a lifetime, and here both can buy you bread. Camels bring goods from the south. Most people here are Christians, and will be for hundreds of years. The change is small: a new guard at the gate, and the tax goes to someone else. Think of Sophronius, the old bishop. When he was young, he walked through Egypt and Syria with his friend John, and they gathered small stories about good people, and made a book of them. When John died, far away in Rome, he carried his friend home, to be buried here.",
+    "know": "The book is The Spiritual Meadow, by John Moschus. He died in Rome, most likely in 619, and was buried in a monastery near Bethlehem. The yard is ours.",
+    "shows": [
+     {
+      "on": "On the table lie",
+      "look": [
+       -384.2,
+       214.4,
+       12.5
+      ]
+     },
+     {
+      "on": "Camels bring goods from",
+      "look": [
+       -377,
+       207.5,
+       12.7
+      ]
+     }
+    ],
+    "lens": 1.25,
+    "upright": 1.0
+   },
+   {
+    "title": "Our place",
+    "at": [
+     11,
+     -19.5
+    ],
+    "look": [
+     2.5,
+     -3.5,
+     0.9
+    ],
+    "via": [
+     [
+      -391.6,
+      213.8
+     ],
+     [
+      -394.5,
+      211.8
+     ],
+     [
+      -404,
+      211.6
+     ],
+     [
+      -404,
+      150
+     ],
+     [
+      -404,
+      100
+     ],
+     [
+      -404,
+      50
+     ],
+     [
+      -404,
+      0
+     ],
+     [
+      -404,
+      -60
+     ],
+     [
+      -398,
+      -74.5
+     ],
+     [
+      -350,
+      -74.5
+     ],
+     [
+      -300,
+      -74.5
+     ],
+     [
+      -250,
+      -74.5
+     ],
+     [
+      -217,
+      -74.5
+     ],
+     [
+      -206,
+      -74.5
+     ],
+     [
+      -186,
+      -74.5
+     ],
+     [
+      -150,
+      -74.5
+     ],
+     [
+      -110,
+      -74.5
+     ],
+     [
+      -95.6,
+      -73.1
+     ],
+     [
+      -50,
+      -66
+     ],
+     [
+      20,
+      -66
+     ],
+     [
+      58.3,
+      -60
+     ],
+     [
+      58.3,
+      -44
+     ],
+     [
+      58.3,
+      -32
+     ],
+     [
+      46,
+      -29
+     ],
+     [
+      24,
+      -28
+     ],
+     [
+      14,
+      -22
+     ]
+    ],
+    "elements": [
+     "cleared-rock",
+     "summit",
+     "cloak",
+     "hill-workers",
+     "umar-neighbours"
+    ],
+    "text": "Our place. Look down: it is the bare rock, the same one as in our first scene. For more than five hundred years it lay under ruins, and then under rubbish. Old books tell how it came back. Umar asked for the place where the Temple had been. He filled his own cloak with earth, and threw it into the valley. Then all of them did it, with cloaks, and shields, and baskets. A page from Cairo says that Jews came to help, and that their elders knew the place. A Christian writer says it was the bishop who showed it. And an Armenian, the nearest in time, writes that Jews had already begun to pray here, and were sent away. Three memories, one rock. And in each of them, it was one’s own people who knew.",
+    "know": "Eutychius wrote about three hundred years later, the page from Cairo later still, Sebeos within a few decades. They cannot all be right.",
+    "shows": [
+     {
+      "on": "He filled his own",
+      "look": [
+       13.0,
+       -15.0,
+       2.9
+      ]
+     },
+     {
+      "on": "Three memories, one rock",
+      "look": [
+       1,
+       -1,
+       0
+      ]
+     }
+    ],
+    "lens": 1.0,
+    "upright": 1.0
+   },
+   {
+    "title": "The house of planks",
+    "at": [
+     41,
+     -186.5
+    ],
+    "look": [
+     43,
+     -207,
+     -3.4
+    ],
+    "via": [
+     [
+      24,
+      -28
+     ],
+     [
+      46,
+      -29
+     ],
+     [
+      58.3,
+      -32
+     ],
+     [
+      58.3,
+      -44
+     ],
+     [
+      58.3,
+      -60
+     ],
+     [
+      50,
+      -120
+     ],
+     [
+      44,
+      -160
+     ],
+     [
+      41,
+      -176
+     ]
+    ],
+    "elements": [
+     "plank-house",
+     "left-sandals",
+     "umar-neighbours"
+    ],
+    "text": "New boards on old stones. Arculf, a traveller from the west, saw this house some thirty years later, and did not think much of it: planks and great beams, he says, set up on ruins. But three thousand people could pray in it. It is the first mosque of Jerusalem that anyone describes. At the very beginning, Muslims had turned towards this city when they prayed. Then towards Mecca, in the south. A story tells of an argument. Kaab, who had been a Jew and was now a Muslim, said: let us stand behind the rock, so we face both. No, said Umar, and went to stand in front of it. So the rock is behind us now. There is no gold here, and no marble. There are mats of palm leaf, and a row of sandals.",
+    "know": "Arculf was here about 670 to 680. Whether the house was begun in Umar’s year, and where on the hill it stood, is argued. The argument with Kaab is in later books.",
+    "shows": [
+     {
+      "on": "There are mats of",
+      "look": [
+       44,
+       -196,
+       -5.2
+      ]
+     }
+    ],
+    "lens": 1.0,
+    "upright": 1.0
+   },
+   {
+    "title": "Seventy families",
+    "at": [
+     40.4,
+     -288.4
+    ],
+    "look": [
+     45.2,
+     -295.0,
+     -22.8
+    ],
+    "via": [
+     [
+      41,
+      -172
+     ],
+     [
+      20,
+      -160
+     ],
+     [
+      -5,
+      -153
+     ],
+     [
+      -5,
+      -272
+     ],
+     [
+      2,
+      -281
+     ],
+     [
+      20,
+      -284
+     ],
+     [
+      34,
+      -286
+     ]
+    ],
+    "elements": [
+     "tiberias-families",
+     "scroll-chest",
+     "umar-neighbours",
+     "double-gate"
+    ],
+    "text": "For five hundred years, Jews had been forbidden to live in this city, by Hadrian, and then by Christian emperors. It was not always kept, but it was the law. The page from Cairo tells it like a day at the market. The Jews ask for two hundred families. The bishop will allow fifty. Umar settles it: seventy. They come from Tiberias, and choose the south, near the water, and near the gates of the Temple. Other books say the opposite, that the agreement kept Jews out. But in the years that followed, they did live here. On the chest lies a scroll that has come all the way with them. There is bread, there are goats, and the first stones of a house. Nobody makes songs about a day like this. Perhaps someone should.",
+    "know": "The page was written some four centuries after the event. Historians who trust it place the settlement a few years later, about 641. The awnings and the oven are ours.",
+    "shows": [
+     {
+      "on": "On the chest lies",
+      "look": [
+       42.8,
+       -290.9,
+       -23.4
+      ]
+     },
+     {
+      "on": "There is bread, there",
+      "look": [
+       43.2,
+       -293.9,
+       -23.3
+      ]
+     }
+    ],
+    "lens": 1.2,
+    "upright": 1.0
+   },
+   {
+    "title": "A hill without a fire",
+    "at": [
+     762,
+     24
+    ],
+    "look": [
+     60,
+     70,
+     8
+    ],
+    "via": [
+     [
+      2,
+      -284
+     ],
+     [
+      8,
+      -284
+     ],
+     [
+      30,
+      -294
+     ],
+     [
+      72,
+      -300
+     ],
+     [
+      120,
+      -308
+     ],
+     [
+      180,
+      -326
+     ],
+     [
+      250,
+      -334
+     ],
+     [
+      318,
+      -330
+     ],
+     [
+      372,
+      -262
+     ],
+     [
+      440,
+      -160
+     ],
+     [
+      520,
+      -60
+     ],
+     [
+      575,
+      -20
+     ],
+     [
+      640,
+      -4
+     ],
+     [
+      705,
+      14
+     ]
+    ],
+    "elements": [
+     "hill",
+     "desert-tents",
+     "olives-churches",
+     "great-church",
+     "cleared-rock"
+    ],
+    "text": "Tents of goat hair, on the Mount of Olives. From here you see it all: the churches with their lead and gold, the smoke of ovens, and the hill, with people on it as small as ants. It was not a good end for everyone. Sophronius wept for his empire, and it is said that he died in that same spring. Those who paid the tax knew who ruled. But think of the other ages we saw: the fire of Babylon, the fire of Rome, the storm of the Persians. This time the city changed hands, and the morning after, almost everybody was still there. That is what a kept promise looks like. And the rock lies open to the sky. In some fifty years, a caliph will set a house over it, with a dome of gold.",
+    "know": "Sophronius died on 11 March 638 by some accounts. The Dome of the Rock bears the date of the year 72 of the Muslim calendar, 691 or 692. Where the army camped is not known.",
+    "shows": [
+     {
+      "on": "And the rock lies",
+      "look": [
+       0,
+       0,
+       2
+      ]
+     }
+    ],
+    "lens": 1.9,
+    "upright": 1.1
+   }
   ]
  },
  "sources": [
@@ -14092,6 +15799,126 @@
    "cite": "Tiny weights hint at pre-Muslim Christian presence on Temple Mount, The Times of Israel",
    "url": "https://www.timesofisrael.com/tiny-weights-hint-at-pre-muslim-christian-presence-on-temple-mount-archaeologists/",
    "note": "Pieces of this period in earth from the hill. Whether a church ever stood up there is argued, and its finder is not certain."
+  },
+  {
+   "id": "strategius",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Antiochus Strategos (Strategius), The Sack of Jerusalem in 614, translated by F. C. Conybeare, English Historical Review 25, 1910",
+   "url": "https://tertullian.org/fathers/antiochus_strategos_capture.htm",
+   "note": "A monk’s book on the Persian capture: the siege, the dead, and Thomas, who counted them. Modestus mended the churches. It blames the Jews of the city for killings: the voice of one side."
+  },
+  {
+   "id": "avni-614",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "G. Avni, The Persian Conquest of Jerusalem (614 CE): an archaeological assessment",
+   "url": "https://bibleinterp.arizona.edu/node/2487",
+   "note": "The cave about 120 metres west of the Jaffa Gate: hundreds of skeletons, mostly young, more women than men; a small chapel with an angel in its apse, three crosses in the floor and a prayer for those whose names God knows. The latest coin is of Phocas. No layer of ruin over the whole city."
+  },
+  {
+   "id": "sebeos",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Sebeos’ History, translated by R. Bedrosian, chapters 30 and 31",
+   "url": "https://www.attalus.org/armenian/seb9.htm",
+   "note": "An Armenian of the seventh century. The people of Jerusalem ask for an oath and then submit. Jews find the place of the Holy of Holies and build a place of prayer; the Ishmaelites drive them from it and make it their own."
+  },
+  {
+   "id": "theophanes-umar",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Theophanes, Chronicle, on Umar in Jerusalem, in Early Accounts of the Temple of Jerusalem, Loyola University Chicago",
+   "url": "https://avande1.sites.luc.edu/jerusalem/sources/theophanes.htm",
+   "note": "Umar comes in worn clothes of camel hair; the bishop lends him clean ones. Written about 813, against him."
+  },
+  {
+   "id": "eutychius",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Eutychius of Alexandria, on Umar in Jerusalem, in Early Accounts of the Temple of Jerusalem, Loyola University Chicago",
+   "url": "https://avande1.sites.luc.edu/jerusalem/sources/eutychius.htm",
+   "note": "Sophronius shows the place. Umar fills his cloak with dirt and throws it into the valley; all follow with cloaks and shields, until the rock is free. Written some three centuries later."
+  },
+  {
+   "id": "assurance",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Umar’s Assurance",
+   "url": "https://en.wikipedia.org/wiki/Umar%27s_Assurance",
+   "note": "The promise to the people of the city as the historian al-Tabari gives it: lives, goods, churches and crosses are safe, no one is forced. How much of it is old is argued."
+  },
+  {
+   "id": "early-muslim",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "History of Jerusalem during the Early Muslim period",
+   "url": "https://en.wikipedia.org/wiki/History_of_Jerusalem_during_the_Early_Muslim_period",
+   "note": "The surrender most likely in 637; the dispute over where to pray; the tax; the seventy families; a city that stayed mostly Christian for centuries. With the books of Gil, Goitein, Levy-Rubin and Avni behind each point."
+  },
+  {
+   "id": "geniza-seventy",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "A chronicle on paper from Cairo, T-S Ar.6.1, Princeton Geniza Project",
+   "url": "https://geniza.princeton.edu/en/documents/1281",
+   "note": "Jews help to clear the hill, and their elders point out the place. They ask for two hundred families, the patriarch offers fifty, Umar settles on seventy, from Tiberias. Written centuries later."
+  },
+  {
+   "id": "arculf",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Arculf in Adomnan, On the Holy Places, in Early Accounts of the Temple of Jerusalem, Loyola University Chicago",
+   "url": "https://avande1.sites.luc.edu/jerusalem/sources/arculf.htm",
+   "note": "About 670 to 680: a four-sided house of prayer of raised planks and great beams on the remains of ruins; it is said to hold three thousand people. He counts eighty-four towers in the city wall."
+  },
+  {
+   "id": "mourad",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "S. Mourad, The symbolism of Jerusalem in early Islam",
+   "url": "https://sophia.smith.edu/~smourad/SA%20Mourad--Umayyad%20Jerusalem.pdf",
+   "note": "Umar’s visit, the clearing and the choice of a place to pray are not doubted here; the words of the argument with Kaab are late."
+  },
+  {
+   "id": "kaab",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Ka’b al-Ahbar",
+   "url": "https://en.wikipedia.org/wiki/Ka%27b_al-Ahbar",
+   "note": "Kaab, a Jew who became a Muslim, proposes to pray north of the rock; Umar chooses the south. Some scholars take the quarrel for a later story."
+  },
+  {
+   "id": "first-qibla",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "R. Hoyland, Why was Jerusalem important to the first Muslims?",
+   "url": "https://blog.oup.com/2018/10/why-was-jerusalem-important-to-muslims/",
+   "note": "The first direction of prayer was Jerusalem; the Qur’an (2:142) speaks of the change."
+  },
+  {
+   "id": "sophronius",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Sophronius of Jerusalem",
+   "url": "https://en.wikipedia.org/wiki/Sophronius_of_Jerusalem",
+   "note": "Born in Damascus, friend of John Moschus, bishop from 634; his Christmas sermon when the road to Bethlehem was barred; poems of longing for the city. He died in March 638 by some accounts."
+  },
+  {
+   "id": "moschus",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "John Moschus",
+   "url": "https://en.wikipedia.org/wiki/John_Moschus",
+   "note": "Two friends walk through Egypt, Sinai and Syria and write down small stories of good people, called The Spiritual Meadow."
+  },
+  {
+   "id": "expelled-630",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Benjamin of Tiberias",
+   "url": "https://en.wikipedia.org/wiki/Benjamin_of_Tiberias",
+   "note": "After the emperor had won the land back, about 630, Jews were killed or driven from the city, against the promise he had made."
   }
  ],
  "crews": [
@@ -15673,6 +17500,246 @@
      1
     ]
    ]
+  },
+  {
+   "name": "umar",
+   "element": "umar-neighbours",
+   "phases": [
+    "umar"
+   ],
+   "at": [
+    -724,
+    -202
+   ],
+   "near": 70,
+   "who": [
+    [
+     "tribesman",
+     -723.5,
+     -203.4,
+     25.19,
+     2.94,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "umar",
+   "element": "umar-neighbours",
+   "phases": [
+    "umar"
+   ],
+   "at": [
+    -830,
+    -203
+   ],
+   "near": 40,
+   "who": [
+    [
+     "keeper",
+     -828.1,
+     -202.9,
+     7.31,
+     2.61,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "umar",
+   "element": "umar-neighbours",
+   "phases": [
+    "umar"
+   ],
+   "at": [
+    -531,
+    134
+   ],
+   "near": 45,
+   "who": [
+    [
+     "clerk",
+     -532.9,
+     134.9,
+     13.81,
+     -0.92,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "umar",
+   "element": "umar-neighbours",
+   "phases": [
+    "umar"
+   ],
+   "at": [
+    -385,
+    214
+   ],
+   "near": 55,
+   "who": [
+    [
+     "tribesman",
+     -383.2,
+     216.1,
+     11.66,
+     -2.05,
+     1
+    ],
+    [
+     "clerk",
+     -382.1,
+     214.9,
+     11.66,
+     -2.91,
+     1
+    ],
+    [
+     "girl",
+     -380.6,
+     208.9,
+     11.66,
+     -0.59,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "umar",
+   "element": "umar-neighbours",
+   "phases": [
+    "umar"
+   ],
+   "at": [
+    10,
+    -14
+   ],
+   "near": 60,
+   "who": [
+    [
+     "carrier",
+     8.4,
+     -14.9,
+     0.75,
+     -0.36,
+     1
+    ],
+    [
+     "elder",
+     4.9,
+     -13.4,
+     -1.41,
+     1.9,
+     1
+    ],
+    [
+     "tribesman",
+     14.4,
+     -13.9,
+     2.73,
+     -2.44,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "umar",
+   "element": "umar-neighbours",
+   "phases": [
+    "umar"
+   ],
+   "at": [
+    41,
+    -191
+   ],
+   "near": 50,
+   "who": [
+    [
+     "carpenter",
+     36.9,
+     -191.2,
+     -5.67,
+     0.45,
+     1
+    ],
+    [
+     "elder",
+     46.4,
+     -194.3,
+     -5.67,
+     -1.81,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "umar",
+   "element": "umar-neighbours",
+   "phases": [
+    "umar"
+   ],
+   "at": [
+    44,
+    -293
+   ],
+   "near": 60,
+   "who": [
+    [
+     "mother",
+     43.4,
+     -294.6,
+     -23.77,
+     2.26,
+     1
+    ],
+    [
+     "elder",
+     43.9,
+     -291.3,
+     -23.77,
+     2.47,
+     1
+    ],
+    [
+     "girl",
+     40.9,
+     -292.4,
+     -23.77,
+     0.72,
+     1
+    ],
+    [
+     "carpenter",
+     34.2,
+     -296.4,
+     -23.77,
+     0.73,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "umar",
+   "element": "umar-neighbours",
+   "phases": [
+    "umar"
+   ],
+   "at": [
+    756,
+    26
+   ],
+   "near": 60,
+   "who": [
+    [
+     "tribesman",
+     757.4,
+     27.4,
+     28.41,
+     -1.62,
+     1
+    ]
+   ]
   }
  ],
  "opens": "hill",
@@ -15689,6 +17756,7 @@
   "herod",
   "ashes",
   "aelia",
-  "feast"
+  "feast",
+  "umar"
  ]
 }
