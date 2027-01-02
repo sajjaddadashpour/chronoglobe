@@ -1,10 +1,10 @@
 {
  "_doc": "Written by tools/places/build.mjs. Do not edit.",
  "inputs": {
-  "public/places/one-hill/place.json": "f92eddfc90e726f03c426b99f3bc08322db101d0259d09fe80f72d2c37b20909",
+  "public/places/one-hill/place.json": "68209795b7c2c9be501a2c11d449a92b87a205d4ceae73b45d6f9a92c3c2b919",
   "tools/places/lib.mjs": "49389c6af8b40e3a448ed0dd42ab0adebd50e2d4462e88827b0b6a016e987f0a",
   "tools/places/spread.mjs": "5bdefe06859a5e4f0df5bff28c57e802942f9be3744a3d2125c3dcb5821bfdaf",
-  "tools/places/one-hill/model.mjs": "7f647395ceac49d343ced452f3c08cbe35e9c07dab8eb9d12ddd1fe26d3ece2a",
+  "tools/places/one-hill/model.mjs": "d69adb3238846cf5c10122f05ee95c750185a6832ebd159f5cae6cd5217a567e",
   "tools/places/one-hill/terrain.json": "8bd6b638a7cb4cec0769e4dfcb10a26b930338237329f0d8cefcaa98391291ba",
   "public/places/one-hill/reliefs.json": "87d063d796ca95df82f3df074517d81a4b69bb38b767b0ef2b41ad1b8cff528a",
   "tools/places/plants.mjs": "e65fe9749fe42039110b96da010ae0a87e74d9e7ee62629e3962f507d7f0d2c0",
@@ -13,11 +13,14 @@
   "tools/places/one-hill/city.mjs": "08156bb262a5ba93164645eaaa72eecacd59ac7e371a0d6c30866fd7c5ad255d",
   "tools/places/one-hill/contours.json": "a26e977bd467689758cd3cbb6a4a6cd5c0aacc2df1434efde5d72fc2c6486500",
   "tools/places/one-hill/dome.mjs": "68c4ab6b3f4d418a6b757a1195bb097d112688ee8f9fb5a51a2f0bc49599d6f8",
+  "tools/places/one-hill/early-flint.json": "ed15b7ddbe1166365450b9cc7a2ea06ab1c59fc96f1022b2014b6c0a9e93bb3a",
+  "tools/places/one-hill/early-motza.json": "5a010f47c1020e8cffea7b6d4f1a78fd9a8fb81e6ea87bf610e0fd9ba3e25cd9",
+  "tools/places/one-hill/early.mjs": "af89417001dbdb5c9cb3a6e068d9ce6aa52cfbcc346fe8cd4de549d06f49e4c5",
   "tools/places/one-hill/feast.mjs": "d9360067576fe086c024246fc8f0ee1a426ab14b656fe9839a9a40beee52ad23",
-  "tools/places/one-hill/growth.mjs": "7b5e0d2dfd8014538ce2c7fdff6293f509629804ceb700ca87c207a0fc549d20",
+  "tools/places/one-hill/growth.mjs": "0a2945c0c6edf084ed877a9a87d5b7c244af63219790f179571797bbeee37de2",
   "tools/places/one-hill/herod.mjs": "6defefd25ad2580bd0e37abdccfc3674a1ffe87651ad9c2bb9aac2dfd25744ff",
   "tools/places/one-hill/household.mjs": "31271eee8eeb5e7094f16a5e1188f69a47035e061f62b34b1db5006b2424b421",
-  "tools/places/one-hill/land.mjs": "8c8536d6cc0c224fa738dcee8de174060f53749660face3f6803aea3afae0152",
+  "tools/places/one-hill/land.mjs": "0f6b498e45b39b70646d34791052874e081fc0a96c1f237a5d5f0e2a4d93dec9",
   "tools/places/one-hill/letters.mjs": "5f9ffe388ea36f0e521b8cfd40c50aa1a0ce4569e441c27e4dbba8df28a75296",
   "tools/places/one-hill/life.mjs": "819a5a8029fc4f2473fdde83c44db98a64f7913531fdfcddefc5d3913f94ee2c",
   "tools/places/one-hill/lights.mjs": "72d7502a1c55eb10e00c95021c895fc9d341c32d1c8533b07250d46bb8e298a6",
@@ -29,6 +32,7 @@
   "tools/places/one-hill/return.mjs": "03be41dfbeb13b92f31b13560d97690c10b68bfd7e120e4835586ca6bcc6a5ae",
   "tools/places/one-hill/rocks.mjs": "0e926cb04198213e82055625c155e936404c50fdb48c7cefdfc74b81d23b511d",
   "tools/places/one-hill/ruin.mjs": "99565afce7b1178c20ebebd5a3d23a246e7a6d532e21bef9ca455a4cfdad3df5",
+  "tools/places/one-hill/sea.mjs": "75e22976169b3f3dd383457e6334755ad303de77ef5a9dac8ee83b1ec9fb9a7f",
   "tools/places/one-hill/temple.mjs": "a3deb68e8538359b7353ae160d4c5aeed79529fb6548dfa9aa1035abee3a4b7e",
   "tools/places/one-hill/threshing.mjs": "c7956b7e39cecef4a3d42f977ed5e4a7d6fb599c1c2163a2f4ccae66bb611297",
   "tools/places/one-hill/town.mjs": "587e53d4d6e6d5cdbd7a9a4d8bcbb5c7b01d8c4669e3cc4ad1ebeaabe8051b83",
@@ -40,6 +44,65 @@
   "tools/places/solid.mjs": "00ceaa76b740046b72ebf5663beb29abf658d7b86af8b9e154184047717f08c6"
  },
  "phases": {
+  "sea": {
+   "elements": [
+    "few-corals",
+    "green-algae",
+    "lime-mud",
+    "sea-snails",
+    "shell-reef",
+    "three-toed-tracks",
+    "warm-sea"
+   ],
+   "triangles": 11489752,
+   "bytes": 3319616,
+   "shape": "c1a1a29a74768c361a728b377358f0fab0f368bebb04a5b5c8c90964a5f27579",
+   "files": {
+    "model-sea.glb": "dc0cdf6cfc9d0a21a64ff7e7f62d1412af3985af78e80de9e3822f2829eb17a9",
+    "walk-sea.json": "f1a7356b3c9e8faf0cd8b6120e202981f35c88bf97dcc55f98adf5f35b863a4d",
+    "nature-sea.bin.gz": "c51844458ba5e9b6843267f72b5fe226ebd1a56e9af55b274f94a426dea9aa0f"
+   }
+  },
+  "flint": {
+   "elements": [
+    "camp-fire",
+    "early-deer",
+    "early-woods",
+    "flint-bed",
+    "flint-floor",
+    "flint-ridge",
+    "scraped-hide"
+   ],
+   "triangles": 12928708,
+   "bytes": 2995296,
+   "shape": "1689c49ddf235cb30f8325eb65da5201f5bbc13a21a9e4aa0984ea06398a6cd7",
+   "files": {
+    "model-flint.glb": "b07afbb62e61aa2792125466036fa56949234b64c3ed10e3d63b038905a12ba7",
+    "walk-flint.json": "c80c82e34e12d387df4b4dffd9ab6b900ff57312365a13f5d6013ff4b7231d76",
+    "nature-flint.bin.gz": "f98557ecad562f3bae55fbbaf009518cbbb740496c2f4801cd5e5a8e7425743f"
+   }
+  },
+  "motza": {
+   "elements": [
+    "lime-floor",
+    "motza-beasts",
+    "motza-finds",
+    "motza-grave",
+    "motza-hearth",
+    "motza-houses",
+    "motza-land",
+    "motza-woods",
+    "motza-work"
+   ],
+   "triangles": 12503146,
+   "bytes": 3203736,
+   "shape": "82cd74db125ae511ad2973bf75388e6c39435a407ca497afe8a1aa07091bfd19",
+   "files": {
+    "model-motza.glb": "acbce62ba2d0447cc87d777ca4b30d68f23ca64e822b49ec2e4b4ab27f2659f2",
+    "walk-motza.json": "6cb3c8a1b46ebfde2469a85cf0bdd489ecfa36fba6c5244af267ea1ed0257508",
+    "nature-motza.bin.gz": "4a52115207e5f12583a7844c4be8654c4c3c5700374d58c21926268dd816103b"
+   }
+  },
   "hill": {
    "elements": [
     "almonds",

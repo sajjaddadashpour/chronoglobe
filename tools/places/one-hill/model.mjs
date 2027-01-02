@@ -23,6 +23,8 @@ import * as TRAV from './traveller.mjs';
 import * as RANS from './ransom.mjs';
 import * as MAML from './mamluk.mjs';
 import * as RAIN from './rain.mjs';
+import * as DEEP from './sea.mjs';
+import * as EARLY from './early.mjs';
 import { GATE, PASS, STREET, TOWER, WAYOUT, POOL, PRESS, FLOOR, inBig, inCity, isReturn, isHerod, inDitch, inMansion, inMantle, inTerrace, inRuler, span, toLane, within } from './townplan.mjs';
 
 const leaf = plants.leaf, one = { surface: 'cloth', rough: .85, leaf: 9, matte: 1 }, petal = colour => ({ colour, surface: 'cloth', rough: .7 });
@@ -85,9 +87,14 @@ added.mamluk = { ...added.ransom, redstone: dyed('ashlar', 'c48f7a'), rooftile: 
 const glazed = colour => ({ colour, surface: 'cloth', tile: .6, rough: .28, bump: .12 }), sooted = (m, colour) => ({ ...added.mamluk[m], colour });
 added.rain = { ...added.mamluk, plaster: sooted('plaster', 'e6d9c0'), tileblue: glazed('1f3f8a'), tilesky: glazed('3f93b8'), tilewhite: glazed('eef0ec'), tilegreen: glazed('2f7f70'), tileyellow: glazed('d6ac48'), sooty: sooted('ashlar', '3c342e'), sooty2: sooted('ashlar', '4c4138'), sooty3: sooted('limewhite', 'b9ab92'), wallwarm: sooted('ashlarwarm', 'fff2dc'), wallgrey: sooted('ashlar', 'fbfaf6'), wallpale: sooted('ashlarpale', 'ffffff'), wheatsoup: cloth('d8b27a', { rough: .35 }), copperpan: { ...added.mamluk.oldbronze, colour: 'a8643c' }, sackcloth: cloth('b89a6c', { bump: .9 }), palewood2: { colour: 'a98654', surface: 'cloth', rough: .6 }, rodred: cloth('b0322a', { rough: .5 }), paperwhite: cloth('f2ecdc'), inkblack: cloth('24201e'), wallcream: cloth('efe4cc', { bump: .1 }), wallrose: cloth('c99a84', { bump: .1, rough: .5 }), heaven: cloth('28509a', { bump: .1 }), daywhite: { ...cloth('ffffff'), rough: 1 }, tentdark: cloth('5a5348', { bump: .7 }), plateglass: { colour: '5f7468', surface: 'cloth', rough: .08 }, charred2: sooted('timber', '2c2622'), charred: added.ashes.charred, scorched: added.aelia.scorched };
 shape((x, y, z, phase) => phase === 'rain' ? RAIN.cuts(x, y, UMAR.cuts(x, y, feastCuts(x, y, z), false)) : phase === 'mamluk' ? MAML.cuts(x, y, UMAR.cuts(x, y, feastCuts(x, y, z), false)) : phase === 'ransom' ? RANS.cuts(x, y, UMAR.cuts(x, y, feastCuts(x, y, z), false)) : phase === 'traveller' ? TRAV.cuts(x, y, UMAR.cuts(x, y, feastCuts(x, y, z), false)) : phase === 'dome' ? UMAR.cuts(x, y, feastCuts(x, y, z), false) : phase === 'umar' ? UMAR.cuts(x, y, feastCuts(x, y, z)) : phase === 'feast' ? feastCuts(x, y, z) : phase === 'aelia' ? AELIA.cuts(x, y, HEROD.cuts(x, y, z)) : phase === 'ashes' ? ASHES.cuts(x, y, HEROD.cuts(x, y, z)) : HEROD.cuts(x, y, z));
+// about 90 million years ago: mud and shells of lime
+const limy = (colour, more = {}) => ({ colour, surface: 'speckled', tile: 1.9, rough: .94, bump: .8, ...more });
+Object.assign(added, EARLY.earlyMaterials);
+added.sea = { limewet: limy('ddd1b6', { tile: 1.5, bump: .5, rough: .7 }), limemud: limy('fbf6e8', { tile: 1.5, bump: .5 }), sea: { colour: '2f6f78', surface: 'cloth', rough: .06 }, shell: limy('e6d3ae', { tile: .5 }), shellwarm: limy('dba588', { tile: .5 }), shellgrey: limy('efe9da', { tile: .5 }), algae: limy('7f9a4c', { surface: 'cloth', tile: .4, rough: .7 }), algae2: limy('a3a85e', { surface: 'cloth', tile: .4, rough: .7 }), coral: limy('c77a5c', { tile: .3, bump: 1.4 }) };
 export function build(S, place) {
+  if (S.phase === 'sea') return DEEP.build(S, place); if (S.phase === 'flint' || S.phase === 'motza') return EARLY[S.phase](S, place);
   setAge(S.phase); if (isHerod(S.phase)) return herod(S, place); if (S.phase !== 'hill') return town(S, place, S.phase === 'letters', S.phase === 'threshing' || S.phase === 'temple' || isReturn(S.phase) || inCity(S.phase), S.phase === 'temple' || isReturn(S.phase) || inCity(S.phase));
-  const stops = place.path[S.phase], P = [place.phases[0].start.at]; for (const s of stops) P.push(...s.via, s.at); const way = toLine(P), eyes = stops.map(s => [s.at, s.look]);
+  const stops = place.path[S.phase], P = [place.phases.find(p => p.id === 'hill').start.at]; for (const s of stops) P.push(...s.via, s.at); const way = toLine(P), eyes = stops.map(s => [s.at, s.look]);
   const wobble = (x, y) => way(x, y), clear = (x, y) => way(x, y);
   // from each stop the view is open for a stretch towards what it speaks of
   const open = (x, y) => eyes.some(([a, b]) => { const dx = x - a[0], dy = y - a[1], d = Math.hypot(dx, dy), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, u = (dx * (b[0] - a[0]) + dy * (b[1] - a[1])) / l; const e = dx * .76 - dy * .65, f = Math.abs(dx * .65 + dy * .76); /* and no tree stands between the visitor and the sun */ return d < 5 || (e > 0 && e < 24 && f < 6) || (u > 0 && u < Math.min(l + 6, 95) && u / d > .86); });

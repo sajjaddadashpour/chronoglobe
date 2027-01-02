@@ -40,7 +40,7 @@ def today():
 def modern(D, x, y, blur):
     e, n = x * math.cos(TURN) - y * math.sin(TURN), x * math.sin(TURN) + y * math.cos(TURN)
     la, lo = LAT + n / KY, LNG + e / KX
-    return map_coordinates(gaussian_filter(D, blur), [(32 - la) * 3600 - .5, (lo - 35) * 3600 - .5], order=1, mode='nearest')
+    return map_coordinates(gaussian_filter(D, blur) if blur else D, [(32 - la) * 3600 - .5, (lo - 35) * 3600 - .5], order=1, mode='nearest')
 
 
 def rock(D, x0=-1040, x1=500, y0=-1240, y1=1300, r=6):

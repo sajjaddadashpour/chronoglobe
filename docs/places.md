@@ -597,7 +597,7 @@ publish no faith's age alone. Readers from the three faiths and an archaeologist
   his lines within 0.03 m at half of their points and 0.7 m at 99 of 100. Zero is the top of the rock, 743.7 m above the sea; the y axis runs 8.5 degrees west of true north, as the later platform does.
 - What the rock map cannot know: stone that people had cut away before 1867, and the rock between two shafts. The soil, the low steps of the slopes (up to half a metre), the cave mouth and the brook are ours.
 - Debated, and said so: how wooded the hills were, whether the first town began on the ridge or near the top, the age of the cave under the rock (left out).
-- Nobody is shown on the hill, because no house of this age has been found on it. The town of Motza, 5 km west, is only a thin smoke.
+- Nobody is shown on the hill, because no house of this age has been found on it. The town of Motza, about 7 km west, is only a thin smoke.
 - Order: `terrain.py`, `surfaces.py` (4 minutes), `sculptures.py`, `blanks.py` (empty files for people and carvings, which the viewer asks for), then `build.mjs`, `bake.py`, `fine.py`, `phones.py`,
   `narrate.py` and `check.mjs` as for any place.
 - New for every place: `soil` under `view.nature` (see the table), `nav.brooks` in the walking map (`[x, y, z, 0, height]`: running water that is heard but not drawn as a jet), and clear water keeps its bed
@@ -607,6 +607,24 @@ The trees are grown with `tools/places/trees.mjs`. Evergreen oaks have leaves of
 `crown_`), and every card takes most of its light from the way out of the crown. Give such leaves `matte: 1`, or the rounded light shines blue at the rim. The far copy of a tree needs its own
 light wood of plain bars (`farWood`): the thinned limbs of a grown tree are still thousands of triangles. Rock that must look broken gets flat, tilted pieces (`broken` in `rocks.mjs`); a smooth
 shell of rock, such as the cave, is hidden under single beds.
+
+## One Hill, before the first age: the sea, the first people, the neighbours
+
+Three scenes that come before 7000 BCE in the row of dates. The guide starts with the sea.
+
+- **About 90 million years ago** (`sea.mjs`): the shallow sea whose mud became the rock of the hill. Known: three-toed tracks at Beit Zayit, reefs of rudists, snails, a sea snake with legs from Ein Yabrud. Ours: where the bank lay, colours, plants, the company of the animals.
+- **About 250,000 years ago** (`early.mjs`, `flint`): a flint workshop at Ramat Rachel, four kilometres south of the hill. Known: 4,073 flints, 108 tools, 45 scrapers, 36 burnt pieces, no bones. **The number of years is our round guess**, the report gives only a span of cultures. All people, hides and the fire are ours. Whether the hill could be seen from the ridge was worked out from the heights of today.
+- **About 8400 BCE** (`early.mjs`, `motza`): the village at Motza, seven kilometres west. Known: curved and four-sided houses, red lime floors, nine graves, obsidian from Anatolia, a pendant with the face of a bird, a clay figure 30 mm high. Graves are told and not shown opened. On the hill itself nothing of that time was found, and the guide says so and says what that does not prove.
+- The second and third scenes have a land of their own (`early.py` writes `early-flint.json` and `early-motza.json`; `setLand` in `land.mjs`), with their own middle at 0, 0, 0. Nothing in them uses the plan of the hill.
+- People: `CREW=flint|motza python3 tools/places/one-hill/early_people.py <name>`, then `pack`.
+- To check: a prehistorian should read all three.
+
+### Under water (`public/places/deep.mjs`), for any place
+
+- Switched on by `S.nav.deep = { level, clear, swims }` in the scene: `level` is the height of the water, `clear` how fast red, green and blue are lost in it per metre, `swims` the companies of animals (`kind`, `n`, `at`, `r` the circle they swim, `speed`, `size`, `rise`).
+- Bright, neutral mud needs the surface `speckled`; `mudplaster` and `earth` turn orange under water. `view.ground.turf: -1` takes the grass away and `view.ground.stones: 0` the loose stones.
+- A shore must stand 1.5 m above the water or it is lost in the flight from above.
+- A part that the viewer draws by itself, such as these animals or a line of light, has a record with `drawn`, so that the test does not look for its shape in the model.
 
 ## One Hill, the second age: the first town, about 1780 BCE
 

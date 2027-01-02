@@ -244,6 +244,27 @@ class OneHill(unittest.TestCase):
         self.assertIsNone(p['phases'][-1]['to'])
         self.assertLessEqual({w[0] for c in p['crews'] if c['name'] in ('rain', 'hearth') for w in c['who']}, {'sapper', 'rodman', 'photographer', 'carrier', 'keeper', 'girl', 'woman', 'oldman', 'cook', 'child', 'doorkeeper', 'reader'})
 
+    def test_the_deep_past_says_what_is_not_known(self):
+        """Three scenes before 7000 BCE. Two of them are not on the hill, and what was not found there is said as plainly as what was."""
+        p = rules.load(SLUG)
+        self.assertEqual([x['id'] for x in p['phases'][:4]], ['sea', 'flint', 'motza', 'hill'])
+        self.assertEqual(p['opens'], 'sea')
+        self.assertIsNone(p['phases'][0]['from'])
+        for a, b in zip(p['phases'], p['phases'][1:]):
+            self.assertEqual(a['to'] + 1, b['from'], (a['id'], b['id']))
+        flint, motza = ([s['text'] for s in p['path'][i]] for i in ('flint', 'motza'))
+        for line in ('four kilometres from our hill', 'give or take many thousands'):
+            self.assertIn(line, flint[0])
+        self.assertIn('What you see is our picture', flint[2])
+        self.assertIn('No bone of a person of that time has been found in Jerusalem', flint[3])
+        self.assertIn('a round guess', flint[4])
+        self.assertIn('We do not show them', motza[4])
+        for line in ('nothing of their time has been found', 'we may not say that it was not'):
+            self.assertIn(line, motza[5])
+        known = {e['id']: e for e in p['elements']}
+        for i in ('flint-people', 'motza-people', 'camp-fire', 'motza-grave'):
+            self.assertEqual(known[i]['evidence'], 'illustration', i)
+
     def test_the_guide_leads_through_every_age(self):
         p = rules.load(SLUG)
         self.assertEqual(p['story'], [x['id'] for x in p['phases']])

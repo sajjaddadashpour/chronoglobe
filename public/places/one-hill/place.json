@@ -25,9 +25,127 @@
  },
  "phases": [
   {
+   "id": "sea",
+   "name": "Before the hill",
+   "from": null,
+   "to": -1000001,
+   "year": -90000000,
+   "date": "about 90 million years ago",
+   "text": "No hill, no city, no people. A warm, shallow sea, and on its floor the white mud that will become the rock of Jerusalem.",
+   "start": {
+    "at": [
+     73,
+     -67
+    ],
+    "look": [
+     40,
+     -42,
+     6.6
+    ],
+    "above": {
+     "from": [
+      330,
+      -280,
+      150
+     ],
+     "look": [
+      40,
+      -30,
+      4
+     ],
+     "r": 120,
+     "secs": 17
+    }
+   },
+   "sources": [
+    "meleke",
+    "bein-1976"
+   ],
+   "picture": "ages/sea.webp",
+   "invite": "the sea that made the rock"
+  },
+  {
+   "id": "flint",
+   "name": "Somebody comes by",
+   "from": -1000000,
+   "to": -10001,
+   "year": -250000,
+   "date": "about 250,000 years ago, a round guess",
+   "text": "A ridge four kilometres south of the hill. People come here for flint, sit by a fire and make tools. Their stones are among the oldest traces of people known to us from Jerusalem.",
+   "start": {
+    "at": [
+     22,
+     -25
+    ],
+    "look": [
+     2,
+     -3,
+     1.5
+    ],
+    "above": {
+     "from": [
+      190,
+      -215,
+      85
+     ],
+     "look": [
+      0,
+      0,
+      2
+     ],
+     "r": 120,
+     "secs": 17
+    }
+   },
+   "sources": [
+    "ramat-rachel-flint"
+   ],
+   "picture": "ages/flint.webp",
+   "invite": "the first people near the hill"
+  },
+  {
+   "id": "motza",
+   "name": "The neighbours",
+   "from": -10000,
+   "to": -8000,
+   "year": -8400,
+   "date": "about 8400 BCE",
+   "text": "A village at Motza, seven kilometres west of the hill: small houses, a floor painted red, hunters, beads, and graves in the court. On the hill itself nothing of this time has been found.",
+   "start": {
+    "at": [
+     19,
+     -11
+    ],
+    "look": [
+     -4,
+     -1,
+     1.74
+    ],
+    "above": {
+     "from": [
+      135,
+      -98,
+      58
+     ],
+     "look": [
+      -4,
+      1,
+      1
+     ],
+     "r": 90,
+     "secs": 16
+    }
+   },
+   "sources": [
+    "motza-2007"
+   ],
+   "picture": "ages/motza.webp",
+   "invite": "the neighbours, before the hill had any"
+  },
+  {
    "id": "hill",
    "name": "The bare hill",
-   "from": null,
+   "from": -7999,
    "to": -1851,
    "year": -7000,
    "date": "about 7000 BCE, a morning in early March",
@@ -1005,6 +1123,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "standing",
     "town": "standing",
     "letters": "standing",
@@ -1053,6 +1174,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "standing",
     "town": "standing",
     "letters": "standing",
@@ -1096,6 +1220,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "standing",
     "town": "standing",
     "letters": "standing",
@@ -1145,6 +1272,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "standing",
     "town": "standing",
     "letters": "standing",
@@ -1192,6 +1322,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "standing",
     "town": "standing",
     "letters": "standing",
@@ -1249,6 +1382,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "standing",
     "town": "absent",
     "letters": "absent",
@@ -1288,6 +1424,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "standing",
     "town": "standing",
     "letters": "standing",
@@ -1331,6 +1470,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "standing",
     "town": "standing",
     "letters": "standing",
@@ -1374,6 +1516,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "standing",
     "town": "standing",
     "letters": "standing",
@@ -1412,6 +1557,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "standing",
     "letters": "standing",
@@ -1456,6 +1604,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "standing",
     "letters": "standing",
@@ -1496,6 +1647,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "standing",
     "town": "absent",
     "letters": "absent",
@@ -1546,6 +1700,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "standing",
     "letters": "standing",
@@ -1613,6 +1770,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "standing",
     "letters": "standing",
@@ -1676,6 +1836,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "standing",
     "letters": "standing",
@@ -1715,6 +1878,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "standing",
     "letters": "standing",
@@ -1759,6 +1925,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "standing",
     "letters": "standing",
@@ -1798,6 +1967,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "standing",
     "letters": "standing",
@@ -1841,6 +2013,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "standing",
     "letters": "standing",
@@ -1890,6 +2065,9 @@
    ],
    "why": "The letters speak of his house. No wall of it has been found.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "standing",
@@ -1928,6 +2106,9 @@
    ],
    "why": "Presses like this are cut into the rock in many places in these hills. We know of none by this town that is dated to this time.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "standing",
@@ -1976,6 +2157,9 @@
    ],
    "why": "The letters name them or count them. How they looked is not known.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "standing",
@@ -2021,6 +2205,9 @@
    ],
    "why": "That it is there is certain. When it was built is argued: before David, in David’s time, or a century after.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -2103,6 +2290,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -2152,6 +2342,9 @@
    ],
    "why": "The ditch is certain. When it was begun is not.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -2192,6 +2385,9 @@
    ],
    "why": "It is known from holy books, not from the ground. The rock has never been dug, so nothing can show or deny it.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -2240,6 +2436,9 @@
    ],
    "why": "We do not show King David. Jews, Christians and Muslims all honour him, and nobody knows what he looked like.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -2339,6 +2538,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -2386,6 +2588,9 @@
    ],
    "why": "Known only from the book. The door stays closed: we do not know what the inner room looked like, and it was not a place for visitors.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -2432,6 +2637,9 @@
    ],
    "why": "Known only from books. A court with an altar before the door was found at Motza.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -2473,6 +2681,9 @@
    ],
    "why": "Known only from the book.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -2513,6 +2724,9 @@
    ],
    "why": "A picture for a sentence in the book.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -2556,6 +2770,9 @@
    ],
    "why": "We do not show King Solomon. He is honoured by Jews, Christians and Muslims, and what he looked like is not known.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -2600,6 +2817,9 @@
    ],
    "why": "We do not show King Solomon. He is honoured by Jews, Christians and Muslims, and what he looked like is not known.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -2645,6 +2865,9 @@
    ],
    "why": "That a temple stood here in 600 BCE hardly any scholar doubts. No layer of its fire has been dug, because the hill has hardly been dug at all.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -2685,6 +2908,9 @@
    ],
    "why": "Known only from the book. In 597 BCE, it says, the Babylonians had already taken gold from here.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -2726,6 +2952,9 @@
    ],
    "why": "Known only from the book.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -2765,6 +2994,9 @@
    ],
    "why": "Known only from the book. Window rails of small stone pillars were found in a palace at Ramat Rahel, south of the city.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -2808,6 +3040,9 @@
    ],
    "why": "The stones and the houses on them were dug.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -2862,6 +3097,9 @@
    ],
    "why": "The ground floor was dug by Yigal Shiloh. That it was Ahiel’s is read from two sherds with this name.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -2911,6 +3149,9 @@
    ],
    "why": "The seals were dug here; the rolls are gone. Many scholars think that this Gemariah is the man of the book. It cannot be proved.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -2964,6 +3205,9 @@
    ],
    "why": "Dug in the Givati parking lot since 2007. The diggers link its fire to the year 586 BCE; the study calls that likely, not certain.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -3009,6 +3253,9 @@
    ],
    "why": "That the western hill was walled and lived on is certain. How densely is argued.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -3048,6 +3295,9 @@
    ],
    "why": "A picture for a story in the book.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -3095,6 +3345,9 @@
    ],
    "why": "We do not show the prophet Jeremiah. Many people hold that a prophet should not be pictured.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -3139,6 +3392,9 @@
    ],
    "why": "The dead are spoken of and not shown.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -3189,6 +3445,9 @@
    ],
    "why": "That a temple stood here in 407 BCE the letter from Egypt makes hard to doubt: it is written to the priests in Jerusalem. How it looked nobody has described, and nothing of it was found.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -3231,6 +3490,9 @@
    ],
    "why": "Known only from the book.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -3270,6 +3532,9 @@
    ],
    "why": "Ours, for the sake of the letter.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -3317,6 +3582,9 @@
    ],
    "why": "That people lived here among the ruins is found. How their rooms looked is ours.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -3356,6 +3624,9 @@
    ],
    "why": "Dug in the Givati parking lot.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -3400,6 +3671,9 @@
    ],
    "why": "That the western hill lay empty is certain. What a visitor still saw of it is ours.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -3468,6 +3742,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -3512,6 +3789,9 @@
    ],
    "why": "The high priest is named and not shown.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -3557,6 +3837,9 @@
    ],
    "why": "Known only from the book.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -3598,6 +3881,9 @@
    ],
    "why": "Known only from the book. No find.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -3643,6 +3929,9 @@
    ],
    "why": "The lampstand of this very morning is known from the book alone.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -3683,6 +3972,9 @@
    ],
    "why": "Known only from the book.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -3723,6 +4015,9 @@
    ],
    "why": "Known only from the book.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -3762,6 +4057,9 @@
    ],
    "why": "Known only from the book.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -3808,6 +4106,9 @@
    ],
    "why": "The house was dug in the Givati parking lot. What stands here is ours.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -3853,6 +4154,9 @@
    ],
    "why": "Found; we could read only news reports by and about the diggers. Why they lay in the floors is an argument, and a good one.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -3925,6 +4229,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -3971,6 +4278,9 @@
    ],
    "why": "Such things were found by the ditch. Their date is argued.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -4010,6 +4320,9 @@
    ],
    "why": "Never found.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -4049,6 +4362,9 @@
    ],
    "why": "Ours, for the sake of the sentence.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -4088,6 +4404,9 @@
    ],
    "why": "Judas is named and not shown.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -4137,6 +4456,9 @@
    ],
    "why": "The walls survive and have been measured.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -4178,6 +4500,9 @@
    "why": "The level is known, the paving is not.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -4223,6 +4548,9 @@
    ],
    "why": "Parts of the gate and domes survive inside the platform; we have not measured them.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -4264,6 +4592,9 @@
    "why": "Dug after 1967 and partly restored.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -4304,6 +4635,9 @@
    "why": "Only parts were dug.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -4344,6 +4678,9 @@
    "why": "The kind is known, these three are examples.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -4388,6 +4725,9 @@
    "why": "Its first stones still stand out of the wall.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -4434,6 +4774,9 @@
    "why": "Dug along the wall and further south.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -4473,6 +4816,9 @@
    ],
    "why": "Its rock stands; its walls are gone, and its size is argued.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -4514,6 +4860,9 @@
    ],
    "why": "Pieces of columns were found below the walls; their first places are not known.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -4555,6 +4904,9 @@
    ],
    "why": "Single pieces, sifted from moved earth.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -4597,6 +4949,9 @@
    ],
    "why": "Known from Josephus, and from broken pieces under the wall.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -4638,6 +4993,9 @@
    ],
    "why": "Known only from the texts.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -4684,6 +5042,9 @@
    "why": "One whole slab and a piece of another survive.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -4728,6 +5089,9 @@
    ],
    "why": "Nothing of them was found. Two old writers describe them.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -4773,6 +5137,9 @@
    ],
    "why": "Known only from texts.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -4818,6 +5185,9 @@
    ],
    "why": "Nothing of it was found; the two writers disagree.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -4888,6 +5258,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -4931,6 +5304,9 @@
    ],
    "why": "Known only from texts.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -4971,6 +5347,9 @@
    ],
    "why": "Known only from Josephus.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -5012,6 +5391,9 @@
    ],
    "why": "The tall tomb still stands. It may be some years younger than this morning.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -5057,6 +5439,9 @@
    ],
    "why": "Some fine houses of this age were dug; the rest is ours.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -5098,6 +5483,9 @@
    "why": "The stone was found in the street below.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -5141,6 +5529,9 @@
    ],
    "why": "Jesus, Pilate and Hillel are told and not shown.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -5180,6 +5571,9 @@
    ],
    "why": "Simple figures, meant to be seen from some metres away.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -5219,6 +5613,9 @@
    ],
    "why": "Known from the texts only.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -5260,6 +5657,9 @@
    "why": "Known only from texts.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -5300,6 +5700,9 @@
    "why": "Broken columns were found below the walls, but not in their places.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -5340,6 +5743,9 @@
    "why": "Burnt houses of this year were dug on the western hill; the rest is ours.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -5399,6 +5805,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -5444,6 +5853,9 @@
    "why": "The drain is real and can be walked today. That these pots belonged to people in hiding is likely, not proved.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -5486,6 +5898,9 @@
    "why": "Dug in 1970. It can be visited.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -5525,6 +5940,9 @@
    ],
    "why": "Told by Josephus.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -5569,6 +5987,9 @@
    ],
    "why": "A picture of what may have been.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -5631,6 +6052,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -5675,6 +6099,9 @@
    ],
    "why": "That Jews went on living near the city is known. This yard is ours.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -5714,6 +6141,9 @@
    ],
    "why": "Known from the texts only.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -5759,6 +6189,9 @@
    "why": "Nothing of it was found that is agreed on. It stands where the house stood in the age before.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -5803,6 +6236,9 @@
    ],
    "why": "That Jews went on living near the city is known. These five are ours.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -5848,6 +6284,9 @@
    "why": "You can walk through the eastern arch today.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -5889,6 +6328,9 @@
    "why": "Part of the paving was dug out; the rest is under houses.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -5934,6 +6376,9 @@
    "why": "The stones of this street lie open beside the Western Wall square.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -5979,6 +6424,9 @@
    "why": "The arches still carry a street.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -6019,6 +6467,9 @@
    "why": "Only the lowest part was found.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -6060,6 +6511,9 @@
    "why": "Dug out from 2015 on, eight metres under the ground. It can be visited.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -6133,6 +6587,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -6172,6 +6629,9 @@
    ],
    "why": "The top of the hill has never been dug.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -6211,6 +6671,9 @@
    ],
    "why": "Eighty years without a gardener.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -6250,6 +6713,9 @@
    ],
    "why": "The town was smaller than its streets.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -6295,6 +6761,9 @@
    "why": "Christians will tell that it was built over the tomb of Jesus.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -6335,6 +6804,9 @@
    "why": "Later called Ecce Homo, after words of Pilate. It is a hundred years younger than Pilate.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -6397,6 +6869,9 @@
     }
    ],
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -6438,6 +6913,9 @@
    "why": "The stone was found in Jerusalem. Graves lay along the roads outside Roman towns.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -6482,6 +6960,9 @@
    ],
    "why": "Names and things are known. The people are ours.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -6527,6 +7008,9 @@
    "why": "The same line is a market street in the Old City now.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -6571,6 +7055,9 @@
    "why": "Part of the front wall can be seen in a house and a bakery nearby.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -6620,6 +7107,9 @@
    "why": "Damaged in 614, and pulled down in 1009. Only low pieces are left.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -6660,6 +7150,9 @@
    "why": "Nothing of them is left.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -6703,6 +7196,9 @@
    ],
    "why": "Cloth does not last.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -6747,6 +7243,9 @@
    "why": "The chapels of the church of today fill this court.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -6791,6 +7290,9 @@
    "why": "Christians hold that Jesus died here. The rock can be seen behind glass.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -6830,6 +7332,9 @@
    ],
    "why": "We show it empty.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -6875,6 +7380,9 @@
    "why": "The round church of today stands on the same ring.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -6919,6 +7427,9 @@
    "why": "Destroyed in 1009 and built again more than once.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -6963,6 +7474,9 @@
    "why": "Christians believe that Jesus was laid here, and rose. Part of the rock bench is still there, under marble.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -7006,6 +7520,9 @@
    ],
    "why": "There must have been many such yards.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -7045,6 +7562,9 @@
    ],
    "why": "Ours.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -7084,6 +7604,9 @@
    ],
    "why": "Her own pages are lost. One copy from the eleventh century was found in a library in Arezzo in 1884.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -7129,6 +7652,9 @@
    "why": "The second may have been Antoninus, whose name stands on a base in the southern wall.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -7169,6 +7695,9 @@
    "why": "In that year’s writing this is the only sign that Jews still came.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -7214,6 +7743,9 @@
    "why": "It can still be seen below Robinson’s Arch.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -7253,6 +7785,9 @@
    ],
    "why": "The city was growing again.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -7297,6 +7832,9 @@
    "why": "Later a very large church stood here.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -7341,6 +7879,9 @@
    "why": "Low walls of the first one remain.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -7380,6 +7921,9 @@
    ],
    "why": "Houses like this stood on the slope in these years.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -7419,6 +7963,9 @@
    ],
    "why": "We do not know a single name from this crowd, except hers.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -7462,6 +8009,9 @@
    ],
    "why": "One real name. The people are ours.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -7507,6 +8057,9 @@
    "why": "The gate that stands there now is nine hundred years younger.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -7547,6 +8100,9 @@
    "why": "Much of the wall of today stands on this line.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -7588,6 +8144,9 @@
    "why": "Its lower half still stands in the Citadel.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -7628,6 +8187,9 @@
    "why": "The same line leads from the Jaffa Gate to the markets.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -7669,6 +8231,9 @@
    "why": "Found in 1989 and 1992. The floor was saved.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -7709,6 +8274,9 @@
    "why": "They had no list of the dead, so they wrote this.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -7753,6 +8321,9 @@
    "why": "The people of the cave were buried again after the dig.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -7792,6 +8363,9 @@
    ],
    "why": "The text is known only from later books.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -7831,6 +8405,9 @@
    ],
    "why": "New coins with Arabic words came only about sixty years later.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -7870,6 +8447,9 @@
    ],
    "why": "The traveller Arculf writes of the camels, and of the dirt they leave.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -7915,6 +8495,9 @@
    "why": "The rock is now under the Dome of the Rock.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -7954,6 +8537,9 @@
    ],
    "why": "A later story, but told by Christians, Jews and Muslims alike.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -7999,6 +8585,9 @@
    "why": "The Aqsa Mosque stands in the south of the hill today.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -8038,6 +8627,9 @@
    ],
    "why": "Shoes are still left at the edge of the mats.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -8081,6 +8673,9 @@
    ],
    "why": "Jews lived in this part of the city in the next centuries.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -8120,6 +8715,9 @@
    ],
    "why": "We show no words on it.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -8159,6 +8757,9 @@
    ],
    "why": "Tents like these are still woven by hand.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -8202,6 +8803,9 @@
    ],
    "why": "The books agree that many hands did it.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -8245,6 +8849,9 @@
    ],
    "why": "All of them are ours. Umar, Sophronius and Kaab are only spoken of.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -8284,6 +8891,9 @@
    ],
    "why": "No one knows their names.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -8329,6 +8939,9 @@
    "why": "The same walls and piers still stand, and people pray there today.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -8373,6 +8986,9 @@
    "why": "The plates of today were given in 1994.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -8412,6 +9028,9 @@
    ],
    "why": "What the first visitors saw above them is lost.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -8452,6 +9071,9 @@
    "why": "They still carry the arches.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -8492,6 +9114,9 @@
    "why": "The plates are still in place.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -8532,6 +9157,9 @@
    "why": "The greatest wall mosaics left from that whole age.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -8571,6 +9199,9 @@
    ],
    "why": "Today blue tiles cover these walls.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -8613,6 +9244,9 @@
    "why": "One of the oldest dated writings of Islam.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -8657,6 +9291,9 @@
    "why": "The plates are kept in the museum on the hill.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -8696,6 +9333,9 @@
    ],
    "why": "Cloth does not last. Books remember it.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -8735,6 +9375,9 @@
    ],
    "why": "Carpets cover the floor today.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -8774,6 +9417,9 @@
    ],
    "why": "The Jews of the city made the glass, an old book says.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -8813,6 +9459,9 @@
    ],
    "why": "They were taken to Mecca some sixty years later, the same books say.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -8852,6 +9501,9 @@
    ],
    "why": "A screen of wood still stands round the rock.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -8892,6 +9544,9 @@
    "why": "It still stands a few steps to the east, and its purpose is still argued.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -8935,6 +9590,9 @@
    ],
    "why": "The story was written down more than three hundred years later.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -8975,6 +9633,9 @@
    "why": "The platform of today is larger and has eight stairs.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -9014,6 +9675,9 @@
    ],
    "why": "The whole court is called the Noble Sanctuary, and it is also the Temple Mount.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -9053,6 +9717,9 @@
    ],
    "why": "Olives stand there today.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -9092,6 +9759,9 @@
    ],
    "why": "Their children had the work after them.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -9131,6 +9801,9 @@
    ],
    "why": "Over a million of them still shine on the walls inside.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -9170,6 +9843,9 @@
    ],
    "why": "No one counted them.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -9209,6 +9885,9 @@
    ],
    "why": "All of them are ours. Abd al-Malik, Raja and Yazid are only spoken of.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -9254,6 +9933,9 @@
    "why": "Al-Aqsa still stands on the same ground, with parts of this building in it, and people pray there every day.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -9293,6 +9975,9 @@
    ],
    "why": "The old floor is gone.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -9332,6 +10017,9 @@
    ],
    "why": "Where people bow, the floor should be soft.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -9372,6 +10060,9 @@
    "why": "Many came from older buildings.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -9411,6 +10102,9 @@
    ],
    "why": "The night had to be lit by hand.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -9451,6 +10145,9 @@
    "why": "Some of these cubes of glass are still in place, nearly a thousand years later.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -9492,6 +10189,9 @@
    "why": "The writing is still there, over the arch.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -9535,6 +10235,9 @@
    ],
    "why": "The dome of today is younger.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -9574,6 +10277,9 @@
    ],
    "why": "It points to Mecca, 1,200 kilometres away.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -9613,6 +10319,9 @@
    ],
    "why": "The sermon on Friday named the ruler: whose name was spoken told people who ruled.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -9653,6 +10362,9 @@
    "why": "It was already two hundred years old.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -9692,6 +10404,9 @@
    ],
    "why": "A home for a while, far from home.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -9731,6 +10446,9 @@
    ],
    "why": "The court is as large as twenty football fields.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -9771,6 +10489,9 @@
    "why": "Arcades of a later age stand in the same places.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -9811,6 +10532,9 @@
    "why": "The Chain Gate stands there today.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -9851,6 +10575,9 @@
    "why": "They shone in the evening sun, for this gate looks to the west.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -9891,6 +10618,9 @@
    "why": "Rows like these, of later ages, still stand at the head of every stair.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -9931,6 +10661,9 @@
    "why": "Muslims tell that Muhammad prayed here on the night of his journey to heaven.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -9971,6 +10704,9 @@
    "why": "Muslims tell that the angel brought the winged beast Buraq to this place.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -10014,6 +10750,9 @@
    ],
    "why": "This dome of wood was mended many times, and its frame lasted for centuries.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -10054,6 +10793,9 @@
    "why": "A screen of wood stands there today.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -10094,6 +10836,9 @@
    "why": "Someone wanted to be sure that no silver would be lost.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -10133,6 +10878,9 @@
    ],
    "why": "Carpets lie there today as well.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -10173,6 +10921,9 @@
    "why": "It smelled of the sea and lit the rock all night.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -10212,6 +10963,9 @@
    ],
    "why": "The people of this street were sick and healed like anyone else. That, too, is the story of the hill.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -10251,6 +11005,9 @@
    ],
    "why": "One of them is for you, if you need it.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -10294,6 +11051,9 @@
    ],
    "why": "Vinegar with honey was given for fever.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -10338,6 +11098,9 @@
    ],
    "why": "Some of its lowest walls are still there, inside other buildings.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -10377,6 +11140,9 @@
    ],
    "why": "Forty springs had passed.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -10417,6 +11183,9 @@
    "why": "The Crusaders took it down again a hundred years later to join a new choir.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -10457,6 +11226,9 @@
    "why": "Foundations of them have been found.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -10496,6 +11268,9 @@
    ],
    "why": "A Muslim traveller stood before them and took care to write down the names.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -10535,6 +11310,9 @@
    ],
    "why": "Rain washed the paved streets.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -10574,6 +11352,9 @@
    ],
    "why": "For two hundred years people met here every autumn.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -10613,6 +11394,9 @@
    ],
    "why": "It lay in a storeroom of a synagogue in Cairo for more than eight hundred years. It is now in Cambridge.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -10652,6 +11436,9 @@
    ],
    "why": "His numbers are used by scholars to this day.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -10691,6 +11478,9 @@
    ],
    "why": "The city was full and at peace.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -10730,6 +11520,9 @@
    ],
    "why": "All of them are ours.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -10769,6 +11562,9 @@
    ],
    "why": "People came here to wait for the last day.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -10812,6 +11608,9 @@
    ],
    "why": "For some it was the sign of God’s victory, for others an insult. It was the same piece of metal.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -10852,6 +11651,9 @@
    "why": "A house of God wished peace by people who had won it in war.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -10896,6 +11698,9 @@
    "why": "It stayed until the repairs of about 1960, and parts of it are still kept in Jerusalem.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -10936,6 +11741,9 @@
    "why": "What was done to protect the rock also hid it.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -10975,6 +11783,9 @@
    ],
    "why": "For more than forty years Christian prayers were sung here by day and by night.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -11014,6 +11825,9 @@
    ],
    "why": "People carried it home to far countries and built altars over it.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -11053,6 +11867,9 @@
    ],
    "why": "To wash a place is a very old way to say: now it is ours.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -11092,6 +11909,9 @@
    ],
    "why": "It lay in a storeroom in Cairo. Without it we would know only the names of the winners.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -11131,6 +11951,9 @@
    ],
    "why": "Saladin had what they had added to the mosque taken down.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -11175,6 +11998,9 @@
    "why": "It stood for eight hundred years. In 1969 a man set it on fire. Craftsmen then studied it for years, and made it again.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -11214,6 +12040,9 @@
    ],
    "why": "He writes that Franks who had lived here for long were easier to live with than those who had just come.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -11254,6 +12083,9 @@
    "why": "Three vaulted market streets of this time still stand here, and people still buy spices in them.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -11293,6 +12125,9 @@
    ],
    "why": "Whoever has walked for months is not very choosy.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -11332,6 +12167,9 @@
    ],
    "why": "After a long road this may have been the best moment of the journey.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -11376,6 +12214,9 @@
    "why": "The brothers later became knights as well. They healed, and they fought.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -11416,6 +12257,9 @@
    "why": "In many other houses of the time, several sick people shared one bed.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -11456,6 +12300,9 @@
    "why": "Children of pilgrims were born here, far from home.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -11495,6 +12342,9 @@
    ],
    "why": "The sick were to be fed before the brothers ate.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -11539,6 +12389,9 @@
    "why": "You can stand before these doors today.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -11579,6 +12432,9 @@
    "why": "Crusaders, local Christians and Muslim masons may all have worked here. Who carved what is argued.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -11619,6 +12475,9 @@
    "why": "One of the two doors was later walled up, and still is. Two Muslim families have kept the key of the other for centuries.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -11658,6 +12517,9 @@
    ],
    "why": "Two domes, two faiths, a few minutes’ walk apart.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -11698,6 +12560,9 @@
    "why": "The steps and the chapel are still there. The open arches were later closed.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -11738,6 +12603,9 @@
    "why": "After 1187 the bells were taken down, and were not heard here again for centuries.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -11778,6 +12646,9 @@
    "why": "Rain and sun fell on the tomb of Jesus, as Christians believe it to be.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -11817,6 +12688,9 @@
    ],
    "why": "Many were empty in this week.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -11856,6 +12730,9 @@
    ],
    "why": "For ten centuries people had walked up here with a beating heart.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -11896,6 +12773,9 @@
    "why": "A list of names was the line between freedom and slavery.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -11935,6 +12815,9 @@
    ],
    "why": "What would you take?",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -11978,6 +12861,9 @@
    ],
    "why": "On this road joy and grief went past each other.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -12021,6 +12907,9 @@
    ],
    "why": "All of them are ours.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -12069,6 +12958,9 @@
    "why": "It stands there today, and it is one of the most beautiful small buildings on this hill.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -12113,6 +13005,9 @@
    "why": "The third jewel of the hill, says a man who lived beside it.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -12152,6 +13047,9 @@
    ],
    "why": "We needed a way for you to come up.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -12196,6 +13094,9 @@
    "why": "The stones came from older buildings all round the sea.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -12236,6 +13137,9 @@
    "why": "Lapis lazuli was brought from the mountains of Afghanistan.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -12275,6 +13179,9 @@
    ],
    "why": "Most of the people who made this hill beautiful are not named anywhere.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -12315,6 +13222,9 @@
    "why": "You can look through this gate at the Dome today.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -12359,6 +13269,9 @@
    "why": "Its rent paid for lamps, for soup and for lessons.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -12398,6 +13311,9 @@
    ],
    "why": "A bolt of cloth was worth many days of work.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -12442,6 +13358,9 @@
    "why": "From up there you hear the whole city.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -12482,6 +13401,9 @@
    "why": "History mostly keeps the names of those who gave orders.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -12522,6 +13444,9 @@
    "why": "It is still closed today.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -12562,6 +13487,9 @@
    "why": "The guard at this door has stayed in Muslim families for centuries.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -12602,6 +13530,9 @@
    "why": "Whoever is locked in until morning should eat first.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -12650,6 +13581,9 @@
    "why": "It was the house of prayer of all the Jews in the city.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -12690,6 +13624,9 @@
    "why": "They had already carried another house before this one.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -12730,6 +13667,9 @@
    "why": "Water again. In this city it is never far from prayer.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -12769,6 +13709,9 @@
    ],
    "why": "It stands in the east, toward the place of the Temple.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -12808,6 +13751,9 @@
    ],
    "why": "Many had come in old age, to die in this city. First they lived in it.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -12852,6 +13798,9 @@
    "why": "Both are still there, wall to wall.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -12891,6 +13840,9 @@
    ],
    "why": "The people who lived here helped each other through a year of hunger.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -12935,6 +13887,9 @@
    "why": "The walls you see in pictures of Jerusalem were built later.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -12975,6 +13930,9 @@
    "why": "The upper hall, where Christians remember the Last Supper, still stands.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -13014,6 +13972,9 @@
    ],
    "why": "In the desert it mattered little who believed what. It mattered who had water.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -13053,6 +14014,9 @@
    ],
    "why": "The old city still looks like this from above.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -13092,6 +14056,9 @@
    ],
    "why": "For a while, nobody had to run.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -13135,6 +14102,9 @@
    ],
    "why": "All of them are ours.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -13179,6 +14149,9 @@
    "why": "This is the colour that the whole world now knows.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -13219,6 +14192,9 @@
    "why": "Beauty needs repair, again and again.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -13258,6 +14234,9 @@
    ],
    "why": "Every later map of this hill begins with these weeks.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -13297,6 +14276,9 @@
    ],
    "why": "Under the stones of this court there is a second, hidden city of water.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -13337,6 +14319,9 @@
    "why": "It is the wall you still see today.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -13377,6 +14362,9 @@
    "why": "The morning sun falls straight into it.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -13417,6 +14405,9 @@
    "why": "Every child of the city knows them.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -13457,6 +14448,9 @@
    "why": "It leads to the gate of the lions.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -13496,6 +14490,9 @@
    ],
    "why": "Before a great thing, people take off their shoes.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -13540,6 +14537,9 @@
    "why": "For centuries this was the nearest place where Jews could pray.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -13580,6 +14580,9 @@
    "why": "They flower on summer evenings, and are gone by noon.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -13619,6 +14622,9 @@
    ],
    "why": "People brought what they needed, and carried it home again.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -13663,6 +14669,9 @@
    "why": "It is still a kitchen today.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -13703,6 +14712,9 @@
    "why": "Nobody was asked what he believed.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -13742,6 +14754,9 @@
    ],
    "why": "You can smell the soup before you see the door.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -13782,6 +14797,9 @@
    "why": "The churches could not agree who should mend it, so the rain came in.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -13822,6 +14840,9 @@
    "why": "It is still there. To move it, everyone would have to agree.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -13862,6 +14883,9 @@
    "why": "Its dome was one of the first things a traveller saw.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -13902,6 +14926,9 @@
    "why": "It faces east, toward this hill.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -13941,6 +14968,9 @@
    ],
    "why": "From here the Torah is read.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -13980,6 +15010,9 @@
    ],
    "why": "Worn places on a bench are a kind of history too.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -14019,6 +15052,9 @@
    ],
    "why": "Each lamp was somebody’s gift.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -14058,6 +15094,9 @@
    ],
    "why": "Hurva means ruin. The name stayed.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -14097,6 +15136,9 @@
    ],
    "why": "His pictures can still be seen today.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -14136,6 +15178,9 @@
    ],
    "why": "Behind each window, a morning like any other.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -14176,6 +15221,9 @@
    "why": "The lower part is there today.",
    "dates": "reconstructed",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -14215,6 +15263,9 @@
    ],
    "why": "None of them knew that their time would one day be called history.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -14258,6 +15309,9 @@
    ],
    "why": "All of them are ours.",
    "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "absent",
     "hill": "absent",
     "town": "absent",
     "letters": "absent",
@@ -14277,6 +15331,1366 @@
     "ransom": "absent",
     "mamluk": "absent",
     "rain": "standing"
+   }
+  },
+  {
+   "id": "warm-sea",
+   "building": "land",
+   "name": "A warm, shallow sea",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Clear water, seven metres deep over the place of the later rock.",
+   "assumed": [
+    "Its depth here, its colour, the waves and the white banks."
+   ],
+   "sources": [
+    {
+     "id": "bein-1976",
+     "says": "A wide, shallow shelf with shell banks at its edge."
+    },
+    {
+     "id": "hot-sea",
+     "says": "The warmest time of the last hundred million years and more."
+    }
+   ],
+   "why": "Every stone of Jerusalem came out of this water.",
+   "dates": "reconstructed",
+   "phases": {
+    "sea": "standing",
+    "flint": "absent",
+    "motza": "absent",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   }
+  },
+  {
+   "id": "lime-mud",
+   "building": "land",
+   "name": "White mud of lime",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The floor of the sea: ripples, small hills beside the holes of shrimps, broken shells.",
+   "assumed": [
+    "Every shape in it."
+   ],
+   "sources": [
+    {
+     "id": "meleke",
+     "says": "This mud became the white stone of Jerusalem, about 90 million years old."
+    }
+   ],
+   "why": "You are looking at the rock under the Dome, before it was rock.",
+   "dates": "reconstructed",
+   "phases": {
+    "sea": "standing",
+    "flint": "absent",
+    "motza": "absent",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   }
+  },
+  {
+   "id": "three-toed-tracks",
+   "building": "land",
+   "name": "Prints with three toes",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Lines of prints, each about thirty centimetres long, in the wet mud.",
+   "assumed": [
+    "Where each line runs. The real ones lie seven kilometres west of here, in rock about ten million years older."
+   ],
+   "sources": [
+    {
+     "id": "avnimelech",
+     "says": "Tracks of dinosaurs in the rock near Jerusalem, published in Nature."
+    },
+    {
+     "id": "jta-1962",
+     "says": "About twelve inches across."
+    },
+    {
+     "id": "zayit-sign",
+     "says": "About two hundred prints."
+    }
+   ],
+   "why": "A walk of a few minutes, kept for a hundred million years.",
+   "dates": "reconstructed",
+   "phases": {
+    "sea": "standing",
+    "flint": "absent",
+    "motza": "absent",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   }
+  },
+  {
+   "id": "track-maker",
+   "building": "land",
+   "name": "Who made the prints",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A slender dinosaur on two legs, with short down.",
+   "assumed": [
+    "All of it, except the size of its feet. No bone of it has been found here."
+   ],
+   "sources": [
+    {
+     "id": "al-irsal",
+     "says": "Perhaps an ostrich-like dinosaur."
+    }
+   ],
+   "why": "It is made to fit its own feet.",
+   "phases": {
+    "sea": "standing",
+    "flint": "absent",
+    "motza": "absent",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   },
+   "drawn": "by the viewer"
+  },
+  {
+   "id": "shell-reef",
+   "building": "land",
+   "name": "Banks of shells",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Rudists: shells like cups and horns, standing close together.",
+   "assumed": [
+    "Which kind stood at this spot, and how many. Their colours."
+   ],
+   "sources": [
+    {
+     "id": "bein-1976",
+     "says": "Crowded shells that held each other up and made banks in the sea of this land."
+    },
+    {
+     "id": "short-days",
+     "says": "One line of growth for every day."
+    }
+   ],
+   "why": "They did the work that corals do today, and then died out.",
+   "dates": "reconstructed",
+   "phases": {
+    "sea": "standing",
+    "flint": "absent",
+    "motza": "absent",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   }
+  },
+  {
+   "id": "sea-snails",
+   "building": "land",
+   "name": "Tall sea snails",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Long, pointed shells of snails.",
+   "assumed": [
+    "All of them."
+   ],
+   "sources": [
+    {
+     "id": "bein-1976",
+     "says": "A warm, shallow sea with many shells."
+    }
+   ],
+   "why": "Small lives made this stone.",
+   "phases": {
+    "sea": "standing",
+    "flint": "absent",
+    "motza": "absent",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   }
+  },
+  {
+   "id": "few-corals",
+   "building": "land",
+   "name": "A few corals",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Low, round heads of coral.",
+   "assumed": [
+    "All of them."
+   ],
+   "sources": [
+    {
+     "id": "bein-1976",
+     "says": "Other reef animals were rare among these shells."
+    }
+   ],
+   "why": "In this age the shells ruled, not the corals.",
+   "phases": {
+    "sea": "standing",
+    "flint": "absent",
+    "motza": "absent",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   }
+  },
+  {
+   "id": "green-algae",
+   "building": "land",
+   "name": "Green algae",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Small green clubs on the mud.",
+   "assumed": [
+    "Their kind and place."
+   ],
+   "sources": [
+    {
+     "id": "meleke",
+     "says": "A stone made almost wholly of lime."
+    }
+   ],
+   "why": "Algae like these leave fine lime behind, and it becomes mud.",
+   "phases": {
+    "sea": "standing",
+    "flint": "absent",
+    "motza": "absent",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   }
+  },
+  {
+   "id": "legged-snake",
+   "building": "land",
+   "name": "Snakes with legs",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Two sea snakes, each with a pair of very small hind legs.",
+   "assumed": [
+    "Their colours, how they moved, and that they came to this spot. The fossils are some millions of years older than this mud."
+   ],
+   "sources": [
+    {
+     "id": "haasiophis",
+     "says": "88 centimetres long, with hips, knees and feet."
+    },
+    {
+     "id": "pachyrhachis",
+     "says": "A larger one from the same quarry."
+    }
+   ],
+   "why": "Found about twenty kilometres north of here.",
+   "dates": "reconstructed",
+   "phases": {
+    "sea": "standing",
+    "flint": "absent",
+    "motza": "absent",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   },
+   "drawn": "by the viewer"
+  },
+  {
+   "id": "old-fish",
+   "building": "land",
+   "name": "Fish",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A large fish with a long fin on its back, and schools of small ones.",
+   "assumed": [
+    "Their colours, and every small one."
+   ],
+   "sources": [
+    {
+     "id": "ein-yabrud-fish",
+     "says": "Pachyamia, a large fish from rock of this sea at Jerusalem."
+    }
+   ],
+   "why": "In the quarries of these hills, whole fish lie in the stone.",
+   "dates": "reconstructed",
+   "phases": {
+    "sea": "standing",
+    "flint": "absent",
+    "motza": "absent",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   },
+   "drawn": "by the viewer"
+  },
+  {
+   "id": "ammonites",
+   "building": "land",
+   "name": "Ammonites",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Coiled shells with arms and large eyes.",
+   "assumed": [
+    "All of it: their soft parts are known only from relatives."
+   ],
+   "sources": [
+    {
+     "id": "hot-sea",
+     "says": "A warm sea of the Late Cretaceous, when ammonites lived in all oceans."
+    }
+   ],
+   "why": "Cousins of the squid.",
+   "phases": {
+    "sea": "standing",
+    "flint": "absent",
+    "motza": "absent",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   },
+   "drawn": "by the viewer"
+  },
+  {
+   "id": "rock-to-come",
+   "building": "land",
+   "name": "The rock to come",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A line of light on the mud: the outline of the rock that lies under the Dome today.",
+   "assumed": [
+    "The line itself. The real rock lay deeper, under later layers, until rain uncovered it."
+   ],
+   "sources": [
+    {
+     "id": "meleke",
+     "says": "The stone of this hill."
+    }
+   ],
+   "why": "The same spot, ninety million years later.",
+   "dates": "reconstructed",
+   "phases": {
+    "sea": "standing",
+    "flint": "absent",
+    "motza": "absent",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   },
+   "drawn": "by the viewer"
+  },
+  {
+   "id": "flint-ridge",
+   "building": "land",
+   "name": "The ridge south of the hill",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The land near Ramat Rachel, about four kilometres south of the hill and 780 metres above the sea.",
+   "assumed": [
+    "The exact spot of the camp. Small bumps and stones."
+   ],
+   "sources": [
+    {
+     "id": "copernicus",
+     "says": "Heights of today, smoothed."
+    },
+    {
+     "id": "ramat-rachel-flint",
+     "says": "A flat place at the edge of the watershed."
+    }
+   ],
+   "why": "From here water runs to two seas: west to the Mediterranean, east to the Dead Sea.",
+   "dates": "reconstructed",
+   "phases": {
+    "sea": "absent",
+    "flint": "standing",
+    "motza": "absent",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   }
+  },
+  {
+   "id": "flint-bed",
+   "building": "land",
+   "name": "Flint in the chalk",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "White chalk with bands of dark flint, in blocks up to half a metre long.",
+   "assumed": [
+    "The height and shape of this bank."
+   ],
+   "sources": [
+    {
+     "id": "ramat-rachel-flint",
+     "says": "The flint was local, in blocks up to 50 by 50 by 20 centimetres."
+    }
+   ],
+   "why": "This is why people came here.",
+   "dates": "reconstructed",
+   "phases": {
+    "sea": "absent",
+    "flint": "standing",
+    "motza": "absent",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   }
+  },
+  {
+   "id": "flint-floor",
+   "building": "land",
+   "name": "Where stone was worked",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Cores, chips and blocks of flint, lying where they fell.",
+   "assumed": [
+    "Where each piece lies."
+   ],
+   "sources": [
+    {
+     "id": "ramat-rachel-flint",
+     "says": "4,073 pieces, 53 cores and 108 tools. All steps of the work were done here."
+    }
+   ],
+   "why": "Among the oldest traces of people known to us from Jerusalem and its edges.",
+   "dates": "reconstructed",
+   "phases": {
+    "sea": "absent",
+    "flint": "standing",
+    "motza": "absent",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   }
+  },
+  {
+   "id": "flint-people",
+   "building": "land",
+   "name": "The people",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Six people in hides, at work and at rest.",
+   "assumed": [
+    "Everything: faces, bodies, hair, hides, and what they do. No bone of the people of that time has been found in Jerusalem."
+   ],
+   "sources": [
+    {
+     "id": "ramat-rachel-flint",
+     "says": "Only their stones were found."
+    },
+    {
+     "id": "nesher-ramla-people",
+     "says": "A later kind of human, unlike us, lived west of these hills."
+    }
+   ],
+   "why": "Somebody made these tools. We give them a place in the picture, not a portrait.",
+   "phases": {
+    "sea": "absent",
+    "flint": "standing",
+    "motza": "absent",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   }
+  },
+  {
+   "id": "camp-fire",
+   "building": "land",
+   "name": "A fire",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A small fire of oak wood.",
+   "assumed": [
+    "That it burned here, and when."
+   ],
+   "sources": [
+    {
+     "id": "ramat-rachel-flint",
+     "says": "36 of the stones were burnt. By whose fire is not known."
+    }
+   ],
+   "why": "Warmth, light, and a place to sit together.",
+   "phases": {
+    "sea": "absent",
+    "flint": "standing",
+    "motza": "absent",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   }
+  },
+  {
+   "id": "scraped-hide",
+   "building": "land",
+   "name": "A hide, being cleaned",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "The skin of a deer, pegged to the ground.",
+   "assumed": [
+    "All of it. No skin and no bone was left here."
+   ],
+   "sources": [
+    {
+     "id": "ramat-rachel-flint",
+     "says": "45 of the 108 tools were scrapers."
+    }
+   ],
+   "why": "Scrapers clean skins, and smooth wood.",
+   "phases": {
+    "sea": "absent",
+    "flint": "standing",
+    "motza": "absent",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   }
+  },
+  {
+   "id": "early-woods",
+   "building": "land",
+   "name": "Oaks, grass and flowers",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Open woodland in spring.",
+   "assumed": [
+    "Every tree. What grew here in those years has not been found."
+   ],
+   "sources": [
+    {
+     "id": "nesher-ramla-people",
+     "says": "Horse, deer and wild cattle: animals of open land and of woods."
+    }
+   ],
+   "why": "The climate went from warm to cold and back many times.",
+   "phases": {
+    "sea": "absent",
+    "flint": "standing",
+    "motza": "absent",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   }
+  },
+  {
+   "id": "early-deer",
+   "building": "land",
+   "name": "Fallow deer",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A small herd.",
+   "assumed": [
+    "That they stood here."
+   ],
+   "sources": [
+    {
+     "id": "nesher-ramla-people",
+     "says": "Fallow deer were hunted west of these hills."
+    }
+   ],
+   "why": "Food, skins and bone.",
+   "phases": {
+    "sea": "absent",
+    "flint": "standing",
+    "motza": "absent",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   }
+  },
+  {
+   "id": "hill-afar",
+   "building": "land",
+   "name": "Our hill, far off",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A ring of light in the north shows where the hill lies.",
+   "assumed": [
+    "The ring itself."
+   ],
+   "sources": [
+    {
+     "id": "copernicus",
+     "says": "By today's heights the hill can be seen from the top of this ridge."
+    }
+   ],
+   "why": "Nobody had built on it, and nobody had died for it, as far as anything tells us.",
+   "dates": "reconstructed",
+   "phases": {
+    "sea": "absent",
+    "flint": "standing",
+    "motza": "absent",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   },
+   "drawn": "by the viewer"
+  },
+  {
+   "id": "motza-land",
+   "building": "land",
+   "name": "The spur above the valley",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A steep spur at Motza, about seven kilometres west of the hill, above the Soreq valley and its springs.",
+   "assumed": [
+    "The exact place of these houses. Small bumps and stones."
+   ],
+   "sources": [
+    {
+     "id": "copernicus",
+     "says": "Heights of today, smoothed."
+    },
+    {
+     "id": "motza-2007",
+     "says": "The dig, on the slope above the valley."
+    }
+   ],
+   "why": "Water, good earth and a road to the sea.",
+   "dates": "reconstructed",
+   "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "standing",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   }
+  },
+  {
+   "id": "motza-houses",
+   "building": "land",
+   "name": "Small houses, round and square",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Eight houses of stone and mudbrick, some curved and some with four sides.",
+   "assumed": [
+    "How many stood at once, their roofs, doors and heights, and that one was being built that day."
+   ],
+   "sources": [
+    {
+     "id": "motza-2007",
+     "says": "Both kinds of house in the same layer."
+    }
+   ],
+   "why": "People had begun to stay in one place.",
+   "dates": "reconstructed",
+   "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "standing",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   }
+  },
+  {
+   "id": "lime-floor",
+   "building": "land",
+   "name": "A red floor",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Burnt lime spread on the ground, painted red and rubbed until it shone.",
+   "assumed": [
+    "In which house, and how far the painter had come."
+   ],
+   "sources": [
+    {
+     "id": "motza-2007",
+     "says": "Floors of lime plaster, some of them painted red."
+    }
+   ],
+   "why": "Lime needs a hot fire and many hands. Somebody wanted a room to be beautiful.",
+   "dates": "reconstructed",
+   "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "standing",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   }
+  },
+  {
+   "id": "motza-hearth",
+   "building": "land",
+   "name": "A fire in the court",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A hearth with a ring of stones, in an open court.",
+   "assumed": [
+    "This one and its place."
+   ],
+   "sources": [
+    {
+     "id": "motza-2007",
+     "says": "Courts and hearths between the houses."
+    }
+   ],
+   "why": "The middle of the day.",
+   "dates": "reconstructed",
+   "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "standing",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   }
+  },
+  {
+   "id": "motza-work",
+   "building": "land",
+   "name": "Grain and grinding",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A hollowed grinding stone, baskets and mats.",
+   "assumed": [
+    "The baskets, the mats and the grain. Only stone and bone were left."
+   ],
+   "sources": [
+    {
+     "id": "motza-2007",
+     "says": "A village of hunters in the years when people began to sow."
+    }
+   ],
+   "why": "No pots: nobody here made pottery yet.",
+   "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "standing",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   }
+  },
+  {
+   "id": "motza-finds",
+   "building": "land",
+   "name": "Things from near and far",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Blades of black volcanic glass, a green stone pendant with the face of a bird, beads, and a clay figure as long as a thumb joint.",
+   "assumed": [
+    "That they lay together on one mat, the beads, the cord, and the exact shapes."
+   ],
+   "sources": [
+    {
+     "id": "motza-2007",
+     "says": "Obsidian from Anatolia worked here; the figure is 30 millimetres high and its head is missing; the pendant."
+    }
+   ],
+   "why": "The glass came from volcanoes more than 700 kilometres away.",
+   "dates": "reconstructed",
+   "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "standing",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   }
+  },
+  {
+   "id": "motza-grave",
+   "building": "land",
+   "name": "A grave in the court",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A smoothed patch of plaster with a few stones round it.",
+   "assumed": [
+    "The place, the stones and the flowers."
+   ],
+   "sources": [
+    {
+     "id": "motza-2007",
+     "says": "Nine graves, people laid on their side, tightly bent. In all three first graves of grown people the skull had been taken later. At least 13 people."
+    }
+   ],
+   "why": "The dead stayed near the living.",
+   "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "standing",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   }
+  },
+  {
+   "id": "motza-people",
+   "building": "land",
+   "name": "The people",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Six people at work.",
+   "assumed": [
+    "Everything: faces, clothes, hair, and what they do."
+   ],
+   "sources": [
+    {
+     "id": "motza-2007",
+     "says": "Work known from the finds: building, hunting, making beads."
+    }
+   ],
+   "why": "Nobody here is a portrait.",
+   "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "standing",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   }
+  },
+  {
+   "id": "motza-woods",
+   "building": "land",
+   "name": "Oaks, terebinths and wild grain",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Open woodland in spring.",
+   "assumed": [
+    "Every tree and plant."
+   ],
+   "sources": [
+    {
+     "id": "motza-2007",
+     "says": "Gazelle, boar and hare: animals of open woodland."
+    }
+   ],
+   "why": "The woods stood close to the last house.",
+   "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "standing",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
+   }
+  },
+  {
+   "id": "motza-beasts",
+   "building": "land",
+   "name": "Gazelles and a fox",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A few gazelles below the village, and a fox.",
+   "assumed": [
+    "That they stood here."
+   ],
+   "sources": [
+    {
+     "id": "motza-bones-2009",
+     "says": "Gazelle is 82 in 100 of the hoofed animals."
+    },
+    {
+     "id": "motza-2007",
+     "says": "Fox bones in number."
+    }
+   ],
+   "why": "The meat of the village was wild.",
+   "phases": {
+    "sea": "absent",
+    "flint": "absent",
+    "motza": "standing",
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "absent"
    }
   }
  ],
@@ -14616,7 +17030,338 @@
    ]
   }
  ],
- "marks": [],
+ "marks": [
+  {
+   "name": "The rock to come",
+   "elements": [
+    "rock-to-come"
+   ],
+   "found": true,
+   "to_come": true,
+   "phases": [
+    "sea"
+   ],
+   "outline": [
+    [
+     7.25,
+     0.0
+    ],
+    [
+     7.13,
+     2.14
+    ],
+    [
+     6.48,
+     4.12
+    ],
+    [
+     5.43,
+     5.8
+    ],
+    [
+     4.17,
+     7.11
+    ],
+    [
+     2.82,
+     8.03
+    ],
+    [
+     1.45,
+     8.57
+    ],
+    [
+     0.0,
+     8.74
+    ],
+    [
+     -1.54,
+     8.57
+    ],
+    [
+     -3.12,
+     8.03
+    ],
+    [
+     -4.56,
+     7.11
+    ],
+    [
+     -5.67,
+     5.8
+    ],
+    [
+     -6.34,
+     4.12
+    ],
+    [
+     -6.6,
+     2.14
+    ],
+    [
+     -6.55,
+     0.0
+    ],
+    [
+     -6.33,
+     -2.14
+    ],
+    [
+     -5.95,
+     -4.12
+    ],
+    [
+     -5.36,
+     -5.8
+    ],
+    [
+     -4.44,
+     -7.11
+    ],
+    [
+     -3.16,
+     -8.03
+    ],
+    [
+     -1.62,
+     -8.57
+    ],
+    [
+     -0.0,
+     -8.74
+    ],
+    [
+     1.53,
+     -8.57
+    ],
+    [
+     2.87,
+     -8.03
+    ],
+    [
+     4.05,
+     -7.11
+    ],
+    [
+     5.12,
+     -5.8
+    ],
+    [
+     6.09,
+     -4.12
+    ],
+    [
+     6.86,
+     -2.14
+    ]
+   ],
+   "rise": {
+    "from": 0.15,
+    "to": 0.15,
+    "near": [
+     2,
+     5
+    ],
+    "far": [
+     60,
+     90
+    ],
+    "rings": [
+     0.15
+    ]
+   }
+  },
+  {
+   "name": "Our hill",
+   "elements": [
+    "hill-afar"
+   ],
+   "found": true,
+   "to_come": true,
+   "phases": [
+    "flint"
+   ],
+   "outline": [
+    [
+     2108.6,
+     3604.1
+    ],
+    [
+     2106.8,
+     3633.8
+    ],
+    [
+     2101.3,
+     3662.8
+    ],
+    [
+     2092.3,
+     3690.4
+    ],
+    [
+     2080.0,
+     3715.8
+    ],
+    [
+     2064.7,
+     3738.5
+    ],
+    [
+     2046.8,
+     3757.8
+    ],
+    [
+     2026.7,
+     3773.4
+    ],
+    [
+     2005.0,
+     3784.8
+    ],
+    [
+     1982.1,
+     3791.8
+    ],
+    [
+     1958.6,
+     3794.1
+    ],
+    [
+     1935.1,
+     3791.8
+    ],
+    [
+     1912.2,
+     3784.8
+    ],
+    [
+     1890.5,
+     3773.4
+    ],
+    [
+     1870.4,
+     3757.8
+    ],
+    [
+     1852.5,
+     3738.5
+    ],
+    [
+     1837.2,
+     3715.8
+    ],
+    [
+     1824.9,
+     3690.4
+    ],
+    [
+     1815.9,
+     3662.8
+    ],
+    [
+     1810.4,
+     3633.8
+    ],
+    [
+     1808.6,
+     3604.1
+    ],
+    [
+     1810.4,
+     3574.4
+    ],
+    [
+     1815.9,
+     3545.4
+    ],
+    [
+     1824.9,
+     3517.8
+    ],
+    [
+     1837.2,
+     3492.4
+    ],
+    [
+     1852.5,
+     3469.7
+    ],
+    [
+     1870.4,
+     3450.4
+    ],
+    [
+     1890.5,
+     3434.8
+    ],
+    [
+     1912.2,
+     3423.4
+    ],
+    [
+     1935.1,
+     3416.4
+    ],
+    [
+     1958.6,
+     3414.1
+    ],
+    [
+     1982.1,
+     3416.4
+    ],
+    [
+     2005.0,
+     3423.4
+    ],
+    [
+     2026.7,
+     3434.8
+    ],
+    [
+     2046.8,
+     3450.4
+    ],
+    [
+     2064.7,
+     3469.7
+    ],
+    [
+     2080.0,
+     3492.4
+    ],
+    [
+     2092.3,
+     3517.8
+    ],
+    [
+     2101.3,
+     3545.4
+    ],
+    [
+     2106.8,
+     3574.4
+    ]
+   ],
+   "rise": {
+    "from": 12,
+    "to": 56,
+    "near": [
+     300,
+     900
+    ],
+    "far": [
+     5200,
+     6000
+    ],
+    "rings": [
+     12,
+     34,
+     56
+    ]
+   }
+  }
+ ],
  "guessed": [
   "rocks",
   "woods",
@@ -14895,7 +17640,36 @@
   "ottoman-houses",
   "school-ruin",
   "rain-people",
-  "rain-neighbours"
+  "rain-neighbours",
+  "warm-sea",
+  "lime-mud",
+  "three-toed-tracks",
+  "track-maker",
+  "shell-reef",
+  "sea-snails",
+  "few-corals",
+  "green-algae",
+  "legged-snake",
+  "old-fish",
+  "ammonites",
+  "flint-ridge",
+  "flint-bed",
+  "flint-floor",
+  "flint-people",
+  "camp-fire",
+  "scraped-hide",
+  "early-woods",
+  "early-deer",
+  "motza-land",
+  "motza-houses",
+  "lime-floor",
+  "motza-hearth",
+  "motza-work",
+  "motza-finds",
+  "motza-grave",
+  "motza-people",
+  "motza-woods",
+  "motza-beasts"
  ],
  "finds": [],
  "music": [],
@@ -15124,9 +17898,406 @@
   "traveller": [],
   "ransom": [],
   "mamluk": [],
-  "rain": []
+  "rain": [],
+  "sea": [],
+  "flint": [
+   [
+    "deer-buck",
+    34,
+    62,
+    2.6,
+    1
+   ],
+   [
+    "deer",
+    39,
+    66,
+    0.7,
+    1
+   ],
+   [
+    "deer-graze",
+    30,
+    68,
+    3.4,
+    1
+   ],
+   [
+    "deer-graze",
+    42,
+    59,
+    1.4,
+    0.96
+   ],
+   [
+    "deer",
+    26,
+    64,
+    2.0,
+    0.92
+   ]
+  ],
+  "motza": [
+   [
+    "gazelle-buck",
+    31,
+    -31,
+    2.4,
+    1
+   ],
+   [
+    "gazelle",
+    36,
+    -28,
+    0.7,
+    1
+   ],
+   [
+    "gazelle-graze",
+    38,
+    -35,
+    3.4,
+    1
+   ],
+   [
+    "gazelle-graze",
+    44,
+    -30,
+    1.4,
+    0.96
+   ],
+   [
+    "gazelle-lie",
+    33,
+    -36,
+    2.0,
+    1
+   ],
+   [
+    "fox",
+    13.5,
+    -20,
+    2.3,
+    1
+   ]
+  ]
  },
  "path": {
+  "sea": [
+   {
+    "title": "Before the hill",
+    "at": [
+     73,
+     -67
+    ],
+    "look": [
+     40,
+     -42,
+     6.8
+    ],
+    "via": [],
+    "elements": [
+     "warm-sea",
+     "lime-mud"
+    ],
+    "text": "This is Jerusalem, about ninety million years ago. There is no city, no hill, and nobody to give it a name. There is a warm, shallow sea, and this low bank of white mud. One day people will call this place the Temple Mount, and the Noble Sanctuary. They will build here, pray here, live here in peace, and die for it. All of that is still very far away. But the stone they will stand on is being made now, in front of you. It begins as mud. Our story is one hill, through every age, and it starts under this water. Take your time. The sea has plenty.",
+    "know": "The white stone of Jerusalem belongs to a layer about 90 million years old. The bank, the depth of the water and its colour are ours.",
+    "shows": [
+     {
+      "on": "There is a warm",
+      "look": [
+       40,
+       -20,
+       7
+      ]
+     },
+     {
+      "on": "But the stone they",
+      "look": [
+       68.5,
+       -63.5,
+       6.9
+      ],
+      "lens": 1.2
+     }
+    ]
+   },
+   {
+    "title": "Somebody was here",
+    "at": [
+     87.4,
+     -57.6
+    ],
+    "look": [
+     89.5,
+     -54.3,
+     7.5
+    ],
+    "via": [
+     [
+      80,
+      -64
+     ]
+    ],
+    "elements": [
+     "three-toed-tracks",
+     "track-maker",
+     "lime-mud"
+    ],
+    "text": "Look down. Three toes, and three toes again. In nineteen sixty-two, a family in Beit Zayit, seven kilometres west of here, cleared the ground beside their shed, and found prints like these in the rock. Dinosaurs. They walked on two legs over wet mud, at the edge of this sea, and each foot was as long as your lower arm. They are older than the rock of our hill, by about ten million years. So here we lay two moments side by side. There were no bones, only steps. This animal is our guess, made to fit its feet. It crossed the mud, on an ordinary day. That is all we know of it. And the steps are still there.",
+    "know": "Professor Moshe Avnimelech published the tracks in Nature in 1962. About two hundred prints are spoken of; we could check that number in one place only.",
+    "shows": [
+     {
+      "on": "Look down",
+      "look": [
+       88.7,
+       -55.8,
+       7.75
+      ],
+      "lens": 1.3
+     },
+     {
+      "on": "They walked on two legs",
+      "look": [
+       84,
+       -46,
+       8.2
+      ]
+     },
+     {
+      "on": "This animal is our guess",
+      "look": [
+       84,
+       -46,
+       8.2
+      ],
+      "lens": 1.2
+     }
+    ]
+   },
+   {
+    "title": "Under the surface",
+    "at": [
+     43.5,
+     -33
+    ],
+    "look": [
+     38.5,
+     -28.5,
+     3.0
+    ],
+    "via": [
+     [
+      80,
+      -52
+     ],
+     [
+      72,
+      -46
+     ],
+     [
+      62,
+      -40
+     ],
+     [
+      52,
+      -36
+     ]
+    ],
+    "elements": [
+     "shell-reef",
+     "few-corals",
+     "sea-snails",
+     "old-fish"
+    ],
+    "text": "Come down with me. Here, you can breathe. These are not stones, and most of them are not corals. They are shells. Each one was an animal, called a rudist, with a cup below and a lid on top. They stood packed together, each held up by its neighbours, and so they built banks in the sea. The water is warm, thirty degrees and more. And each shell kept a diary: one fine line of lime, every day. In such a shell from Oman, younger than these, scientists counted the lines. Three hundred and seventy-two days in one year. The Earth was turning faster, and every day was half an hour shorter than yours.",
+    "know": "The shell from Oman is 70 million years old. Which rudists stood at this very spot is not known.",
+    "shows": [
+     {
+      "on": "They are shells",
+      "look": [
+       40.6,
+       -30.2,
+       2.6
+      ],
+      "lens": 1.3
+     },
+     {
+      "on": "The water is warm",
+      "look": [
+       36,
+       -26,
+       5.5
+      ]
+     },
+     {
+      "on": "And each shell kept",
+      "look": [
+       40.6,
+       -30.2,
+       2.6
+      ],
+      "lens": 1.8
+     }
+    ]
+   },
+   {
+    "title": "A snake with legs",
+    "at": [
+     27.5,
+     -28.8
+    ],
+    "look": [
+     24.4,
+     -30.6,
+     1.5
+    ],
+    "via": [
+     [
+      39,
+      -34
+     ],
+     [
+      33,
+      -32.5
+     ]
+    ],
+    "elements": [
+     "legged-snake",
+     "old-fish",
+     "ammonites",
+     "green-algae"
+    ],
+    "text": "Hold still. Look, close to the bottom. A snake. And near its tail, two very small legs. In a quarry at Ein Yabrud, twenty kilometres north of here, such snakes were found pressed in the stone, with hips, knees and little feet. They lived in this sea, and they remember a time when the family of snakes still walked. The large fish with the long fin is from the rock of Jerusalem too. And the coiled one is an ammonite, a cousin of the squid. All of them are gone, and so are the banks of shells. They hunted, and hid, and fed here, for far longer than there have been people on Earth.",
+    "know": "The two snakes are called Haasiophis and Pachyrhachis. How snakes came to lose their legs is still argued. Colours and movements are ours.",
+    "shows": [
+     {
+      "on": "A snake",
+      "look": [
+       24.6,
+       -30.6,
+       1.0
+      ],
+      "lens": 1.5
+     },
+     {
+      "on": "The large fish",
+      "look": [
+       22,
+       -24,
+       2.2
+      ]
+     },
+     {
+      "on": "And the coiled one",
+      "look": [
+       25.5,
+       -33.5,
+       2.2
+      ],
+      "lens": 1.3
+     }
+    ]
+   },
+   {
+    "title": "Our place",
+    "at": [
+     11,
+     -19.5
+    ],
+    "look": [
+     0,
+     0,
+     0.4
+    ],
+    "via": [
+     [
+      22,
+      -26
+     ],
+     [
+      16,
+      -22.5
+     ]
+    ],
+    "elements": [
+     "lime-mud",
+     "rock-to-come",
+     "green-algae"
+    ],
+    "text": "This is our place. We will come back to this same spot, again and again. Do you see the white dust in the water? Shells break, and small green plants die, and their lime sinks, grain by grain. In a whole year it makes a layer thinner than a hair. Then comes another year, and another, until the mud is deep, and heavy, and turns to stone. The line of light shows where the rock will stand out one day. Many people will call it the middle of the world. It was made by small lives, one on top of the other. Nobody was in a hurry, and nothing was lost.",
+    "know": "How fast the mud grew here has not been measured, as far as we know; seas like this lay down a few hundredths of a millimetre in a year. The outline is that of the rock today.",
+    "shows": [
+     {
+      "on": "Do you see the white",
+      "look": [
+       4,
+       -12,
+       2.5
+      ]
+     },
+     {
+      "on": "The line of light",
+      "look": [
+       0,
+       0,
+       0.2
+      ],
+      "lens": 1.1
+     }
+    ]
+   },
+   {
+    "title": "The sea goes",
+    "at": [
+     1,
+     -31
+    ],
+    "look": [
+     -7,
+     -19,
+     6.0
+    ],
+    "via": [
+     [
+      8,
+      -25
+     ]
+    ],
+    "elements": [
+     "warm-sea",
+     "lime-mud"
+    ],
+    "text": "Look up, at the light. More seas will follow, and leave chalk on top of this mud, and in the chalk, hard dark lumps of flint. Then, slowly, the land begins to fold, and to rise. It takes tens of millions of years. The water runs off. Rain cuts the valleys. And this floor, where you are standing, ends up seven hundred and forty metres above the sea. The white stone will be a gift to builders: soft when you cut it, and hard when the air has touched it. Every wall of Jerusalem comes out of this water. And the flint? One day, somebody will pick up a piece, turn it in the hand, and have an idea.",
+    "know": "The hills rose in two long steps, the later one about twenty million years ago. The top of the rock lies 743.7 metres above the sea today.",
+    "shows": [
+     {
+      "on": "Look up",
+      "look": [
+       -5,
+       -22,
+       7.5
+      ]
+     },
+     {
+      "on": "And this floor",
+      "look": [
+       -3,
+       -24,
+       0.3
+      ]
+     },
+     {
+      "on": "The white stone",
+      "look": [
+       -8,
+       -16,
+       1
+      ]
+     }
+    ]
+   }
+  ],
   "hill": [
    {
     "title": "A hill with no name",
@@ -25630,6 +28801,635 @@
      }
     ]
    }
+  ],
+  "flint": [
+   {
+    "title": "Somebody comes by",
+    "at": [
+     22,
+     -25
+    ],
+    "look": [
+     7,
+     -9,
+     1.0
+    ],
+    "via": [],
+    "elements": [
+     "flint-ridge",
+     "flint-bed"
+    ],
+    "text": "The sea is long gone. We have jumped over almost ninety million years. Now it is about a quarter of a million years ago, give or take many thousands. This is a ridge in the south of Jerusalem, four kilometres from our hill, where the houses of Arnona and Ramat Rachel stand today. It is a spring morning. Birds, wind, and a sound that is new in our story: a stone that hits another stone. Here, and in a valley close by, lie the oldest traces of people that anyone has found near Jerusalem. They did not come for a holy place. They came for a thing that the old sea had left here, in the white bank in front of you.",
+    "know": "The place was found in 2006, near Ramat Rachel. Its age is known only from the shapes of the tools.",
+    "shows": [
+     {
+      "on": "This is a ridge",
+      "look": [
+       40,
+       -90,
+       -6
+      ]
+     },
+     {
+      "on": "They came for a thing",
+      "look": [
+       13,
+       -9.5,
+       -0.6
+      ],
+      "lens": 1.15
+     }
+    ]
+   },
+   {
+    "title": "Stone that can cut",
+    "at": [
+     14.6,
+     -12.6
+    ],
+    "look": [
+     12.2,
+     -9.3,
+     -0.9
+    ],
+    "via": [
+     [
+      18.5,
+      -18
+     ]
+    ],
+    "elements": [
+     "flint-bed"
+    ],
+    "text": "Look at the dark lumps in the chalk. This is flint. It grew in the mud of later seas, the ones that came after the sea you walked in. Rain has washed it free, in blocks up to half a metre long. Flint is hard like glass, and it breaks like glass, with an edge that cuts meat, skin and wood. Whoever knew this could eat better and keep warm. So people walked to this spot on purpose, chose their blocks, and worked them here. In later ages, others will come to these hills for gold, for glory, and for God. But the first treasure that we know of was a good stone.",
+    "know": "The flint of the tools comes from the rock of this ridge. The shape of the bank is ours.",
+    "shows": [
+     {
+      "on": "Look at the dark",
+      "look": [
+       12.4,
+       -9.5,
+       -0.9
+      ],
+      "lens": 1.4
+     },
+     {
+      "on": "So people walked",
+      "look": [
+       9,
+       -10.5,
+       -0.2
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A thought in the hand",
+    "at": [
+     1.3,
+     -3.6
+    ],
+    "look": [
+     3.2,
+     -1.5,
+     0.6
+    ],
+    "via": [
+     [
+      9,
+      -18.5
+     ],
+     [
+      -2,
+      -18.5
+     ],
+     [
+      -4.5,
+      -12
+     ],
+     [
+      -1.5,
+      -6.5
+     ]
+    ],
+    "elements": [
+     "flint-people",
+     "flint-floor"
+    ],
+    "text": "Somebody turns a block, and looks at it for a while. Then one blow, in the right place, and a thin piece falls off, sharp on its edges. You have to see the tool inside the stone before it is there. That is a thought, and here it is, older than any writing by far. The child watches the hands. This was taught, again and again, for longer than there have been cities, temples or kings. More than four thousand pieces were found here: cores, waste, and one hundred and eight finished tools. We can follow the work blow by blow. But the name, the language and the face are gone. What you see is our picture.",
+    "know": "All steps of the work were done at this place. The people, their hides and the lesson are our guess.",
+    "shows": [
+     {
+      "on": "Somebody turns a block",
+      "look": [
+       3.2,
+       -1.5,
+       0.65
+      ],
+      "lens": 1.5
+     },
+     {
+      "on": "The child watches",
+      "look": [
+       2.3,
+       -0.3,
+       0.55
+      ],
+      "lens": 1.4
+     },
+     {
+      "on": "More than four thousand",
+      "look": [
+       2.7,
+       -2.0,
+       0.02
+      ],
+      "lens": 1.5
+     }
+    ]
+   },
+   {
+    "title": "Skins and fire",
+    "at": [
+     -1.9,
+     -1.2
+    ],
+    "look": [
+     -2.6,
+     2.2,
+     0.5
+    ],
+    "via": [
+     [
+      -0.6,
+      -3.2
+     ]
+    ],
+    "elements": [
+     "scraped-hide",
+     "camp-fire",
+     "flint-people"
+    ],
+    "text": "Almost half of the finished tools were scrapers. They clean a skin, or make wood smooth. No skin is left, and no bone, so this hide is our guess. Thirty-six stones had been in a fire, and nobody can say whose fire it was. We have lit one for them. Who were they? No bone of a person of that time has been found in Jerusalem. West of these hills, at Nesher Ramla, lay bones of a later kind of human, unlike us, and close to the Neanderthals. Perhaps these were their forebears, perhaps not. But look at the old woman. She has moved a little nearer to the fire. You know why. That much we share with her.",
+    "know": "The people of Nesher Ramla lived about 140,000 to 120,000 years ago. How they are related to the Neanderthals is argued.",
+    "shows": [
+     {
+      "on": "Almost half",
+      "look": [
+       -3.1,
+       1.3,
+       0.4
+      ],
+      "lens": 1.3
+     },
+     {
+      "on": "We have lit one",
+      "look": [
+       -0.6,
+       2.6,
+       0.3
+      ],
+      "lens": 1.15
+     },
+     {
+      "on": "But look at the old",
+      "look": [
+       0.35,
+       3.5,
+       0.7
+      ],
+      "lens": 1.5
+     }
+    ]
+   },
+   {
+    "title": "Almost lost",
+    "at": [
+     5.9,
+     1.2
+    ],
+    "look": [
+     3.4,
+     -1.2,
+     0.0
+    ],
+    "via": [
+     [
+      -0.3,
+      -3.4
+     ],
+     [
+      3.6,
+      -4.4
+     ],
+     [
+      6.9,
+      -2.4
+     ]
+    ],
+    "elements": [
+     "flint-floor",
+     "camp-fire"
+    ],
+    "text": "Now look at the ground. This is all that stays of a day like this: chips of stone, lying where they fell. In two thousand and six, builders were digging here for new houses. An archaeologist, Nuha Agha, saw worked stones in the earth. By then, more than four fifths of the place was gone. The rest was dug in that same May. Nothing in it could tell its age in years, so our quarter of a million is a round guess, from the shapes of the tools. Keep this in mind when we come to temples and kings. Of most days on this land nothing was kept. And the little that was, somebody had to notice.",
+    "know": "The report places the tools between the late Lower and the early Middle Palaeolithic. Dating by measurement did not work.",
+    "shows": [
+     {
+      "on": "Now look at the ground",
+      "look": [
+       4.7,
+       -0.3,
+       0.0
+      ],
+      "lens": 1.5
+     },
+     {
+      "on": "Keep this in mind",
+      "look": [
+       0,
+       20,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A hill with no name",
+    "at": [
+     700,
+     1100
+    ],
+    "look": [
+     1240,
+     2170,
+     -13.2
+    ],
+    "via": [],
+    "elements": [
+     "hill-afar",
+     "flint-ridge",
+     "flint-people"
+    ],
+    "text": "We have walked to the top of the ridge. Look north. The ring of light shows a low, round hill between two valleys, with a higher ridge behind it. That is our hill, three kilometres away. There is no wall on it, no altar and no name. The two beside you look at it as they look at every hill. Is there water? Are there deer? Far more than two hundred thousand years will pass before anybody builds there. In all that time, as far as anything can tell us, nobody kills for it, and nobody dies for it. It is a hill among hills. What will make it different is not in the stone. It is still to come, and it will come with us.",
+    "know": "That the hill can be seen from here is worked out from today's heights. The silence of finds is not a proof of peace.",
+    "shows": [
+     {
+      "on": "Look north",
+      "look": [
+       1240,
+       2170,
+       -13.2
+      ],
+      "lens": 2.4
+     },
+     {
+      "on": "The two beside you",
+      "look": [
+       700.5,
+       1104.6,
+       -0.1
+      ],
+      "lens": 1.1
+     },
+     {
+      "on": "It is a hill among",
+      "look": [
+       1240,
+       2170,
+       -13.2
+      ],
+      "lens": 1.6
+     }
+    ],
+    "far": true
+   }
+  ],
+  "motza": [
+   {
+    "title": "Smoke behind the hills",
+    "at": [
+     19,
+     -11
+    ],
+    "look": [
+     -4,
+     -1,
+     1.74
+    ],
+    "via": [],
+    "elements": [
+     "motza-houses",
+     "motza-land"
+    ],
+    "text": "Two hundred and forty thousand years have gone by. It is about 8400 before Christ, ten thousand years before you. We are seven kilometres west of our hill, at a place now called Motza, above a valley with good springs. And look: houses. Some are round, some have four sides, as if they had not made up their minds. These are our hill's first neighbours that we know of. They still hunt, as people always did. But now they stay. They build walls, and come home to the same door. How many live here, we cannot say. Come in, somebody is at work.",
+    "know": "Sixteen dates measured from charcoal place it between 8600 and 8200 BCE.",
+    "shows": [
+     {
+      "on": "And look: houses",
+      "look": [
+       -11,
+       1,
+       2.3
+      ],
+      "lens": 1.25
+     },
+     {
+      "on": "But now they stay",
+      "look": [
+       -3.6,
+       7.6,
+       2.01
+      ],
+      "lens": 1.4
+     }
+    ]
+   },
+   {
+    "title": "A floor red as ochre",
+    "at": [
+     -0.75,
+     -7.45
+    ],
+    "look": [
+     -3.5,
+     -7.7,
+     -0.29
+    ],
+    "via": [
+     [
+      9,
+      -7.6
+     ],
+     [
+      2.2,
+      -7.4
+     ]
+    ],
+    "elements": [
+     "lime-floor",
+     "motza-houses",
+     "motza-people"
+    ],
+    "text": "The roof of this house is not on yet, so you can see what they are so proud of. It is the floor. They burned limestone in a great fire, made a white paste of it, spread it out, and painted it red. Now this man rubs it with a smooth stone, hour after hour, until it shines. A floor of earth would have done. It would have kept the rain out just as well. But somebody wanted more than a shelter. They wanted a room to be beautiful. Remember this floor. People on our hill will one day cover walls with gold, and a rock with marble. It is the same wish, and here it is young.",
+    "know": "Lime floors, some of them painted red, were found in this village. The half-built house and the man are ours.",
+    "shows": [
+     {
+      "on": "It is the floor",
+      "look": [
+       -3.0,
+       -7.3,
+       -0.44
+      ],
+      "lens": 1.1
+     },
+     {
+      "on": "Now this man",
+      "look": [
+       -4.0,
+       -8.1,
+       0.06
+      ],
+      "lens": 1.5
+     }
+    ]
+   },
+   {
+    "title": "Grain and gazelle",
+    "at": [
+     2.5,
+     0.2
+    ],
+    "look": [
+     2.7,
+     3.5,
+     1.04
+    ],
+    "via": [
+     [
+      1.6,
+      -6.9
+     ],
+     [
+      2.9,
+      -3.6
+     ]
+    ],
+    "elements": [
+     "motza-work",
+     "motza-people",
+     "motza-hearth"
+    ],
+    "text": "An ordinary morning in the court. She grinds grain, as women and men will do here every day for the next ten thousand years. She has no pot to cook it in, because nobody here makes pots yet. So there are baskets, mats and skins. He comes home from the hills. More than half of all the bones that were found here are from gazelles, and there were many foxes too. There is no sheep in this village and no cow. But in one pit lay bones of a wild bull, huge, and without any mark of a knife. As far as we can see, nobody cut meat from them. They were put there for another reason, and we do not know what it was.",
+    "know": "The bones were counted: 7,021 pieces. Baskets, mats and skins do not last; they are our guess.",
+    "shows": [
+     {
+      "on": "She grinds grain",
+      "look": [
+       3.0,
+       3.5,
+       0.94
+      ],
+      "lens": 1.3
+     },
+     {
+      "on": "He comes home",
+      "look": [
+       5.2,
+       2.6,
+       1.3
+      ],
+      "lens": 1.2
+     },
+     {
+      "on": "But in one pit",
+      "look": [
+       -2.3,
+       2.5,
+       0.74
+      ],
+      "lens": 1.1
+     }
+    ]
+   },
+   {
+    "title": "From far away",
+    "at": [
+     -1.3,
+     4.15
+    ],
+    "look": [
+     -1.33,
+     5.1,
+     0.55
+    ],
+    "via": [
+     [
+      0.9,
+      1.6
+     ],
+     [
+      -0.4,
+      3.0
+     ]
+    ],
+    "elements": [
+     "motza-finds",
+     "motza-people"
+    ],
+    "text": "Look at the mat. The black blades are volcanic glass. There is no such stone in this land. It comes from Anatolia, more than seven hundred kilometres to the north. Nobody has a horse or a cart. So it went from hand to hand, from one village to the next, and every hand was a meeting that did not end in blood. Beside it lies a green stone with the face of a bird, made to be worn. And a small person of clay, no longer than the end of your thumb. Its head is missing. Was it a toy, a charm, a prayer? We cannot tell. But the old man knew each piece, and who would wear it.",
+    "know": "These things were found in the village, not together. Obsidian was worked here. The figure is 30 millimetres high.",
+    "shows": [
+     {
+      "on": "The black blades",
+      "look": [
+       -1.57,
+       5.1,
+       0.48
+      ],
+      "lens": 2.2
+     },
+     {
+      "on": "Beside it lies a green",
+      "look": [
+       -1.29,
+       5.07,
+       0.47
+      ],
+      "lens": 2.6
+     },
+     {
+      "on": "And a small person",
+      "look": [
+       -1.05,
+       5.0,
+       0.47
+      ],
+      "lens": 2.8
+     },
+     {
+      "on": "But the old man",
+      "look": [
+       -1.5,
+       6.1,
+       1.26
+      ],
+      "lens": 1.3
+     }
+    ]
+   },
+   {
+    "title": "The dead stay near",
+    "at": [
+     -5.9,
+     -2.2
+    ],
+    "look": [
+     -8.4,
+     -1.5,
+     0.78
+    ],
+    "via": [
+     [
+      -0.6,
+      2.9
+     ],
+     [
+      -1.3,
+      0.6
+     ],
+     [
+      -3.8,
+      -1.6
+     ]
+    ],
+    "elements": [
+     "motza-grave",
+     "motza-people"
+    ],
+    "text": "Here we speak softly. Under a court like this one, they buried their dead: on the side, with the knees drawn up, as one sleeps. At least thirteen people lay in nine graves. We do not show them. Later, sometimes years later, the living came back. They opened the earth, and took out the head of a grown man or woman, and closed the earth again. It was done with care, and in many villages of that time. Perhaps they wanted their elders with them, in the house, at the fire. So long before any temple, people here already would not let go of their dead. And the ground where they lay was no longer just ground.",
+    "know": "In all three first graves of grown people the skull had been taken out later. Why it was done is argued. The flowers are ours.",
+    "shows": [
+     {
+      "on": "At least thirteen",
+      "look": [
+       -8.3,
+       -1.6,
+       0.53
+      ],
+      "lens": 1.3
+     },
+     {
+      "on": "Perhaps they wanted",
+      "look": [
+       -9.3,
+       -0.6,
+       1.44
+      ],
+      "lens": 1.2
+     }
+    ]
+   },
+   {
+    "title": "Nothing on our hill",
+    "at": [
+     4.2,
+     -13.2
+    ],
+    "look": [
+     41,
+     -28.8,
+     -4.5
+    ],
+    "via": [
+     [
+      -3.6,
+      -3.4
+     ],
+     [
+      1.2,
+      -3.5
+     ],
+     [
+      3.4,
+      -8
+     ]
+    ],
+    "elements": [
+     "motza-land",
+     "motza-beasts",
+     "motza-woods"
+    ],
+    "text": "Look down the valley, and past it, to the ridges in the east. Our hill is behind them, two hours on foot. What did these people call it? Did they hunt there? Did they ever stand on its bare rock? It would be strange if they never did. But on the hill itself nothing of their time has been found, no wall, no grave, no bead. So we may not say that it was holy to them, and we may not say that it was not. This village will grow. In about a thousand years it will be one of the largest of its age. And then, on a morning in spring, we will at last climb the hill ourselves, and find it bare.",
+    "know": "Later building may have swept older traces off the hill. That nothing was found does not prove that nobody came.",
+    "shows": [
+     {
+      "on": "Look down the valley",
+      "look": [
+       41,
+       -28.8,
+       -4.5
+      ]
+     },
+     {
+      "on": "Did they hunt there",
+      "look": [
+       36,
+       -32,
+       -4.5
+      ],
+      "lens": 2.2
+     },
+     {
+      "on": "And then, on a",
+      "look": [
+       60,
+       -38.6,
+       -3
+      ],
+      "lens": 1.2
+     }
+    ]
+   }
   ]
  },
  "sources": [
@@ -25728,13 +29528,6 @@
    "opened": "yes",
    "cite": "Josephus, The Jewish War 5.4.1, translated by W. Whiston",
    "url": "https://www.gutenberg.org/ebooks/2850"
-  },
-  {
-   "id": "meleke",
-   "tier": "general",
-   "opened": "yes",
-   "cite": "Meleke, Wikipedia",
-   "url": "https://en.wikipedia.org/wiki/Meleke"
   },
   {
    "id": "stone",
@@ -27612,6 +31405,142 @@
    "cite": "Demographic history of Jerusalem",
    "url": "https://en.wikipedia.org/wiki/Demographic_history_of_Jerusalem",
    "note": "Estimates of these years lie between 15,000 and about 20,000. They do not agree, also not on who was how many."
+  },
+  {
+   "id": "meleke",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Meleke",
+   "url": "https://en.wikipedia.org/wiki/Meleke",
+   "note": "The white royal stone of Jerusalem: Bina Formation, late Turonian, about 90 million years old, a layer of about ten metres. Soft when cut, hard after it meets the air."
+  },
+  {
+   "id": "bein-1976",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "A. Bein, Rudistid fringing reefs of Cretaceous shallow carbonate platform of Israel, AAPG Bulletin 60, 1976 (abstract)",
+   "url": "https://archives.datapages.com/data/bulletns/1974-76/data/pg/0060/0002/0250/0258.htm",
+   "note": "Banks of rudist shells stood along the edge of a shallow sea here. They held each other up, crowded and grown together, almost without corals."
+  },
+  {
+   "id": "avnimelech",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "M. Avnimelech, Dinosaur Tracks in the Lower Cenomanian of Jerusalem, Nature 196, 1962 (abstract)",
+   "url": "https://www.nature.com/articles/196264a0",
+   "note": "The first prints of dinosaurs found in the Near and Middle East."
+  },
+  {
+   "id": "jta-1962",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Jewish Telegraphic Agency, 9 August 1962",
+   "url": "https://www.jta.org/archive/dinosaur-footprints-100000000-years-old-discovered-in-israel",
+   "note": "Found on a farm near Jerusalem; each print about twelve inches across; about 100 million years old."
+  },
+  {
+   "id": "al-irsal",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Ynet, on the tracks of Al-Irsal near Ramallah and of Beit Zayit",
+   "url": "https://www.ynetnews.com/travel/article/h1uvehueo",
+   "note": "Three-toed prints, perhaps of an ostrich-like dinosaur, on the edge of the ancient sea."
+  },
+  {
+   "id": "zayit-sign",
+   "tier": "lead",
+   "opened": "yes",
+   "cite": "Geocaching, GC6EJ2T, the dinosaur tracks of Beit Zayit",
+   "url": "https://www.geocaching.com/geocache/GC6EJ2T",
+   "note": "About two hundred prints. We know this number only from here."
+  },
+  {
+   "id": "haasiophis",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Haasiophis",
+   "url": "https://en.wikipedia.org/wiki/Haasiophis",
+   "note": "A sea snake 88 cm long with small hind legs, from Ein Yabrud, about 20 km north of Jerusalem, 99 to 93 million years old."
+  },
+  {
+   "id": "pachyrhachis",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Pachyrhachis",
+   "url": "https://en.wikipedia.org/wiki/Pachyrhachis",
+   "note": "A second snake with hind legs from the same quarry, over a metre and a half long."
+  },
+  {
+   "id": "ein-yabrud-fish",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Paper on the snakes of Ein Yabrud, core.ac.uk 15484889",
+   "url": "https://core.ac.uk/download/15484889.pdf",
+   "note": "Names a large fish, Pachyamia, from rock of the same age at Jerusalem."
+  },
+  {
+   "id": "short-days",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Vrije Universiteit Brussel: Days were shorter in the past",
+   "url": "https://www.vub.be/en/news/days-were-shorter-in-past",
+   "note": "Day lines in a rudist shell from Oman, 70 million years old: 372 days in a year, each about 23 and a half hours; warm water, 30 to 40 degrees."
+  },
+  {
+   "id": "hot-sea",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Cretaceous Thermal Maximum",
+   "url": "https://en.wikipedia.org/wiki/Cretaceous_Thermal_Maximum",
+   "note": "About 90 million years ago; tropical seas of about 32 degrees or more."
+  },
+  {
+   "id": "hills-rise",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Judaean Mountains",
+   "url": "https://en.wikipedia.org/wiki/Judaean_Mountains",
+   "note": "Rock of the Late Cretaceous, folded and lifted in two long steps, the last in the early Miocene."
+  },
+  {
+   "id": "ramat-rachel-flint",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "O. Barzilai, M. Birkenfeld, O. Crouvi: the Palaeolithic site of Ramat Rachel, Jerusalem",
+   "url": "https://www.academia.edu/5510556",
+   "note": "Found at a building site by Nuha Agha, dug in May 2006, more than four fifths already gone. 4,073 flints, among them 53 cores and 108 tools, 45 of them scrapers; 36 pieces burnt; no bones. People made tools here beside a source of flint. Late Lower to early Middle Palaeolithic by the shapes; no date in years."
+  },
+  {
+   "id": "nesher-ramla-people",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "Tel Aviv University on the people of Nesher Ramla",
+   "url": "https://english.tau.ac.il/node/2850",
+   "note": "Bones of a kind of human unlike us, about 140,000 to 120,000 years old, with stone tools and bones of horse, fallow deer and wild cattle."
+  },
+  {
+   "id": "motza-2007",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "H. Khalaily and others: excavations at Motza in the Judean Hills (Journal of the Israel Prehistoric Society, 2007)",
+   "url": "https://www.academia.edu/1576363",
+   "note": "Layer VI, 16 radiocarbon dates, 8600 to 8200 BCE. Curved and four-sided houses of stone and mudbrick, lime-plaster floors, some painted red, courts and hearths. Nine graves. 7,021 bones, more than half of them gazelle, also fox, boar, goat, hare and tortoise. Obsidian from Anatolia, a small clay figure, a green stone pendant."
+  },
+  {
+   "id": "motza-bones-2009",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "L. Sapir-Hen and others: gazelle hunting at Motza (2009)",
+   "url": "https://www.academia.edu/1921597",
+   "note": "Gazelle is 82 in 100 of the hoofed animals."
+  },
+  {
+   "id": "motza-town-later",
+   "tier": "scholarly",
+   "opened": "yes",
+   "cite": "The later town at Motza, about 7100 to 6700 BCE",
+   "url": "https://www.academia.edu/80527601",
+   "note": "Large houses, more than 200 burials, lentils and broad beans."
   }
  ],
  "crews": [
@@ -30641,10 +34570,167 @@
      1
     ]
    ]
+  },
+  {
+   "name": "flint",
+   "element": "flint-people",
+   "phases": [
+    "flint"
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "near": 75,
+   "who": [
+    [
+     "knapper",
+     3.2,
+     -1.5,
+     0.03,
+     -2.36,
+     1
+    ],
+    [
+     "watcher",
+     2.25,
+     -0.35,
+     0.08,
+     -1.09,
+     1
+    ],
+    [
+     "scraper",
+     -2.75,
+     1.35,
+     0.24,
+     2.6,
+     1
+    ],
+    [
+     "grandmother",
+     0.35,
+     3.5,
+     0.09,
+     -2.33,
+     1
+    ],
+    [
+     "carrier",
+     6.6,
+     -5.2,
+     -0.18,
+     2.24,
+     1
+    ],
+    [
+     "lookout",
+     -5.6,
+     5.4,
+     0.2,
+     1.36,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "flint",
+   "element": "flint-people",
+   "phases": [
+    "flint"
+   ],
+   "at": [
+    700,
+    1100
+   ],
+   "near": 60,
+   "who": [
+    [
+     "lookout",
+     700.1,
+     1105.0,
+     -1.13,
+     1.1,
+     1
+    ],
+    [
+     "watcher",
+     701.1,
+     1104.2,
+     -1.11,
+     1.1,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "motza",
+   "element": "motza-people",
+   "phases": [
+    "motza"
+   ],
+   "at": [
+    -2,
+    -1
+   ],
+   "near": 75,
+   "who": [
+    [
+     "plasterer",
+     -4.35,
+     -8.0,
+     -0.39,
+     0.38,
+     1
+    ],
+    [
+     "grinder",
+     3.0,
+     3.95,
+     0.46,
+     -1.52,
+     1
+    ],
+    [
+     "hunter",
+     5.3,
+     2.4,
+     0.06,
+     -2.72,
+     1
+    ],
+    [
+     "beadmaker",
+     -1.55,
+     6.05,
+     0.66,
+     -1.36,
+     1
+    ],
+    [
+     "daughter",
+     -9.35,
+     -0.75,
+     0.52,
+     -0.69,
+     1
+    ],
+    [
+     "girl",
+     -8.75,
+     -0.35,
+     0.52,
+     -1.18,
+     1
+    ]
+   ]
   }
  ],
- "opens": "hill",
+ "opens": "sea",
  "story": [
+  "sea",
+  "flint",
+  "motza",
   "hill",
   "town",
   "letters",

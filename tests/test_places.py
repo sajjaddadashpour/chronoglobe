@@ -261,6 +261,10 @@ class Models(unittest.TestCase):
                         apart.add(e['id'])
                         for half in ('', 'small'):
                             self.assertTrue(os.path.exists(os.path.join(PLACES, s, half, e['shared'])), e['shared'])
+                for e in p['elements']:  # what the viewer draws itself, without a shape in the file: a line of light (marks) or an animal that swims (deep.mjs)
+                    if e.get('drawn') and e['id'] in there:
+                        self.assertTrue(any(e['id'] in m['elements'] and ph['id'] in m['phases'] for m in p.get('marks', [])) or load(s, f'walk-{ph["id"]}.json').get('deep'), e['id'])
+                        apart.add(e['id'])
                 seen = {n['extras']['element'] for n in g['nodes']} | {q['element'] for q in g['scenes'][0]['extras']['props']}
                 afar = {e['id'] for e in p['elements'] if e.get('afar') and e['id'] in there}  # drawn only on the flight from above, in a file of its own
                 self.assertEqual(seen - apart, there - afar - apart, ph['id'])

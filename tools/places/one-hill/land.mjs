@@ -50,6 +50,9 @@ export function setAge(phase) { // each age lies on the same rock; the town has 
   h = heights(kings ? (x, y, z) => x < -170 || x > 80 || y < -775 || y > -5 ? z : (isReturn(phase) ? returnCuts : city ? cityCuts : cuts)(x, y, y > -415 ? z : level(x, y, z, smooth(x, y))) : town && ((x, y, z) => x < -170 || x > 80 || y < -775 || y > -415 ? z : pad ? courtyard(x, y, level(x, y, z, smooth(x, y))) : level(x, y, z, smooth(x, y)))); ground = look(xs, ys, h); CHART = town ? [-165, -770, 450, 70] : [-70, -625, 450, 70];
 }
 
+// Another piece of land in place of the hill's: the two oldest dates with people lie a little way off (early.py). `zones`: where the grid is finer; `cut` changes the heights.
+export function setLand(name, zx, zy, cut) { const r = JSON.parse(readFileSync(new URL(`./early-${name}.json`, import.meta.url))), at = look(r.xs, r.ys, r.h); age = name; xs = finer(r.xs, zx); ys = finer(r.ys, zy); h = ys.map(y => xs.map(x => cut(x, y, at(x, y)))); ground = look(xs, ys, h); return { xs, ys, h, hill: r.hill }; }
+
 export function draw(S) {
   const nx = xs.length, ny = ys.length, g = new Geo(), k = (i, j) => j * nx + i;
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = Math.max(0, i - 1), b = Math.min(nx - 1, i + 1), e = Math.max(0, j - 1), d = Math.min(ny - 1, j + 1), dx = (h[j][b] - h[j][a]) / (xs[b] - xs[a]), dy = (h[d][i] - h[e][i]) / (ys[d] - ys[e]), l = Math.hypot(dx, dy, 1); g.vert(xs[i], ys[j], h[j][i], -dx / l, -dy / l, 1 / l); }
