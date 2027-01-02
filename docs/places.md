@@ -792,6 +792,19 @@ shell of rock, such as the cave, is hidden under single beds.
 - No new surface: colours on surfaces that were there. Roof tiles are pale in this age, as most roofs were flat and of stone.
 - People: `mamluk_people.py`, with wound turbans (`turban`).
 
+## One Hill, the eighteenth age: the day they all prayed for rain, 1517 to 1865, told on a morning in May 1865
+
+- The last age that can be walked. What came after is still remembered by living people, so it will be a dated record and not a scene.
+- `rain.mjs` builds on `mamluk.mjs`, `ransom.mjs`, `traveller.mjs`, `dome.mjs` and `feast.mjs`, with a proxy (`less`) as before.
+- The thread is water: the survey of 1864/65 was made because the water of the city made people ill, and it measured the cisterns under the hill.
+- Known: Suleiman's wall (1537 to 1541) and the gate with four animals; the tiles of the Dome; Hurrem's kitchen (deed of 1552) with five cauldrons of which one was in use about 1860; the lane at the Western Wall, about 28 by 3.5 m; the ladder, already on a picture of 1728, and the church after the fire of 1808; the Hurva synagogue, opened in 1864; the drought and the prayers of December 1855, as James Finn wrote them down.
+- Ours: the patterns of the tiles, colours and furniture of the kitchen and the synagogue, where their doors stood, where the camera and the theodolite stood, every face.
+- Argued and said: whether the animals are lions or panthers; why Suleiman built the wall; who owns the ladder; how many people lived here; whether all cisterns are joined.
+- The pasha, the rabbis, the consul, Captain Wilson and Sergeant McDonald are spoken of. The soldiers that are shown are nobody's portrait.
+- A flame is drawn about one metre above its own point (`LIFT` in `rain.mjs`): put it that much lower, or the fire burns above the pot.
+- No new surface: colours on surfaces that were there.
+- People: `rain_people.py`, with red caps, branches, bowls and books, and `rain_west.py`, three men of the survey in straight trousers, which borrows the clothes tools of Notre-Dame. Both write into one work folder; `rain_people.py pack` joins them into two companies, `crew-rain` and `crew-hearth`.
+
 ## Shushtar: sources and what still needs checking
 
 The water system in three times: the dam-bridge about 268 CE, almost finished; the dividing dam, the castle and the canal about 272; and the gorge of the mills

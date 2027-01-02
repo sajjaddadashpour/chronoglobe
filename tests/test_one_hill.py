@@ -227,9 +227,25 @@ class OneHill(unittest.TestCase):
         self.assertIn('a pool of quiet water', text[7])
         self.assertLessEqual({w[0] for c in p['crews'] if c['name'] == 'mamluk' for w in c['who']}, {'carrier', 'mason', 'merchant', 'doorkeeper', 'pilgrim', 'widow', 'girl', 'reader', 'guide'})
 
+    def test_the_last_walk_gives_every_faith_its_prayer_and_says_why_it_ends(self):
+        p = rules.load(SLUG)
+        text = [s['text'] for s in p['path']['rain']]
+        for line in ('walked barefoot', 'The Jews fasted, and the Christians prayed', 'come and pray here', 'it began to rain'):
+            self.assertIn(line, text[2])
+        for line in ('pay three hundred pounds', 'they were refused', 'A Muslim friend came at night', 'together with the Muslims'):
+            self.assertIn(line, text[3])
+        self.assertIn('without regard to their religion', text[4])
+        for line in ('unless they all agree', 'Two Muslim families hold the key'):
+            self.assertIn(line, text[5])
+        for line in ('burned the place', 'A house called Ruin, full of light'):
+            self.assertIn(line, text[6])
+        self.assertIn('people who remember what came next are still among us', text[7])
+        self.assertIsNone(p['phases'][-1]['to'])
+        self.assertLessEqual({w[0] for c in p['crews'] if c['name'] in ('rain', 'hearth') for w in c['who']}, {'sapper', 'rodman', 'photographer', 'carrier', 'keeper', 'girl', 'woman', 'oldman', 'cook', 'child', 'doorkeeper', 'reader'})
+
     def test_every_age_since_the_temple_stands_once_on_the_same_spot(self):
         p = rules.load(SLUG)
-        for i in ('temple', 'city', 'fallen', 'return', 'lights', 'herod', 'ashes', 'aelia', 'feast', 'umar', 'dome', 'traveller', 'ransom', 'mamluk'):
+        for i in ('temple', 'city', 'fallen', 'return', 'lights', 'herod', 'ashes', 'aelia', 'feast', 'umar', 'dome', 'traveller', 'ransom', 'mamluk', 'rain'):
             self.assertIn([11, -19.5], [s['at'] for s in p['path'][i]], i)
         for a, b in zip(p['phases'][-3:], p['phases'][-2:]):
             self.assertEqual(a['to'] + 1, b['from'])

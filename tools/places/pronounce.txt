@@ -14,6 +14,7 @@ akhetaten ˌ ɑ k ə t ˈ ɑ t ə n
 akiva ə k ˈ i v ə
 al æ l
 alejandro ˌ ɑ l ə h ˈ ɑ n d ɹ O
+algazi ɑ l ɡ ˈ ɑ z i
 amarna ə m ˈ ɑ ɹ n ə
 ammianus ˌ æ m i ˈ A n ə s
 amorites ˈ æ m ə ɹ ˌ I t s
@@ -22,6 +23,7 @@ ananus ˈ æ n ə n ə s
 anastasius ˌ æ n ə s t ˈ A ʒ ə s
 ancestors ˈ æ n s ˌ ɛ s t ə ɹ z
 anfu ɑ n f ˈ u
+angela ˈ æ n ʤ ə l ə
 animals ˈ æ n ə m ᵊ l z
 ann ˈ æ n
 antipas ˈ æ n t ə p ˌ æ s
@@ -103,6 +105,7 @@ breaketh b ɹ ˈ A k ə θ
 bueong b ˈ u ʌ ŋ
 bukhara b u k ˈ ɑ ɹ ə
 bull's b ˈ ʊ l z
+burdett b ɜ ɹ d ˈ ɛ t
 butternuts b ˈ ʌ ɾ ə ɹ n ˌ ʌ t s
 buzheng b ˌ u ʤ ˈ ʌ ŋ
 byrsa b ˈ ɜ ɹ s ə
@@ -154,6 +157,7 @@ copies k ˈ ɑ p i z
 countries k ˈ ʌ n t ɹ i z
 courtiers k ˈ ɔ ɹ t i ə ɹ z
 cousins k ˈ ʌ z ə n z
+coutts k ˈ u t s
 cremated k ɹ ˈ i m ˌ A ɾ ᵻ d
 cubits k j ˈ u b ə t s
 cupids k j ˈ u p ə d z
@@ -219,6 +223,7 @@ engineers ˌ ɛ n ʤ ə n ˈ ɪ ɹ z
 engines ˈ ɛ n ʤ ə n z
 enslaved ᵻ n s l ˈ A v d
 erich ˈ ɛ ɹ ɪ k
+ermete ɛ ɹ m ˈ A t A
 ernoul ɛ ɹ n ˈ u l
 eunuchs j ˈ u n ə k s
 europeans j ˌ ʊ ɹ ə p ˈ i ə n z
@@ -304,7 +309,9 @@ huarcaya w ɑ ɹ k ˈ I ə
 huayna w ˈ I n ə
 huaytapallana w ˌ I t ə p ɑ j ˈ ɑ n ə
 huehueteotl w ˌ A w ə t ˈ A O t ə l
+hurrem h ʊ ɹ ˈ ɛ m
 hurst's h ˈ ɜ ɹ s t s
+hurva h ˈ ʊ ɹ v ə
 hwahongmun h w ˌ ɑ h O ŋ m ˈ u n
 hyegyeong h j ˈ ɛ ɡ j ʌ ŋ
 hôtel O t ˈ ɛ l
@@ -407,6 +414,7 @@ maurice m ɔ ɹ ˈ i s
 mazar m ə z ˈ ɑ ɹ
 measurements m ˈ ɛ ʒ ə ɹ m ə n t s
 mecca m ˈ ɛ k ə
+mejuchas m ə j ˈ u h ə s
 melech m ˈ ɛ l ɛ k
 meleke m ə l ˈ ɛ k ə
 memoirs m ˈ ɛ m w ˌ ɑ ɹ z
@@ -510,6 +518,7 @@ pharaoh's f ˈ ɛ ɹ O z
 philippe f ɪ l ˈ i p
 phoenicians f ə n ˈ ɪ ʃ ə n z
 picchu p ˈ i k ʧ u
+pierotti p j ɛ ɹ ˈ ɑ t i
 pig's p ˈ ɪ ɡ z
 pilate p ˈ I l ə t
 pilgrims p ˈ ɪ l ɡ ɹ ə m z
@@ -535,6 +544,7 @@ qaytbay k ˈ I t b I
 quanzhong ʧ w ˌ ɛ n ʤ ˈ ʊ ŋ
 quarrels k w ˈ ɔ ɹ ə l z
 quarries k w ˈ ɔ ɹ i z
+quo k w ˈ O
 qur'an k ə ɹ ˈ ɑ n
 rahma ɹ ˈ ɑ m ə
 raja ɹ ə ʤ ˈ ɑ
@@ -580,6 +590,7 @@ satraps s ˈ A t ɹ ˌ æ p s
 schmidt ʃ m ˈ ɪ t
 schreck ʃ ɹ ˈ ɛ k
 schwartz ʃ w ˈ ɔ ɹ t s
+schwarz ʃ w ˈ ɔ ɹ t s
 scipio s ˈ ɪ p i ˌ O
 scythians s ˈ ɪ θ i ə n z
 sealed s ˈ i ᵊ l d
@@ -627,6 +638,7 @@ storerooms s t ˈ ɔ ɹ ɹ ˌ u m z
 straightened s t ɹ ˈ A t ᵊ n d
 strategius s t ɹ ə t ˈ i ʤ i ə s
 su s ˈ u
+suleiman s ˈ u l A m ˌ ɑ n
 sulpicius s ʌ l p ˈ ɪ ʃ ə s
 suryavarman s ˌ ʊ ɹ j ə v ˈ ɑ ɹ m ə n
 suwon s ˈ u w ˌ ʌ n

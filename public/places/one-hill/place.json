@@ -5,7 +5,7 @@
  "slug": "one-hill",
  "name": "One Hill",
  "site": "Jerusalem",
- "summary": "The hill of Jerusalem from the beginning. First the bare hill, about 7000 BCE. Then the first town by the spring, about 1780 BCE. Then the town of about 1350 BCE, whose ruler wrote to Pharaoh. Then the time of David, about 1000 BCE. Then the first Temple, told as about 950 BCE. Then the last city before Babylon, about 600 BCE, and the same streets after the fire, 586 BCE. Then the return and the second Temple, 407 BCE. Then the feast of lights, 164 BCE. Then Herod’s Temple in the time of Jesus, about 30 CE. Then the fire of the year 70, and what was carried away from it. Then the Roman town of Aelia, on a quiet morning after another war. Then the Christian city, on the first morning of a feast, about 384 CE. Then the year when Umar comes, about 638 CE, and the rock is dug free. Then a dome of gold over the rock, 692 CE. Then everything falls once more and is mended, and a traveller writes it all down, 1047 CE. Then knights from the West take it, and Saladin takes it back, 1187 CE. The sultans of Egypt build a school, a market and a fountain in a city without walls, 1483 CE.",
+ "summary": "The hill of Jerusalem from the beginning. First the bare hill, about 7000 BCE. Then the first town by the spring, about 1780 BCE. Then the town of about 1350 BCE, whose ruler wrote to Pharaoh. Then the time of David, about 1000 BCE. Then the first Temple, told as about 950 BCE. Then the last city before Babylon, about 600 BCE, and the same streets after the fire, 586 BCE. Then the return and the second Temple, 407 BCE. Then the feast of lights, 164 BCE. Then Herod’s Temple in the time of Jesus, about 30 CE. Then the fire of the year 70, and what was carried away from it. Then the Roman town of Aelia, on a quiet morning after another war. Then the Christian city, on the first morning of a feast, about 384 CE. Then the year when Umar comes, about 638 CE, and the rock is dug free. Then a dome of gold over the rock, 692 CE. Then everything falls once more and is mended, and a traveller writes it all down, 1047 CE. Then knights from the West take it, and Saladin takes it back, 1187 CE. The sultans of Egypt build a school, a market and a fountain in a city without walls, 1483 CE. The sultans of Istanbul give it walls, tiles and soup; all three faiths pray for rain, and a British survey draws the first exact map, 1865 CE.",
  "reviewed": "2026-12-30",
  "frame": {
   "_doc": "Zero is the top of the rock, 743.7 m above the sea.",
@@ -857,7 +857,7 @@
    "id": "mamluk",
    "name": "A pool of quiet water",
    "from": 1188,
-   "to": null,
+   "to": 1516,
    "year": 1483,
    "date": "1483 CE, an afternoon in summer",
    "text": "The sultans of Egypt rule. Without walls, half in ruins and often hungry, the city still builds: a fountain, a school, a market. Three faiths live side by side, and not as equals.",
@@ -904,6 +904,58 @@
     "obadiah"
    ],
    "picture": "ages/mamluk.webp"
+  },
+  {
+   "id": "rain",
+   "name": "The day they all prayed for rain",
+   "from": 1517,
+   "to": null,
+   "year": 1865,
+   "date": "1865 CE, a morning in May",
+   "text": "The sultans of Istanbul rule for four hundred years. They give the city its wall, its blue tiles and a kitchen for the poor. In a dry winter, three faiths pray for the same thing.",
+   "start": {
+    "at": [
+     30,
+     -40
+    ],
+    "look": [
+     2,
+     -6,
+     13
+    ],
+    "above": {
+     "from": [
+      900,
+      -60,
+      240
+     ],
+     "look": [
+      0,
+      0,
+      2
+     ],
+     "r": 420,
+     "secs": 19,
+     "by": [
+      [
+       420,
+       -240,
+       120
+      ],
+      [
+       120,
+       -130,
+       46
+      ]
+     ]
+    }
+   },
+   "sources": [
+    "survey-1864",
+    "finn-2",
+    "pierotti"
+   ],
+   "picture": "ages/rain.webp"
   }
  ],
  "evidence_kinds": {
@@ -970,7 +1022,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    },
    "dates": "reconstructed"
   },
@@ -1017,7 +1070,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    },
    "dates": "reconstructed"
   },
@@ -1059,7 +1113,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    },
    "why": "Beds of this limestone are certain. Which ones stood bare is not known."
   },
@@ -1107,7 +1162,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    },
    "dates": "reconstructed"
   },
@@ -1153,7 +1209,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    },
    "readings": [
     {
@@ -1209,7 +1266,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    },
    "why": "The tree is well attested 5 kilometres away. On this hill nobody has found it."
   },
@@ -1247,7 +1305,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    },
    "why": "It follows the plants of today."
   },
@@ -1289,7 +1348,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    },
    "why": "It follows the plants of today."
   },
@@ -1331,7 +1391,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -1368,7 +1429,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    },
    "why": "Every village of this age kept animals. These are ours."
   },
@@ -1411,7 +1473,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    },
    "why": "No picture of a person from this town is known. The clothes follow a painting in Egypt."
   },
@@ -1450,7 +1513,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    },
    "why": "The town is well attested. The smoke of this morning is ours."
   },
@@ -1499,7 +1563,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    },
    "readings": [
     {
@@ -1565,7 +1630,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    },
    "readings": [
     {
@@ -1627,7 +1693,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    },
    "dates": "reconstructed"
   },
@@ -1665,7 +1732,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    },
    "why": "On a slope this steep there must have been terraces and steps. Where they ran is not known."
   },
@@ -1708,7 +1776,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    },
    "why": "Only pieces of walls and floors are left in this town. The houses follow the village in the next valley."
   },
@@ -1746,7 +1815,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    },
    "why": "The kinds of things are known from villages of this age. Which house had what is not known."
   },
@@ -1788,7 +1858,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    },
    "why": "People here lived from their fields. Where they lay is not known."
   },
@@ -1836,7 +1907,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -1873,7 +1945,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -1920,7 +1993,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -1964,7 +2038,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    },
    "readings": [
     {
@@ -2045,7 +2120,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -2093,7 +2169,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    },
    "dates": "reconstructed"
   },
@@ -2132,7 +2209,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -2179,7 +2257,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -2277,7 +2356,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -2323,7 +2403,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -2368,7 +2449,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -2408,7 +2490,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -2447,7 +2530,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -2489,7 +2573,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -2532,7 +2617,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -2576,7 +2662,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -2615,7 +2702,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -2655,7 +2743,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -2693,7 +2782,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -2735,7 +2825,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -2788,7 +2879,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -2836,7 +2928,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -2888,7 +2981,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -2932,7 +3026,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -2970,7 +3065,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -3016,7 +3112,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -3059,7 +3156,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -3108,7 +3206,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -3149,7 +3248,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -3187,7 +3287,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -3233,7 +3334,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -3271,7 +3373,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -3314,7 +3417,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -3381,7 +3485,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -3424,7 +3529,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -3468,7 +3574,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -3508,7 +3615,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -3552,7 +3660,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -3591,7 +3700,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -3630,7 +3740,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -3668,7 +3779,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -3713,7 +3825,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -3757,7 +3870,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -3828,7 +3942,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -3873,7 +3988,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -3911,7 +4027,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -3949,7 +4066,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -3987,7 +4105,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -4035,7 +4154,8 @@
     "dome": "ruin",
     "traveller": "ruin",
     "ransom": "ruin",
-    "mamluk": "ruin"
+    "mamluk": "ruin",
+    "rain": "ruin"
    }
   },
   {
@@ -4075,7 +4195,8 @@
     "dome": "ruin",
     "traveller": "ruin",
     "ransom": "ruin",
-    "mamluk": "ruin"
+    "mamluk": "ruin",
+    "rain": "ruin"
    }
   },
   {
@@ -4119,7 +4240,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -4159,7 +4281,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -4198,7 +4321,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -4237,7 +4361,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -4280,7 +4405,8 @@
     "dome": "ruin",
     "traveller": "ruin",
     "ransom": "ruin",
-    "mamluk": "ruin"
+    "mamluk": "ruin",
+    "rain": "ruin"
    }
   },
   {
@@ -4325,7 +4451,8 @@
     "dome": "ruin",
     "traveller": "ruin",
     "ransom": "ruin",
-    "mamluk": "ruin"
+    "mamluk": "ruin",
+    "rain": "ruin"
    }
   },
   {
@@ -4363,7 +4490,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    },
    "dates": "reconstructed"
   },
@@ -4403,7 +4531,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    },
    "dates": "reconstructed"
   },
@@ -4443,7 +4572,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    },
    "dates": "reconstructed"
   },
@@ -4484,7 +4614,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    },
    "dates": "reconstructed"
   },
@@ -4524,7 +4655,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -4569,7 +4701,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -4612,7 +4745,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    },
    "dates": "reconstructed"
   },
@@ -4656,7 +4790,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    },
    "dates": "reconstructed"
   },
@@ -4700,7 +4835,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    },
    "dates": "reconstructed"
   },
@@ -4769,7 +4905,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -4811,7 +4948,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    },
    "dates": "reconstructed"
   },
@@ -4850,7 +4988,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    },
    "dates": "reconstructed"
   },
@@ -4890,7 +5029,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -4934,7 +5074,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    },
    "dates": "reconstructed"
   },
@@ -4974,7 +5115,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -5016,7 +5158,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -5054,7 +5197,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -5092,7 +5236,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -5132,7 +5277,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -5171,7 +5317,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -5210,7 +5357,8 @@
     "dome": "ruin",
     "traveller": "ruin",
     "ransom": "ruin",
-    "mamluk": "ruin"
+    "mamluk": "ruin",
+    "rain": "ruin"
    }
   },
   {
@@ -5268,7 +5416,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -5312,7 +5461,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -5353,7 +5503,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -5391,7 +5542,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -5434,7 +5586,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -5495,7 +5648,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -5538,7 +5692,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -5576,7 +5731,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -5620,7 +5776,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -5663,7 +5820,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -5707,7 +5865,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -5747,7 +5906,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -5791,7 +5951,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -5835,7 +5996,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -5874,7 +6036,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -5914,7 +6077,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -5986,7 +6150,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -6024,7 +6189,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -6062,7 +6228,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -6100,7 +6267,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -6144,7 +6312,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -6183,7 +6352,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -6244,7 +6414,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -6284,7 +6455,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -6327,7 +6499,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -6371,7 +6544,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -6414,7 +6588,8 @@
     "dome": "standing",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -6462,7 +6637,8 @@
     "dome": "standing",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -6501,7 +6677,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -6543,7 +6720,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -6586,7 +6764,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -6629,7 +6808,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -6667,7 +6847,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -6711,7 +6892,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -6754,7 +6936,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -6797,7 +6980,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -6839,7 +7023,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -6877,7 +7062,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -6915,7 +7101,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -6959,7 +7146,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -6998,7 +7186,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -7042,7 +7231,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -7080,7 +7270,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -7123,7 +7314,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -7166,7 +7358,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -7204,7 +7397,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -7242,7 +7436,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -7284,7 +7479,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -7328,7 +7524,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -7367,7 +7564,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -7407,7 +7605,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -7446,7 +7645,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -7486,7 +7686,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -7525,7 +7726,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -7568,7 +7770,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -7606,7 +7809,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -7644,7 +7848,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -7682,7 +7887,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -7726,7 +7932,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -7764,7 +7971,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -7808,7 +8016,8 @@
     "dome": "standing",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -7846,7 +8055,8 @@
     "dome": "standing",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -7888,7 +8098,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -7926,7 +8137,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -7964,7 +8176,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -8006,7 +8219,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -8048,7 +8262,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -8086,7 +8301,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -8130,7 +8346,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -8173,7 +8390,8 @@
     "dome": "standing",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -8211,7 +8429,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -8250,7 +8469,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -8289,7 +8509,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -8328,7 +8549,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -8366,7 +8588,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "absent"
    }
   },
   {
@@ -8407,7 +8630,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -8450,7 +8674,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -8488,7 +8713,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -8526,7 +8752,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -8564,7 +8791,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -8602,7 +8830,8 @@
     "dome": "standing",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -8640,7 +8869,8 @@
     "dome": "standing",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -8679,7 +8909,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -8721,7 +8952,8 @@
     "dome": "standing",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -8760,7 +8992,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -8798,7 +9031,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -8836,7 +9070,8 @@
     "dome": "standing",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -8874,7 +9109,8 @@
     "dome": "standing",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -8912,7 +9148,8 @@
     "dome": "standing",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -8950,7 +9187,8 @@
     "dome": "standing",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -8988,7 +9226,8 @@
     "dome": "standing",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -9032,7 +9271,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -9070,7 +9310,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -9108,7 +9349,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -9147,7 +9389,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -9185,7 +9428,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -9224,7 +9468,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -9264,7 +9509,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -9306,7 +9552,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -9344,7 +9591,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -9382,7 +9630,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -9421,7 +9670,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -9459,7 +9709,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -9497,7 +9748,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -9536,7 +9788,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -9575,7 +9828,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -9614,7 +9868,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -9653,7 +9908,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -9692,7 +9948,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -9731,7 +9988,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -9773,7 +10031,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -9812,7 +10071,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -9851,7 +10111,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -9889,7 +10150,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -9928,7 +10190,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -9966,7 +10229,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -10004,7 +10268,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -10046,7 +10311,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -10089,7 +10355,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -10127,7 +10394,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -10166,7 +10434,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -10205,7 +10474,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -10243,7 +10513,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -10281,7 +10552,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -10319,7 +10591,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -10357,7 +10630,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -10395,7 +10669,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -10433,7 +10708,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -10471,7 +10747,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -10509,7 +10786,8 @@
     "dome": "absent",
     "traveller": "standing",
     "ransom": "absent",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -10551,7 +10829,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -10590,7 +10869,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -10633,7 +10913,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -10672,7 +10953,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -10710,7 +10992,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -10748,7 +11031,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -10786,7 +11070,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -10824,7 +11109,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -10862,7 +11148,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -10905,7 +11192,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -10943,7 +11231,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -10982,7 +11271,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "absent"
    }
   },
   {
@@ -11020,7 +11310,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "absent"
    }
   },
   {
@@ -11058,7 +11349,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "absent"
    }
   },
   {
@@ -11101,7 +11393,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -11140,7 +11433,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -11179,7 +11473,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -11217,7 +11512,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -11260,7 +11556,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -11299,7 +11596,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -11338,7 +11636,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -11376,7 +11675,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -11415,7 +11715,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -11454,7 +11755,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -11493,7 +11795,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "absent"
    }
   },
   {
@@ -11531,7 +11834,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -11569,7 +11873,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "absent"
    }
   },
   {
@@ -11608,7 +11913,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -11646,7 +11952,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -11688,7 +11995,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -11730,7 +12038,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "standing",
-    "mamluk": "absent"
+    "mamluk": "absent",
+    "rain": "absent"
    }
   },
   {
@@ -11777,7 +12086,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -11820,7 +12130,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "absent"
    }
   },
   {
@@ -11858,7 +12169,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "absent"
    }
   },
   {
@@ -11901,7 +12213,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "absent"
    }
   },
   {
@@ -11940,7 +12253,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "absent"
    }
   },
   {
@@ -11978,7 +12292,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "absent"
    }
   },
   {
@@ -12017,7 +12332,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -12060,7 +12376,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "absent"
    }
   },
   {
@@ -12098,7 +12415,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "absent"
    }
   },
   {
@@ -12141,7 +12459,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -12180,7 +12499,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "absent"
    }
   },
   {
@@ -12219,7 +12539,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -12258,7 +12579,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -12297,7 +12619,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "absent"
    }
   },
   {
@@ -12344,7 +12667,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "absent"
    }
   },
   {
@@ -12383,7 +12707,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "absent"
    }
   },
   {
@@ -12422,7 +12747,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "absent"
    }
   },
   {
@@ -12460,7 +12786,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "absent"
    }
   },
   {
@@ -12498,7 +12825,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "absent"
    }
   },
   {
@@ -12541,7 +12869,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "absent"
    }
   },
   {
@@ -12579,7 +12908,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "absent"
    }
   },
   {
@@ -12622,7 +12952,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "absent"
    }
   },
   {
@@ -12661,7 +12992,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "standing"
    }
   },
   {
@@ -12699,7 +13031,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "absent"
    }
   },
   {
@@ -12737,7 +13070,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "absent"
    }
   },
   {
@@ -12775,7 +13109,8 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "absent"
    }
   },
   {
@@ -12817,7 +13152,1131 @@
     "dome": "absent",
     "traveller": "absent",
     "ransom": "absent",
-    "mamluk": "standing"
+    "mamluk": "standing",
+    "rain": "absent"
+   }
+  },
+  {
+   "id": "suleimans-tiles",
+   "building": "land",
+   "name": "The blue tiles",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Blue, white, turquoise and yellow tiles over the old gold, with stars and leaves.",
+   "assumed": [
+    "Every pattern. Where the real band carries holy writing we show a white vine."
+   ],
+   "sources": [
+    {
+     "id": "dome-tiles",
+     "says": "Work of 1545 to 1552; one master signed: Abdallah of Tabriz."
+    },
+    {
+     "id": "pierotti",
+     "says": "Small glazed tiles on a blue ground."
+    }
+   ],
+   "why": "This is the colour that the whole world now knows.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
+   }
+  },
+  {
+   "id": "bare-face",
+   "building": "land",
+   "name": "One bare face",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The side in the south-west without tiles, rough stones showing.",
+   "assumed": [
+    "How much of it was bare."
+   ],
+   "sources": [
+    {
+     "id": "pierotti",
+     "says": "About 1860 he saw the rough wall here."
+    }
+   ],
+   "why": "Beauty needs repair, again and again.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
+   }
+  },
+  {
+   "id": "survey-things",
+   "building": "land",
+   "name": "Brass, chain and paper",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A theodolite, a measuring chain, two rods, a table with the sheet of a map.",
+   "assumed": [
+    "All of the tools and where they stand."
+   ],
+   "sources": [
+    {
+     "id": "survey-1864",
+     "says": "The first exact map of the city."
+    }
+   ],
+   "why": "Every later map of this hill begins with these weeks.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
+   }
+  },
+  {
+   "id": "well-mouth",
+   "building": "land",
+   "name": "The mouth of a cistern",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A worn ring of stone, a rope, a bucket, a lantern.",
+   "assumed": [
+    "Its place and form."
+   ],
+   "sources": [
+    {
+     "id": "wilson",
+     "says": "The cisterns under the hill could hold more than ten million gallons, the largest about two million."
+    }
+   ],
+   "why": "Under the stones of this court there is a second, hidden city of water.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
+   }
+  },
+  {
+   "id": "suleimans-wall",
+   "building": "land",
+   "name": "The wall of Suleiman",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A wall about four kilometres long with towers and pointed battlements.",
+   "assumed": [
+    "Its height at each point and the place of each tower. The short pieces beside the hill are simplified."
+   ],
+   "sources": [
+    {
+     "id": "walls",
+     "says": "1537 to 1541."
+    }
+   ],
+   "why": "It is the wall you still see today.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
+   }
+  },
+  {
+   "id": "lions-gate",
+   "building": "land",
+   "name": "The gate of the lions",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A pointed arch in a tower, with iron doors and a slot for the guards above.",
+   "assumed": [
+    "Its measures, the rosettes; a vine stands where the sultan’s name is."
+   ],
+   "sources": [
+    {
+     "id": "lions",
+     "says": "1538/39, in the eastern wall."
+    }
+   ],
+   "why": "The morning sun falls straight into it.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
+   }
+  },
+  {
+   "id": "four-beasts",
+   "building": "land",
+   "name": "Four animals",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Two on each side of the arch, walking toward each other.",
+   "assumed": [
+    "Their exact shape."
+   ],
+   "sources": [
+    {
+     "id": "lions",
+     "says": "Called lions; they may be panthers from a building of Sultan Baybars."
+    }
+   ],
+   "why": "Every child of the city knows them.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
+   }
+  },
+  {
+   "id": "tribes-gate",
+   "building": "land",
+   "name": "The Gate of the Tribes",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A plain pointed arch in the north wall of the court.",
+   "assumed": [
+    "All of its form."
+   ],
+   "sources": [
+    {
+     "id": "pierotti",
+     "says": "The gates of the sanctuary in his plan."
+    }
+   ],
+   "why": "It leads to the gate of the lions.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
+   }
+  },
+  {
+   "id": "rain-jars",
+   "building": "land",
+   "name": "Jars, a rug, slippers",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Three water jars, a prayer rug, a row of slippers.",
+   "assumed": [
+    "All of them."
+   ],
+   "sources": [
+    {
+     "id": "finn-2",
+     "says": "The pasha and the great men of the city walked barefoot round the Dome and prayed for rain."
+    }
+   ],
+   "why": "Before a great thing, people take off their shoes.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
+   }
+  },
+  {
+   "id": "wall-lane",
+   "building": "land",
+   "name": "The lane at the Wall",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A strip of paving about thirty metres long and three and a half wide, between the great stones and a low wall.",
+   "assumed": [
+    "Every stone, and how high the old street lies below."
+   ],
+   "sources": [
+    {
+     "id": "moroccan-quarter",
+     "says": "The open place was about 28 metres long and 3.6 wide."
+    },
+    {
+     "id": "schwarz",
+     "says": "Often so full that not all could pray at the same time."
+    }
+   ],
+   "why": "For centuries this was the nearest place where Jews could pray.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
+   }
+  },
+  {
+   "id": "caper-bush",
+   "building": "land",
+   "name": "Caper bushes",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Green bushes that hang from the joints of the Wall.",
+   "assumed": [
+    "Where each one grows."
+   ],
+   "sources": [
+    {
+     "id": "moroccan-quarter",
+     "says": "Pictures of these years show them."
+    }
+   ],
+   "why": "They flower on summer evenings, and are gone by noon.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
+   }
+  },
+  {
+   "id": "lane-things",
+   "building": "land",
+   "name": "Books and small lamps",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A shelf of books, two stools, oil lamps, a water jar.",
+   "assumed": [
+    "All of them. The lines in the book are not words."
+   ],
+   "sources": [
+    {
+     "id": "moroccan-quarter",
+     "says": "Benches and screens were often forbidden."
+    }
+   ],
+   "why": "People brought what they needed, and carried it home again.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
+   }
+  },
+  {
+   "id": "hurrems-kitchen",
+   "building": "land",
+   "name": "The kitchen of Hurrem Sultan",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A room black with smoke under a dome, behind a front of coloured stone.",
+   "assumed": [
+    "Its measures, and most of the front."
+   ],
+   "sources": [
+    {
+     "id": "pierotti",
+     "says": "A domed kitchen, black with soot; a front of coloured stones."
+    },
+    {
+     "id": "soup",
+     "says": "Founded in 1552 by the wife of Suleiman."
+    }
+   ],
+   "why": "It is still a kitchen today.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
+   }
+  },
+  {
+   "id": "five-cauldrons",
+   "building": "land",
+   "name": "Five cauldrons",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A long hearth with places for five cauldrons. One is in use.",
+   "assumed": [
+    "The hearth, the bread table, the sacks."
+   ],
+   "sources": [
+    {
+     "id": "pierotti",
+     "says": "Five cauldrons, each five feet wide; one in use. Wheat boiled with oil, and two to four loaves for each."
+    }
+   ],
+   "why": "Nobody was asked what he believed.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
+   }
+  },
+  {
+   "id": "kitchen-lane",
+   "building": "land",
+   "name": "A lane uphill",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Plain houses on both sides of a paved lane.",
+   "assumed": [
+    "All of it."
+   ],
+   "sources": [
+    {
+     "id": "pierotti",
+     "says": "The kitchen stands on the slope above the market street."
+    }
+   ],
+   "why": "You can smell the soup before you see the door.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
+   }
+  },
+  {
+   "id": "worn-dome",
+   "building": "land",
+   "name": "A dome in rags",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The round dome over the tomb, with its lead torn and its beams showing.",
+   "assumed": [
+    "Which parts were open."
+   ],
+   "sources": [
+    {
+     "id": "church-1808",
+     "says": "Built after the fire of 1808, soon in ruins, replaced in 1868."
+    }
+   ],
+   "why": "The churches could not agree who should mend it, so the rain came in.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
+   }
+  },
+  {
+   "id": "the-ladder",
+   "building": "land",
+   "name": "The ladder",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A short ladder of cedar on the ledge under the right-hand window.",
+   "assumed": [
+    "Its exact size; the jars beside it."
+   ],
+   "sources": [
+    {
+     "id": "ladder",
+     "says": "On an engraving of 1728."
+    }
+   ],
+   "why": "It is still there. To move it, everyone would have to agree.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
+   }
+  },
+  {
+   "id": "hurva",
+   "building": "land",
+   "name": "The Hurva synagogue",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A tall square hall with four great arches, and a dome.",
+   "assumed": [
+    "The windows, the colours inside, and the side of the door. The galleries for the women, on three sides, are missing here."
+   ],
+   "sources": [
+    {
+     "id": "hurva",
+     "says": "The dome rose to about 24 metres; the hall was about 15 by 14 metres. Assad Effendi, the sultan’s architect, drew it."
+    }
+   ],
+   "why": "Its dome was one of the first things a traveller saw.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
+   }
+  },
+  {
+   "id": "hurva-ark",
+   "building": "land",
+   "name": "The cupboard for the scrolls",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A tall front of carved and gilt wood with columns, two tablets and a crown, behind a red curtain.",
+   "assumed": [
+    "Its pattern. The tablets are left empty."
+   ],
+   "sources": [
+    {
+     "id": "hurva",
+     "says": "It came from the Nikolayevsky synagogue in Kherson, where Jewish soldiers of the tsar had prayed."
+    }
+   ],
+   "why": "It faces east, toward this hill.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
+   }
+  },
+  {
+   "id": "hurva-bimah",
+   "building": "land",
+   "name": "The reader’s platform",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Eight-sided, with a rail of turned wood.",
+   "assumed": [
+    "Its form."
+   ],
+   "sources": [
+    {
+     "id": "hurva",
+     "says": "It stood in the middle of the hall."
+    }
+   ],
+   "why": "From here the Torah is read.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
+   }
+  },
+  {
+   "id": "hurva-benches",
+   "building": "land",
+   "name": "Benches",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Plain benches of cedar.",
+   "assumed": [
+    "All of them."
+   ],
+   "sources": [
+    {
+     "id": "hurva",
+     "says": "A house for many people."
+    }
+   ],
+   "why": "Worn places on a bench are a kind of history too.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
+   }
+  },
+  {
+   "id": "hurva-lamps",
+   "building": "land",
+   "name": "Hoops of light",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Brass hoops with small oil lamps.",
+   "assumed": [
+    "Their form."
+   ],
+   "sources": [
+    {
+     "id": "hurva",
+     "says": "Lamps were given by people from many lands."
+    }
+   ],
+   "why": "Each lamp was somebody’s gift.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
+   }
+  },
+  {
+   "id": "hurva-yard",
+   "building": "land",
+   "name": "The yard",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Paving, and a heap of stones left from the building.",
+   "assumed": [
+    "All of it."
+   ],
+   "sources": [
+    {
+     "id": "hurva",
+     "says": "For more than a hundred years this had been a field of ruins."
+    }
+   ],
+   "why": "Hurva means ruin. The name stayed.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
+   }
+  },
+  {
+   "id": "mcdonalds-camera",
+   "building": "land",
+   "name": "The camera",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A wooden camera with a dark cloth, a tent, a box of glass plates.",
+   "assumed": [
+    "Its form and place."
+   ],
+   "sources": [
+    {
+     "id": "survey-1864",
+     "says": "Sergeant James McDonald took the photographs."
+    }
+   ],
+   "why": "His pictures can still be seen today.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
+   }
+  },
+  {
+   "id": "ottoman-houses",
+   "building": "land",
+   "name": "Houses",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Plain houses of stone with low domes.",
+   "assumed": [
+    "Every one of them."
+   ],
+   "sources": [
+    {
+     "id": "people-1865",
+     "says": "About fifteen to twenty thousand people."
+    }
+   ],
+   "why": "Behind each window, a morning like any other.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
+   }
+  },
+  {
+   "id": "school-ruin",
+   "building": "land",
+   "name": "What was left of the sultan’s school",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "The lower halls in red and cream stone, broken off at the top.",
+   "assumed": [
+    "How much still stood."
+   ],
+   "sources": [
+    {
+     "id": "ashrafiyya",
+     "says": "An earthquake destroyed most of the upper floor."
+    }
+   ],
+   "why": "The lower part is there today.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
+   }
+  },
+  {
+   "id": "rain-people",
+   "building": "land",
+   "name": "People of these days",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "People in the court, in the lanes, before the church, at the Wall.",
+   "assumed": [
+    "Every one of them."
+   ],
+   "sources": [
+    {
+     "id": "people-1865",
+     "says": "Muslims, Jews and Christians of many lands."
+    }
+   ],
+   "why": "None of them knew that their time would one day be called history.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
+   }
+  },
+  {
+   "id": "rain-neighbours",
+   "building": "land",
+   "name": "People close by",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A surveyor, a water carrier, a girl with a branch of hawthorn, a woman and a man at the Wall, a cook, a child with a bowl, a doorkeeper, a reader, and a photographer.",
+   "assumed": [
+    "Every face, body, dress and pose."
+   ],
+   "sources": [
+    {
+     "id": "survey-1864",
+     "says": "A captain and a few soldiers of the Royal Engineers."
+    },
+    {
+     "id": "rogers",
+     "says": "A peasant girl before the gate."
+    }
+   ],
+   "why": "All of them are ours.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "absent",
+    "traveller": "absent",
+    "ransom": "absent",
+    "mamluk": "absent",
+    "rain": "standing"
    }
   }
  ],
@@ -13139,6 +14598,22 @@
     "synagogue-1474",
     "loss-1244"
    ]
+  },
+  {
+   "name": "Sultan Suleiman, Hurrem Sultan and Captain Wilson",
+   "why": "We only speak of them.",
+   "sources": [
+    "walls",
+    "soup",
+    "wilson"
+   ]
+  },
+  {
+   "name": "The fights in the church",
+   "why": "We tell of them in one line. We do not show them.",
+   "sources": [
+    "finn-2"
+   ]
   }
  ],
  "marks": [],
@@ -13392,7 +14867,35 @@
   "old-guides-things",
   "mamluk-houses",
   "mamluk-people",
-  "mamluk-neighbours"
+  "mamluk-neighbours",
+  "suleimans-tiles",
+  "bare-face",
+  "survey-things",
+  "well-mouth",
+  "suleimans-wall",
+  "lions-gate",
+  "four-beasts",
+  "tribes-gate",
+  "rain-jars",
+  "wall-lane",
+  "caper-bush",
+  "lane-things",
+  "hurrems-kitchen",
+  "five-cauldrons",
+  "kitchen-lane",
+  "worn-dome",
+  "the-ladder",
+  "hurva",
+  "hurva-ark",
+  "hurva-bimah",
+  "hurva-benches",
+  "hurva-lamps",
+  "hurva-yard",
+  "mcdonalds-camera",
+  "ottoman-houses",
+  "school-ruin",
+  "rain-people",
+  "rain-neighbours"
  ],
  "finds": [],
  "music": [],
@@ -13620,7 +15123,8 @@
   "dome": [],
   "traveller": [],
   "ransom": [],
-  "mamluk": []
+  "mamluk": [],
+  "rain": []
  },
  "path": {
   "hill": [
@@ -23012,6 +24516,1120 @@
      }
     ]
    }
+  ],
+  "rain": [
+   {
+    "title": "A chain on the hill",
+    "at": [
+     30,
+     -40
+    ],
+    "look": [
+     2,
+     -6,
+     13
+    ],
+    "via": [],
+    "elements": [
+     "suleimans-tiles",
+     "bare-face",
+     "lead-dome",
+     "survey-things",
+     "well-mouth",
+     "rain-people",
+     "rain-neighbours"
+    ],
+    "text": "Jerusalem, on a morning in May, eighteen sixty-five. You stand on the hill that Jews call the Temple Mount, and Muslims the Noble Sanctuary. The sultans of Istanbul have ruled here for three hundred and fifty years. Look at the Dome. Suleiman, one of the first of them, had it dressed in tiles, blue as deep water. And these men? British soldiers, with a brass telescope and a chain. They are drawing the first exact map of the city. But it began with thirst. The water here makes people ill, and a rich woman in London, Angela Burdett-Coutts, gave five hundred pounds to help. So they measure, and they climb down into every well. Let us follow the water.",
+    "know": "The leader, Captain Charles Wilson, was twenty-eight. The survey ran from October 1864 to June 1865. Exact patterns of the tiles here are ours.",
+    "shows": [
+     {
+      "on": "Suleiman, one of the first",
+      "look": [
+       12,
+       -20.5,
+       5.5
+      ],
+      "lens": 1.5
+     },
+     {
+      "on": "And these men",
+      "look": [
+       28.3,
+       -43.4,
+       -0.5
+      ],
+      "lens": 1.15
+     },
+     {
+      "on": "So they measure",
+      "look": [
+       36.9,
+       -45.6,
+       -1.0
+      ],
+      "lens": 1.2
+     }
+    ]
+   },
+   {
+    "title": "The gate of the lions",
+    "at": [
+     203.5,
+     288
+    ],
+    "look": [
+     190,
+     286,
+     -4.2
+    ],
+    "via": [
+     [
+      44,
+      -30
+     ],
+     [
+      54,
+      -8
+     ],
+     [
+      60,
+      6
+     ],
+     [
+      72,
+      6
+     ],
+     [
+      84,
+      20
+     ],
+     [
+      110,
+      90
+     ],
+     [
+      140,
+      170
+     ],
+     [
+      157,
+      214
+     ],
+     [
+      157,
+      226
+     ],
+     [
+      157,
+      234
+     ],
+     [
+      157,
+      242
+     ],
+     [
+      158,
+      262
+     ],
+     [
+      166,
+      280
+     ],
+     [
+      176,
+      286
+     ],
+     [
+      196,
+      286
+     ]
+    ],
+    "elements": [
+     "lions-gate",
+     "four-beasts",
+     "suleimans-wall",
+     "tribes-gate",
+     "rain-neighbours"
+    ],
+    "text": "For three hundred years this city had no wall. Then Suleiman gave it this one, four kilometres long, in about four years. People tell that lions would have eaten him in a dream, if he did not protect the city. So look beside the arch: two on each side. Scholars say they may be panthers, and older than he was. Every evening at sunset the gates are shut, and who comes late sleeps outside. But a gate is also where people meet. An Englishwoman, Mary Rogers, once waited before another gate of this wall. A girl from a village stood there with a branch of white hawthorn. She looked at the rose on the lady’s dress. They had no words in common. So they simply changed flowers.",
+    "know": "The wall was built from 1537 to 1541. When a sultan died, the rabbis were handed the keys of the city, prayed over them, and gave them back with oil and spices, last in 1861.",
+    "shows": [
+     {
+      "on": "So look beside the arch",
+      "look": [
+       190,
+       290.4,
+       -4.6
+      ],
+      "lens": 1.6
+     },
+     {
+      "on": "Every evening at sunset",
+      "look": [
+       186.5,
+       286,
+       -7.2
+      ],
+      "lens": 1.3
+     },
+     {
+      "on": "A girl from a village",
+      "look": [
+       200.6,
+       285.2,
+       -8.6
+      ],
+      "lens": 1.2
+     }
+    ]
+   },
+   {
+    "title": "Our place",
+    "at": [
+     11,
+     -19.5
+    ],
+    "look": [
+     0,
+     -1,
+     0.9
+    ],
+    "via": [
+     [
+      196,
+      286
+     ],
+     [
+      176,
+      286
+     ],
+     [
+      166,
+      280
+     ],
+     [
+      158,
+      262
+     ],
+     [
+      157,
+      242
+     ],
+     [
+      157,
+      234
+     ],
+     [
+      157,
+      226
+     ],
+     [
+      157,
+      214
+     ],
+     [
+      140,
+      170
+     ],
+     [
+      110,
+      90
+     ],
+     [
+      84,
+      20
+     ],
+     [
+      72,
+      6
+     ],
+     [
+      54,
+      -14
+     ],
+     [
+      46,
+      -30
+     ],
+     [
+      24,
+      -38
+     ],
+     [
+      6,
+      -36
+     ],
+     [
+      0,
+      -32
+     ],
+     [
+      0,
+      -26
+     ],
+     [
+      0,
+      -21.9
+     ],
+     [
+      5,
+      -21.6
+     ]
+    ],
+    "elements": [
+     "rain-jars",
+     "iron-screen",
+     "lead-dome"
+    ],
+    "text": "Our place. In the autumn of eighteen fifty-five, no rain fell. The cisterns were empty, and the poor were hungry. So the whole city prayed. The pasha and the great men of the Muslims walked barefoot round this Dome. The Jews fasted, and the Christians prayed in their churches. Then the pasha sent word to the rabbis: come and pray here, at the rock. They thanked him, and said no, because this ground is too holy for them to tread. They asked for the tomb of King David instead, and he opened it to them. It was to be that afternoon. But before the hour had come, it began to rain. And in the north, over all their roofs, stood a rainbow.",
+    "know": "James Finn, the British consul, was there, and wrote it down. The day was 17 December 1855.",
+    "shows": [
+     {
+      "on": "The cisterns were empty",
+      "look": [
+       9.5,
+       -17.2,
+       -1.3
+      ],
+      "lens": 1.3
+     },
+     {
+      "on": "Then the pasha sent word",
+      "look": [
+       0,
+       -2,
+       0.8
+      ]
+     },
+     {
+      "on": "But before the hour",
+      "look": [
+       0,
+       -2,
+       7
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The lane at the Wall",
+    "at": [
+     -111.5,
+     -119.6
+    ],
+    "look": [
+     -109.4,
+     -131,
+     -15.9
+    ],
+    "via": [
+     [
+      5,
+      -21.6
+     ],
+     [
+      0,
+      -21.9
+     ],
+     [
+      0,
+      -26
+     ],
+     [
+      0,
+      -32
+     ],
+     [
+      -18,
+      -34
+     ],
+     [
+      -38,
+      -20
+     ],
+     [
+      -43,
+      -9
+     ],
+     [
+      -55,
+      -8
+     ],
+     [
+      -69,
+      -9
+     ],
+     [
+      -76,
+      -26
+     ],
+     [
+      -81,
+      -48
+     ],
+     [
+      -83,
+      -68
+     ],
+     [
+      -92,
+      -72.5
+     ],
+     [
+      -112,
+      -72.5
+     ],
+     [
+      -140,
+      -73.5
+     ],
+     [
+      -184,
+      -74.5
+     ],
+     [
+      -203,
+      -74.5
+     ],
+     [
+      -210.5,
+      -74.5
+     ],
+     [
+      -213,
+      -84
+     ],
+     [
+      -210,
+      -92
+     ],
+     [
+      -198,
+      -92
+     ],
+     [
+      -160,
+      -92
+     ],
+     [
+      -128,
+      -92
+     ],
+     [
+      -117,
+      -93
+     ],
+     [
+      -111.2,
+      -100
+     ],
+     [
+      -111.0,
+      -112
+     ]
+    ],
+    "elements": [
+     "wall-lane",
+     "caper-bush",
+     "lane-things",
+     "rain-people",
+     "rain-neighbours"
+    ],
+    "text": "Down here is the other side of the hill. These great stones held up the court of the Temple. This lane is all there is: thirty steps long, and four steps wide. For the right to weep here, the Jews pay three hundred pounds every year to the house next door. When they asked to mend the paving, in eighteen forty, they were refused. And still, this is not the only story. In seventeen ninety-nine, Napoleon was coming, and it was said that the Jews would help him. A Muslim friend came at night to warn the rabbis. They called everyone to this wall, and prayed for the city. Then they took shovels, and built the rampart together with the Muslims, and the old rabbi dug with them.",
+    "know": "The rabbis were Algazi and Mejuchas; Joseph Schwarz tells it in 1850. Napoleon turned toward Acre, and never came here. The neighbours were a quarter of families from North Africa, here since 1193.",
+    "shows": [
+     {
+      "on": "These great stones",
+      "look": [
+       -108.9,
+       -125.5,
+       -17.0
+      ],
+      "lens": 1.2
+     },
+     {
+      "on": "This lane is all there is",
+      "look": [
+       -110.6,
+       -145,
+       -17.4
+      ]
+     },
+     {
+      "on": "They called everyone",
+      "look": [
+       -108.9,
+       -130.5,
+       -17.9
+      ],
+      "lens": 1.3
+     }
+    ]
+   },
+   {
+    "title": "Soup for everyone",
+    "at": [
+     -228.6,
+     110.3
+    ],
+    "look": [
+     -223,
+     110,
+     -7.5
+    ],
+    "via": [
+     [
+      -111.0,
+      -112
+     ],
+     [
+      -111.2,
+      -100
+     ],
+     [
+      -117,
+      -93
+     ],
+     [
+      -128,
+      -92
+     ],
+     [
+      -160,
+      -92
+     ],
+     [
+      -198,
+      -92
+     ],
+     [
+      -210,
+      -92
+     ],
+     [
+      -213,
+      -84
+     ],
+     [
+      -210.5,
+      -74.5
+     ],
+     [
+      -213,
+      -84
+     ],
+     [
+      -211,
+      -74.5
+     ],
+     [
+      -221,
+      -62
+     ],
+     [
+      -229,
+      -36
+     ],
+     [
+      -237,
+      -12
+     ],
+     [
+      -244,
+      10
+     ],
+     [
+      -255,
+      40
+     ],
+     [
+      -263,
+      62
+     ],
+     [
+      -272,
+      88
+     ],
+     [
+      -278,
+      105
+     ],
+     [
+      -274,
+      110
+     ],
+     [
+      -262,
+      110
+     ],
+     [
+      -246,
+      110
+     ],
+     [
+      -236,
+      110
+     ],
+     [
+      -231.5,
+      110
+     ]
+    ],
+    "elements": [
+     "hurrems-kitchen",
+     "five-cauldrons",
+     "kitchen-lane",
+     "rain-neighbours"
+    ],
+    "text": "Come in, and mind your sleeves, the walls are black with soot. A girl was once taken from her village by slave hunters. She came to the palace in Istanbul, and became Hurrem, the wife of Suleiman. She had seen the bottom of the world, and then its top. And in fifteen fifty-two she gave Jerusalem a kitchen. Soup of wheat, and bread, for five hundred people, twice a day. Much has been lost since then, and of five cauldrons only one is still on the fire. But an engineer who came here a few years ago asked who may eat. Everyone who asks, he wrote, without regard to their religion. Wars, earthquakes and empires have gone by outside this door. This kitchen is still cooking, today.",
+    "know": "The engineer was Ermete Pierotti. That Hurrem was carried off from what is now Ukraine is the usual account; little is certain about her youth.",
+    "shows": [
+     {
+      "on": "Soup of wheat",
+      "look": [
+       -223,
+       110,
+       -7.7
+      ],
+      "lens": 1.3
+     },
+     {
+      "on": "Much has been lost",
+      "look": [
+       -223,
+       112.6,
+       -7.7
+      ],
+      "lens": 1.1
+     },
+     {
+      "on": "Everyone who asks",
+      "look": [
+       -230.4,
+       114.6,
+       -7.6
+      ],
+      "lens": 1.2
+     }
+    ]
+   },
+   {
+    "title": "The ladder",
+    "at": [
+     -510.4,
+     102.6
+    ],
+    "look": [
+     -509.3,
+     111,
+     21.5
+    ],
+    "via": [
+     [
+      -231.5,
+      110
+     ],
+     [
+      -236,
+      110
+     ],
+     [
+      -246,
+      110
+     ],
+     [
+      -262,
+      110
+     ],
+     [
+      -274,
+      110
+     ],
+     [
+      -278,
+      105
+     ],
+     [
+      -272,
+      88
+     ],
+     [
+      -263,
+      62
+     ],
+     [
+      -255,
+      40
+     ],
+     [
+      -244,
+      10
+     ],
+     [
+      -237,
+      -12
+     ],
+     [
+      -229,
+      -36
+     ],
+     [
+      -221,
+      -62
+     ],
+     [
+      -222,
+      -74.5
+     ],
+     [
+      -250,
+      -74.5
+     ],
+     [
+      -300,
+      -74.5
+     ],
+     [
+      -350,
+      -74.5
+     ],
+     [
+      -398,
+      -74.5
+     ],
+     [
+      -404,
+      -60
+     ],
+     [
+      -404,
+      0
+     ],
+     [
+      -404,
+      66
+     ],
+     [
+      -406.5,
+      76
+     ],
+     [
+      -411,
+      82
+     ],
+     [
+      -420,
+      82.4
+     ],
+     [
+      -446,
+      82.4
+     ],
+     [
+      -463,
+      82.5
+     ],
+     [
+      -486,
+      82.5
+     ],
+     [
+      -497,
+      87
+     ],
+     [
+      -506,
+      96
+     ]
+    ],
+    "elements": [
+     "the-ladder",
+     "church-of-1149",
+     "worn-dome",
+     "bell-tower",
+     "church-doors",
+     "doorkeepers-bench",
+     "walled-door",
+     "rain-neighbours"
+    ],
+    "text": "Look up, under the window on the right. There is a small ladder. It is on a picture from seventeen twenty-eight, and it stands there today. Six churches share this house, and nothing may be moved unless they all agree. In eighteen hundred and eight a fire brought down the dome. A new one was built, and soon its lead hung in rags, and rain fell on the tomb of Jesus, while they argued over who might mend it. At Easter some even fought with sticks. And still they all came back, next door to one another, each day. Two Muslim families hold the key, and open the door for all. Three years from now, a tsar, an emperor and a sultan will pay for a new dome, together.",
+    "know": "The rule is called the status quo, from orders of the sultans in 1757 and 1852. Which church owns the ladder is argued; most say the Armenians.",
+    "shows": [
+     {
+      "on": "There is a small ladder",
+      "look": [
+       -509.3,
+       110.6,
+       23.6
+      ],
+      "lens": 2.0
+     },
+     {
+      "on": "A new one was built",
+      "look": [
+       -532,
+       129,
+       34
+      ],
+      "lens": 1.1
+     },
+     {
+      "on": "Two Muslim families",
+      "look": [
+       -507.8,
+       110.0,
+       14.6
+      ],
+      "lens": 1.25
+     }
+    ]
+   },
+   {
+    "title": "The house called Ruin",
+    "at": [
+     -428.6,
+     -194.9
+    ],
+    "look": [
+     -421.6,
+     -198,
+     15.0
+    ],
+    "via": [
+     [
+      -506,
+      96
+     ],
+     [
+      -497,
+      87
+     ],
+     [
+      -486,
+      82.5
+     ],
+     [
+      -463,
+      82.5
+     ],
+     [
+      -446,
+      82.4
+     ],
+     [
+      -420,
+      82.4
+     ],
+     [
+      -411,
+      82
+     ],
+     [
+      -406.5,
+      76
+     ],
+     [
+      -404,
+      66
+     ],
+     [
+      -404,
+      0
+     ],
+     [
+      -404,
+      -60
+     ],
+     [
+      -404,
+      -78
+     ],
+     [
+      -404,
+      -110
+     ],
+     [
+      -404,
+      -150
+     ],
+     [
+      -404,
+      -178
+     ],
+     [
+      -407,
+      -180.4
+     ],
+     [
+      -420,
+      -180.4
+     ],
+     [
+      -434,
+      -181.5
+     ],
+     [
+      -442,
+      -185
+     ],
+     [
+      -443,
+      -197
+     ],
+     [
+      -438,
+      -198
+     ],
+     [
+      -435.6,
+      -196.4
+     ],
+     [
+      -433,
+      -194.9
+     ]
+    ],
+    "elements": [
+     "hurva",
+     "hurva-ark",
+     "hurva-bimah",
+     "hurva-benches",
+     "hurva-lamps",
+     "hurva-yard",
+     "rain-neighbours"
+    ],
+    "text": "In the year seventeen hundred, hundreds of Jews came from Poland with their teacher, and began to build. He died within days. They borrowed, and could not pay. After twenty years the lenders lost patience, and burned the place. For more than a century it was a field of stones, and people called it Hurva, the ruin. Now look up. The sultan’s own architect drew this hall. A Jew from Baghdad and his children paid more than half of it. The king of Prussia gave leave to collect, and people who had only a coin gave the coin. It was finished last year. But everyone kept the old name. A house called Ruin, full of light, full of boys learning to read.",
+    "know": "The teacher was Judah the Pious, the giver from Baghdad Ezekiel Reuben. Begun again in 1856, opened in 1864. Inside, the colours are ours.",
+    "shows": [
+     {
+      "on": "For more than a century",
+      "look": [
+       -421.6,
+       -198,
+       14.4
+      ],
+      "lens": 1.1
+     },
+     {
+      "on": "Now look up",
+      "look": [
+       -429,
+       -199.5,
+       33
+      ]
+     },
+     {
+      "on": "A house called Ruin",
+      "look": [
+       -421.9,
+       -198,
+       13.8
+      ],
+      "lens": 1.4
+     }
+    ]
+   },
+   {
+    "title": "Hold still",
+    "at": [
+     761,
+     26.4
+    ],
+    "look": [
+     740,
+     18,
+     26
+    ],
+    "via": [
+     [
+      -433,
+      -194.9
+     ],
+     [
+      -435.6,
+      -196.4
+     ],
+     [
+      -438,
+      -198
+     ],
+     [
+      -443,
+      -197
+     ],
+     [
+      -442,
+      -185
+     ],
+     [
+      -434,
+      -181.5
+     ],
+     [
+      -420,
+      -180.4
+     ],
+     [
+      -407,
+      -180.4
+     ],
+     [
+      -404,
+      -184
+     ],
+     [
+      -404,
+      -212
+     ],
+     [
+      -404,
+      -260
+     ],
+     [
+      -404,
+      -300
+     ],
+     [
+      -360,
+      -312
+     ],
+     [
+      -300,
+      -302
+     ],
+     [
+      -240,
+      -300
+     ],
+     [
+      -200,
+      -305
+     ],
+     [
+      -180,
+      -322
+     ],
+     [
+      -174,
+      -335
+     ],
+     [
+      -168,
+      -347
+     ],
+     [
+      -130,
+      -343
+     ],
+     [
+      -96,
+      -335
+     ],
+     [
+      -50,
+      -312
+     ],
+     [
+      -10,
+      -300
+     ],
+     [
+      30,
+      -300
+     ],
+     [
+      72,
+      -304
+     ],
+     [
+      120,
+      -310
+     ],
+     [
+      180,
+      -323
+     ],
+     [
+      250,
+      -334
+     ],
+     [
+      318,
+      -330
+     ],
+     [
+      372,
+      -262
+     ],
+     [
+      440,
+      -160
+     ],
+     [
+      520,
+      -60
+     ],
+     [
+      575,
+      -20
+     ],
+     [
+      640,
+      -4
+     ],
+     [
+      705,
+      16
+     ],
+     [
+      750,
+      31
+     ],
+     [
+      759,
+      30
+     ]
+    ],
+    "elements": [
+     "mcdonalds-camera",
+     "suleimans-wall",
+     "suleimans-tiles",
+     "hurva",
+     "ottoman-houses",
+     "rain-neighbours"
+    ],
+    "text": "Sergeant James McDonald lets the light fall on a plate of glass. Whoever moves now will not be in the picture. Only walls and stones hold still long enough. That is how history often looks: full of buildings, and empty of people. But they are all there, more than fifteen thousand, buying bread, rocking cradles, calling the dog. The survey has found no new spring. But it found out that this hill is hollow. Rooms of water, cut in many ages, lie under every one of these prayers, and they are joined together. Here our walk ends, because people who remember what came next are still among us. What followed, we will only write down, year by year. Hold still for one moment. And look.",
+    "know": "The cisterns could hold more than ten million gallons, and the largest about two. Whether all of them were joined is not known; several are. Estimates of the people then living here run from 15,000 to about 20,000.",
+    "shows": [
+     {
+      "on": "Sergeant James McDonald",
+      "look": [
+       757.6,
+       25.2,
+       27.7
+      ],
+      "lens": 1.2
+     },
+     {
+      "on": "But they are all there",
+      "look": [
+       0,
+       0,
+       4
+      ],
+      "lens": 1.5
+     },
+     {
+      "on": "The survey has found",
+      "look": [
+       0,
+       0,
+       4
+      ],
+      "lens": 2.0
+     }
+    ]
+   }
   ]
  },
  "sources": [
@@ -24858,6 +27476,142 @@
    "cite": "Al-Ashrafiyya Madrasa",
    "url": "https://en.wikipedia.org/wiki/Al-Ashrafiyya",
    "note": "An earthquake destroyed most of the upper floor. The lower part and the gate still stand."
+  },
+  {
+   "id": "wilson",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "C. Wilson and C. Warren, The Recovery of Jerusalem, 1871",
+   "url": "https://archive.org/details/recoveryofjerusa00wilsuoft",
+   "note": "The captain who led the survey of 1864 and 1865 tells of it himself: water, cisterns, magnesium light."
+  },
+  {
+   "id": "survey-1864",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Ordnance Survey of Jerusalem",
+   "url": "https://en.wikipedia.org/wiki/Ordnance_Survey_of_Jerusalem",
+   "note": "October 1864 to June 1865, paid with 500 pounds by Angela Burdett-Coutts so that the city might have better water. Photographs by Sergeant James McDonald."
+  },
+  {
+   "id": "finn-1",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "James Finn, Stirring Times, volume 1, 1878, pages 117 to 118",
+   "url": "https://archive.org/details/stirringtimesor01finngoog",
+   "note": "The British consul, 1846 to 1863. The keys of the city and the oil; the yearly payment at the Wall. He had his own aims here, and we keep to what he saw."
+  },
+  {
+   "id": "finn-2",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "James Finn, Stirring Times, volume 2, 1878, pages 236 to 257, 404 to 406 and 460",
+   "url": "https://archive.org/details/stirringtimes02finn",
+   "note": "The drought and the prayers of 1855, the first public visit to the sanctuary, the quarrels at Easter."
+  },
+  {
+   "id": "rogers",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Mary Eliza Rogers, Domestic Life in Palestine, 1862, chapter 12",
+   "url": "https://archive.org/details/domesticlifeinpa00rogerich",
+   "note": "An Englishwoman who lived here from 1855. A hawthorn branch for a rose, before the Damascus Gate."
+  },
+  {
+   "id": "schwarz",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Joseph Schwarz, A Descriptive Geography of Palestine, 1850, pages 373 to 374",
+   "url": "https://archive.org/details/adescriptivegeo00schwgoog",
+   "note": "A rabbi of this city. The rabbis and the rampart in 1799."
+  },
+  {
+   "id": "pierotti",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Ermete Pierotti, Jerusalem Explored, 1864",
+   "url": "https://www.gutenberg.org/ebooks/41569",
+   "note": "An Italian engineer who worked for the pasha. The bare face of the Dome, the soup kitchen and who was fed there."
+  },
+  {
+   "id": "walls",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Walls of Jerusalem",
+   "url": "https://en.wikipedia.org/wiki/Walls_of_Jerusalem",
+   "note": "Built 1537 to 1541 under Suleiman: about four kilometres, twelve metres high, 34 towers."
+  },
+  {
+   "id": "lions",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Lions’ Gate",
+   "url": "https://en.wikipedia.org/wiki/Lions%27_Gate",
+   "note": "1538/39. Four animals beside the arch, perhaps older and from the time of Baybars; the dream of the sultan is a legend."
+  },
+  {
+   "id": "dome-tiles",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Dome of the Rock",
+   "url": "https://en.wikipedia.org/wiki/Dome_of_the_Rock",
+   "note": "Tiles in the time of Suleiman; inscriptions of 1545/46 and 1552; Abdallah of Tabriz is named."
+  },
+  {
+   "id": "moroccan-quarter",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Mughrabi Quarter",
+   "url": "https://en.wikipedia.org/wiki/Mughrabi_Quarter",
+   "note": "The houses beside the Wall, from 1193. The request to pave the lane, 1840."
+  },
+  {
+   "id": "soup",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Haseki Sultan Imaret",
+   "url": "https://en.wikipedia.org/wiki/Haseki_Sultan_Imaret",
+   "note": "Founded by Hurrem Sultan in 1552; soup and bread for 500 people, twice a day."
+  },
+  {
+   "id": "soup-now",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Five centuries of Jerusalem soup, AramcoWorld, 2021",
+   "url": "https://www.aramcoworld.com/articles/2021/five-centuries-of-jerusalem-soup",
+   "note": "The kitchen still cooks today."
+  },
+  {
+   "id": "ladder",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Immovable Ladder",
+   "url": "https://en.wikipedia.org/wiki/Immovable_Ladder",
+   "note": "On an engraving of 1728, and on the ledge until today."
+  },
+  {
+   "id": "church-1808",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Church of the Holy Sepulchre",
+   "url": "https://en.wikipedia.org/wiki/Church_of_the_Holy_Sepulchre",
+   "note": "The fire of 1808, the rebuilding, the worn dome, and the orders of 1757 and 1852."
+  },
+  {
+   "id": "hurva",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Hurva Synagogue",
+   "url": "https://en.wikipedia.org/wiki/Hurva_Synagogue",
+   "note": "Begun about 1700, burned about 1721, rebuilt 1856 to 1864; the givers and the sultan’s architect."
+  },
+  {
+   "id": "people-1865",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Demographic history of Jerusalem",
+   "url": "https://en.wikipedia.org/wiki/Demographic_history_of_Jerusalem",
+   "note": "Estimates of these years lie between 15,000 and about 20,000. They do not agree, also not on who was how many."
   }
  ],
  "crews": [
@@ -27628,6 +30382,262 @@
      24.5,
      29.31,
      -0.15,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "rain",
+   "element": "rain-neighbours",
+   "phases": [
+    "rain"
+   ],
+   "at": [
+    30,
+    -40
+   ],
+   "near": 60,
+   "who": [
+    [
+     "sapper",
+     28.72,
+     -44.18,
+     -1.69,
+     2.2,
+     1
+    ],
+    [
+     "rodman",
+     19.3,
+     -31.6,
+     -1.69,
+     -0.93,
+     1
+    ],
+    [
+     "keeper",
+     22.2,
+     -41.6,
+     -1.69,
+     -0.29,
+     1
+    ],
+    [
+     "carrier",
+     36.5,
+     -44.6,
+     -1.69,
+     -0.84,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "rain",
+   "element": "rain-neighbours",
+   "phases": [
+    "rain"
+   ],
+   "at": [
+    203.5,
+    288
+   ],
+   "near": 45,
+   "who": [
+    [
+     "girl",
+     200.6,
+     285.2,
+     -9.78,
+     0.77,
+     1
+    ],
+    [
+     "carrier",
+     193.5,
+     286.9,
+     -9.36,
+     0.01,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "rain",
+   "element": "rain-neighbours",
+   "phases": [
+    "rain"
+   ],
+   "at": [
+    11,
+    -19.5
+   ],
+   "near": 28,
+   "who": [
+    [
+     "carrier",
+     8.1,
+     -18,
+     -1.69,
+     0.63,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "hearth",
+   "element": "rain-neighbours",
+   "phases": [
+    "rain"
+   ],
+   "at": [
+    -111.5,
+    -119.6
+   ],
+   "near": 45,
+   "who": [
+    [
+     "oldman",
+     -109.35,
+     -126.2,
+     -19.49,
+     -0.07,
+     1
+    ],
+    [
+     "woman",
+     -109.4,
+     -131.2,
+     -19.49,
+     0.0,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "hearth",
+   "element": "rain-neighbours",
+   "phases": [
+    "rain"
+   ],
+   "at": [
+    -228.6,
+    110.3
+   ],
+   "near": 32,
+   "who": [
+    [
+     "cook",
+     -224.7,
+     111.5,
+     -8.78,
+     -0.65,
+     1
+    ],
+    [
+     "child",
+     -230.2,
+     114.1,
+     -8.78,
+     -1.17,
+     1
+    ],
+    [
+     "woman",
+     -231.9,
+     113.6,
+     -8.78,
+     -0.32,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "hearth",
+   "element": "rain-neighbours",
+   "phases": [
+    "rain"
+   ],
+   "at": [
+    -510.4,
+    102.6
+   ],
+   "near": 45,
+   "who": [
+    [
+     "doorkeeper",
+     -508.3,
+     108.7,
+     13.82,
+     -1.9,
+     1
+    ],
+    [
+     "woman",
+     -514.6,
+     107.6,
+     13.82,
+     0.8,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "hearth",
+   "element": "rain-neighbours",
+   "phases": [
+    "rain"
+   ],
+   "at": [
+    -428.6,
+    -194.9
+   ],
+   "near": 40,
+   "who": [
+    [
+     "reader",
+     -426,
+     -196.7,
+     11.22,
+     2.61,
+     1
+    ],
+    [
+     "oldman",
+     -425.4,
+     -200.2,
+     11.22,
+     0.46,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "rain",
+   "element": "rain-neighbours",
+   "phases": [
+    "rain"
+   ],
+   "at": [
+    761,
+    26.4
+   ],
+   "near": 60,
+   "who": [
+    [
+     "photographer",
+     758.35,
+     25.75,
+     28.96,
+     -2.59,
+     1
+    ],
+    [
+     "sapper",
+     757.2,
+     21.6,
+     29.64,
+     -2.94,
      1
     ]
    ]
