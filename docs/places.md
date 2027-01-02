@@ -757,6 +757,18 @@ shell of rock, such as the cave, is hidden under single beds.
 - One whole shell of a ceiling is taken for a solid and turned outwards by `solid.mjs`: build it in gores.
 - People: `dome_people.py`.
 
+## One Hill, the fifteenth age: fallen and mended, 1009 to 1048, told as spring 1047
+
+- `traveller.mjs` builds on `dome.mjs` and `feast.mjs`. It takes the great church of 384 and keeps only low stumps of its hall (`church`, through a proxy that cuts what stands higher), and turns the golden dome into a dome under lead.
+- The guide follows Nasir Khusraw, who came on 5 March 1047 and wrote down what he saw. He is spoken of and never shown.
+- Known: the order of 1009 and the rebuilding, finished about 1048; the fall of the dome in 1016 and its beams of 1022; the earthquake of December 1033; the mosaics and the writing of 1035 on the great arch of the mosque; the letters about the ban that was not spoken.
+- Ours: heights, roofs and most columns of the mosque, the gate of David, the hospital (its place, plan, beds and medicines), the order of the pictures in the church, the graves in the valley, the circle on the Mount of Olives, every face.
+- Argued and said by the guide or the place file: why al-Hakim gave the order; how large the mosque of 1035 was (he counts 280 columns, the plan of seven aisles has room for fewer); what covered the dome in 1047.
+- Named as false by the guide: the charge in France that Jews had caused the order.
+- Two points on a path that are the same made `line` in `land.mjs` answer "not a number", and the town and all grass were missing without an error. `line` now takes such a pair; look at the land from above in a new age.
+- `light.box` reaches west to the church and the hospital (x from -520). Rooms outside the box get no light from lamps or through doors.
+- People: `traveller_people.py`.
+
 ## Shushtar: sources and what still needs checking
 
 The water system in three times: the dam-bridge about 268 CE, almost finished; the dividing dam, the castle and the canal about 272; and the gorge of the mills

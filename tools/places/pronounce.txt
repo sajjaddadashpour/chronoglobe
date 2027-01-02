@@ -29,6 +29,7 @@ antoninus ˌ æ n t ə n ˈ I n ə s
 apadana ˌ æ p ə d ˈ ɑ n ə
 appian ˈ æ p i ə n
 apu ˈ ɑ p u
+aqsa ˈ ɑ k s ə
 arabians ə ɹ ˈ A b j ə n z
 arabs ˈ ɛ ɹ ə b z
 arachosians ˌ æ ɹ ə k ˈ O ʒ ə n z
@@ -266,6 +267,7 @@ habiru h ɑ b ˈ ɪ ɹ u
 hadasht h ə d ˈ ɑ ʃ t
 hagg h ˈ ɑ ɡ
 hairpins h ˈ ɛ ɹ p ˌ ɪ n z
+hakim h ˈ ɑ k ɪ m
 handcock h ˈ æ n d k ˌ ɑ k
 handcock's h ˈ æ n d k ˌ ɑ k s
 handles h ˈ æ n d ᵊ l z
@@ -331,6 +333,7 @@ karun k ɑ ɹ ˈ u n
 kathros k ˈ æ θ ɹ O s
 keepsakes k ˈ i p s ˌ A k s
 keunnomi k ˌ ʊ n n ˈ O m i
+khusraw k ˈ ʊ s ɹ ˌ O
 khuzestan k ˌ u z ɛ s t ˈ ɑ n
 kidron k ˈ ɪ d ɹ ə n
 kilometres k ə l ˈ ɑ m ə ɾ ə ɹ z
@@ -434,6 +437,7 @@ nakht's n ˈ ɑ k t s
 nakhtpaaten n ˌ ɑ k t p ə ˈ ɑ t ə n
 naqsh n ˈ ɑ k ʃ
 narseh n ˈ ɑ ɹ s ə
+nasir n ˈ ɑ s ɪ ɹ
 natan n ɑ t ˈ ɑ n
 newcomers n ˈ u k ˌ ʌ m ə ɹ z
 nigatsu-do n i ɡ ˈ ɑ t s u d ˌ O
@@ -518,6 +522,7 @@ quarries k w ˈ ɔ ɹ i z
 qur'an k ə ɹ ˈ ɑ n
 raja ɹ ə ʤ ˈ ɑ
 ramilisonina ɹ ˌ ɑ m i l ˌ i s ʊ n ˈ i n ə
+ramla ɹ ˈ ɑ m l ə
 ravana ɹ ˈ ɑ v ə n ə
 reasons ɹ ˈ i z ə n z
 recruited ɹ ə k ɹ ˈ u ɾ ᵻ d
@@ -586,6 +591,7 @@ shushtar ʃ u ʃ t ˈ ɑ ɹ
 shuwardata ʃ ˌ u w ɑ ɹ d ˈ ɑ t ə
 shuwardata's ʃ ˌ u w ɑ ɹ d ˈ ɑ t ə z
 simon s ˈ I m ə n
+sina s ˈ i n ə
 sistan s ˌ ɪ s t ˈ ɑ n
 siwolsoe ʃ ˈ i w ʌ l s w ˌ ɛ
 skeletons s k ˈ ɛ l ə t ᵊ n z
@@ -689,6 +695,7 @@ xella ʃ ˈ ɛ l ə
 xerxes z ˈ ɜ ɹ k s i z
 xi'an ʃ ˌ i ˈ ɑ n
 xuanzong ʃ w ˌ ɑ n z ˈ ʊ ŋ
+yahya j ˈ ɑ h j ə
 yakamochi j ˌ ɑ k ə m ˈ O ʧ i
 yan j ˈ ɛ n
 yaqar'am j ə k ˈ ɑ ɹ ɑ m

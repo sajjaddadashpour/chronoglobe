@@ -227,3 +227,4 @@ export function crowd(S, way, stops) { const el = 'feast-people', q = random(335
 // ---------- all of it ----------
 export function build(S, way, stops) { LIGHTS.length = 0; const R = A.stage(S); void R; A.gate(S); A.street(S, way, EW.y); A.causeway(S); A.town(S, way, (x, y) => inRoad(x, y, 9) || inChurch(x, y, 10)); A.eastArch(S);
   street(S, way); church(S); court(S); hall(S); inn(S); hill(S, way); carved(S); quarter(S, way); afar(S); guesthouse(S); crowd(S, way, stops); }
+export { beam as entab, RAIL, sectile, block, candle }; // for the ages after this one

@@ -39,6 +39,8 @@ OUTER = [
     'الحمد لله الذي لم يتخذ ولدا ولم يكن له شريك في الملك ولم يكن له ولي من الذل وكبره تكبيرا محمد رسول',
     'يايها الذين امنوا صلوا عليه وسلموا تسليما بسم الله الرحمن الرحيم لا اله الا الله وحده',
     B + ' محمد رسول الله ان الله وملئكته يصلون على النبي']
+# the great mosque, 426 of the Muslim calendar (1035): the first words over the arch before the dome, as they are published (van Berchem; Hamilton 1949). Used by traveller.mjs
+MOSQUE = ['بسم الله الرحمن الرحيم سبحن الذي اسرى بعبده ليلا من المسجد الحرام الى المسجد الاقصى الذي باركنا حوله']
 BARE = dict(zip('بتثنيجخذزشضظغةأإآؤئفقى', 'ٮٮٮٮٮححدرسصطعهاااوٮڡٯى'))
 
 
@@ -99,8 +101,8 @@ def main():
     font.save(at)
     face = hb.Face(hb.Blob.from_file_path(at))
     hf, gs, order, upm = hb.Font(face), font.getGlyphSet(), font.getGlyphOrder(), font['head'].unitsPerEm
-    forms, sides, lost = {}, {'inner': [], 'outer': []}, set()
-    for name, lines in (('inner', INNER), ('outer', OUTER)):
+    forms, sides, lost = {}, {'inner': [], 'outer': [], 'mosque': []}, set()
+    for name, lines in (('inner', INNER), ('outer', OUTER), ('mosque', MOSQUE)):
         for text in lines:
             buf = hb.Buffer()
             buf.add_str(bare(text))
