@@ -211,6 +211,7 @@ eighties ˈ A ɾ i z
 eirik ˈ A ɹ ɪ k
 eleison ɛ l ˈ A ɪ s ɑ n
 elissa ɛ l ˈ ɪ s ə
+elphahallo ˌ ɛ l f ə h ˈ æ l O
 else's ˈ ɛ l s ᵻ z
 emperor's ˈ ɛ m p ə ɹ ə ɹ z
 enemies ˈ ɛ n ə m i z
@@ -230,11 +231,14 @@ excavator's ˈ ɛ k s k ə v ˌ A ɾ ə ɹ z
 exiles ˈ ɛ ɡ z ˌ I l z
 existed ɪ ɡ z ˈ ɪ s t ᵻ d
 explains ɪ k s p l ˈ A n z
+fabri f ˈ ɑ b ɹ i
 families f ˈ æ m ə l i z
 farmer's f ˈ ɑ ɹ m ə ɹ z
 fatalis f ə t ˈ ɑ l ɪ s
 fathali f ˌ æ t h ə l ˈ i
 father's f ˈ ɑ ð ə ɹ z
+fatima f ˈ ɑ t ɪ m ə
+felix f ˈ i l ɪ k s
 feng f ˈ ʌ ŋ
 ferdowsi f ˌ ɛ ɹ d O s ˈ i
 finkelstein f ˈ ɪ ŋ k ə l s t ˌ I n
@@ -333,12 +337,14 @@ josephus ʤ O s ˈ i f ə s
 judahtown ʤ ˈ u d ə t ˌ W n
 juyi ʤ ˌ u ˈ i
 kaab k ˈ ɑ b
+kamil k ˈ ɑ m ɪ l
 karl k ˈ ɑ ɹ l
 karlsefni k ˈ ɑ ɹ l s ˌ ɛ v n i
 karun k ɑ ɹ ˈ u n
 kathros k ˈ æ θ ɹ O s
 keepsakes k ˈ i p s ˌ A k s
 keunnomi k ˌ ʊ n n ˈ O m i
+khatun k ə t ˈ u n
 khusraw k ˈ ʊ s ɹ ˌ O
 khuzestan k ˌ u z ɛ s t ˈ ɑ n
 kidron k ˈ ɪ d ɹ ə n
@@ -427,6 +433,7 @@ motza m ˈ O t s ə
 mountains m ˈ W n t ə n z
 muhammad m ʊ h ˈ ɑ m ə d
 muhammad's m O h ˈ ɑ m ə d z
+mujir m ˈ u ʤ ɪ ɹ
 mulberries m ˈ ʌ l b ˌ ɛ ɹ i z
 mummies m ˈ ʌ m i z
 muqaddasi m ʊ k ˌ ɑ d ə s ˈ i
@@ -438,6 +445,7 @@ na'aman n ˈ ɑ m ɑ n
 nabataeans n ˌ æ b ə t ˈ i ə n z
 nadav n ɑ d ˈ ɑ v
 nahman n ˈ ɑ h m ɑ n
+nahmanides n ɑ m ˈ æ n ɪ d ˌ i z
 nakht n ˈ ɑ k t
 nakht's n ˈ ɑ k t s
 nakhtpaaten n ˌ ɑ k t p ə ˈ ɑ t ə n
@@ -454,6 +462,7 @@ noticed n ˈ O ɾ ə s t
 notre n ˌ O t ɹ ə
 nyang n j ˈ ɑ ŋ
 nyssa n ˈ ɪ s ə
+obadiah ˌ O b ə d ˈ I ə
 obodat ˌ O b O d ˈ ɑ t
 ochre ˈ O k ə ɹ
 officers ˈ ɔ f ə s ə ɹ z
@@ -522,10 +531,12 @@ pytharchos p ˈ I θ ɑ ɹ k ˌ O s
 pérotin p ˌ ɛ ɹ O t ˈ æ n
 qandil k æ n d ˈ i l
 qart k ˈ ɑ ɹ t
+qaytbay k ˈ I t b I
 quanzhong ʧ w ˌ ɛ n ʤ ˈ ʊ ŋ
 quarrels k w ˈ ɔ ɹ ə l z
 quarries k w ˈ ɔ ɹ i z
 qur'an k ə ɹ ˈ ɑ n
+rahma ɹ ˈ ɑ m ə
 raja ɹ ə ʤ ˈ ɑ
 ramilisonina ɹ ˌ ɑ m i l ˌ i s ʊ n ˈ i n ə
 ramla ɹ ˈ ɑ m l ə
@@ -628,6 +639,7 @@ tabari t ə b ˈ ɑ ɹ i
 takechi t ɑ k ˈ A ʧ i
 tamukkan t ˈ ɑ m ʊ k ˌ ɑ n
 tanit t ˈ ɑ n ɪ t
+tankiz t ˈ ɑ ŋ k ɪ z
 taube t ˈ W b
 tayinat t ˈ I ɪ n ˌ ɑ t
 tehillah t ə h ˈ i l ə
@@ -719,6 +731,7 @@ yohanan j O h ˈ ɑ n ə n
 yong j ˈ O ŋ
 yongyeon j ˈ O ŋ j ˌ ʌ n
 yu j ˈ u
+zaynab z ˈ A n ɑ b
 zhang ʤ ˈ ɑ ŋ
 zhu ʤ ˈ u
 zhuo ʤ w ˈ ɔ

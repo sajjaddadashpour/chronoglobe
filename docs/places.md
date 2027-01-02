@@ -781,6 +781,17 @@ shell of rock, such as the cave, is hidden under single beds.
 - A cut in the ground works only where the grid of `land.mjs` is fine enough. A raw cell that lies across the border of two zones stays coarse: let one zone cover both.
 - People: `ransom_people.py`.
 
+## One Hill, the seventeenth age: a pool of quiet water, 1188 to 1516, told in the summer of 1483
+
+- `mamluk.mjs` builds on `ransom.mjs`, `traveller.mjs`, `dome.mjs` and `feast.mjs`, with a proxy (`less`) as before. The valley has filled up, so `cuts` lifts the ground under the cotton market.
+- Three people who were there carry the guide: Felix Fabri (1483), Mujir al-Din (about 1496) and Obadiah of Bertinoro (1488). The years between 1187 and 1483 are told at a wall that was pulled down in 1219.
+- Known: the fountain of Qaytbay with its measures, the school as it was seen when new, the market of the cotton merchants (1336/37), four minarets, the locked church and its keepers, the long synagogue with its four old columns and its well, the list of a dying glazier (1391), a city without walls.
+- Ours: the plan, height and stairs of the school and which wall was not finished, all goods, the lane, court and houses in the south, the cupboard for the scrolls, where pieces of the walls lay, where the old guide sat, every face.
+- Argued and said: the numbers of 1244; whether this hall was the first synagogue of Nahmanides. Felix Fabri insults Islam in many places and Mujir al-Din was against the synagogue: the sources say so, and the guide does not repeat it.
+- Qaytbay, Felix Fabri and Obadiah are spoken of and never shown, nor are the crowd of 1474 and the riders of 1244.
+- No new surface: colours on surfaces that were there. Roof tiles are pale in this age, as most roofs were flat and of stone.
+- People: `mamluk_people.py`, with wound turbans (`turban`).
+
 ## Shushtar: sources and what still needs checking
 
 The water system in three times: the dam-bridge about 268 CE, almost finished; the dividing dam, the castle and the canal about 272; and the gorge of the mills

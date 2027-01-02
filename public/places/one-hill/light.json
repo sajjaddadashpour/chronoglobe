@@ -2198,6 +2198,144 @@
      }
     }
    }
+  },
+  "mamluk": {
+   "origin": [
+    -540.0,
+    -256.0,
+    -125.0
+   ],
+   "size": [
+    94,
+    59,
+    19
+   ],
+   "hour": {
+    "step": 8,
+    "sun": [
+     -0.66,
+     -0.46,
+     0.6
+    ],
+    "sun_colour": [
+     4.3,
+     3.75,
+     3.0
+    ],
+    "zenith": [
+     0.17,
+     0.33,
+     0.68
+    ],
+    "horizon": [
+     0.78,
+     0.82,
+     0.86
+    ],
+    "ground": [
+     0.2,
+     0.2,
+     0.11
+    ],
+    "view": {
+     "surfaces": true,
+     "steady": true,
+     "nature": {
+      "thick": 3,
+      "growth": [
+       0.05,
+       0.12,
+       0.2
+      ],
+      "green": [
+       0.185,
+       0.165,
+       0.078
+      ],
+      "straw": [
+       0.3,
+       0.25,
+       0.135
+      ],
+      "sedge": [
+       0.135,
+       0.13,
+       0.056
+      ],
+      "gust": 0.7,
+      "pebble": [
+       3,
+       3.2,
+       1.4,
+       0.35
+      ],
+      "soil": [
+       1.0,
+       0.95,
+       0.86,
+       0
+      ],
+      "brook": [
+       0,
+       0.05,
+       0.55,
+       2.2
+      ],
+      "peat": [
+       1.0,
+       0.5,
+       0.62
+      ],
+      "peatdeep": [
+       0.03,
+       0.07,
+       0.06
+      ],
+      "slope": [
+       1.35,
+       0.86,
+       2.0
+      ]
+     },
+     "shadow": {
+      "at": [
+       0,
+       -60
+      ],
+      "r": 130,
+      "follow": true
+     },
+     "air": 1,
+     "exposure": 1.3,
+     "adapt": 0.55,
+     "far": 26000,
+     "ground": {
+      "worn": [
+       0,
+       0,
+       100000,
+       -0.9,
+       0.9
+      ],
+      "fields": [
+       90000,
+       99000
+      ],
+      "wooded": true,
+      "turf": 0.3,
+      "bare": []
+     },
+     "flames": {
+      "dome-lamps": 0.1,
+      "gate-of-david": 0.15,
+      "bad-cooking-street": 0.12,
+      "cook-stalls": 0.3,
+      "cotton-market": 0.14,
+      "ramban-synagogue": 0.12,
+      "torah-ark": 0.1
+     }
+    }
+   }
   }
  },
  "made_from": {
@@ -2217,7 +2355,8 @@
   "umar": "7e05cc56cb8a2d06dc74d5c86c935ea96e1a7f240fca19d68992d4e7d30a6d6e",
   "dome": "a641c078545157290c086dd38f0f3316e5cb6bb566ed56a1eb13916d87558056",
   "traveller": "080ebc7ecd7dd7793d9832baaacc23fa55cb7f721e27509cabe49e89cfa66376",
-  "ransom": "cdf173d7d26161501cdbf4a3ce2602832f0844542a8fb0a80f764ac2bc8b6e65"
+  "ransom": "cdf173d7d26161501cdbf4a3ce2602832f0844542a8fb0a80f764ac2bc8b6e65",
+  "mamluk": "83fd8f80365c226bc5cb8c7659c5bc526073b21df723fd4b39581e8034162846"
  },
  "fine": {
   "town": "80d86efa1b695b5e3af72d8cd865382048be8a5a925f7bb6c52d689c5c8093c3",
@@ -2235,6 +2374,7 @@
   "umar": "7e05cc56cb8a2d06dc74d5c86c935ea96e1a7f240fca19d68992d4e7d30a6d6e",
   "dome": "a641c078545157290c086dd38f0f3316e5cb6bb566ed56a1eb13916d87558056",
   "traveller": "080ebc7ecd7dd7793d9832baaacc23fa55cb7f721e27509cabe49e89cfa66376",
-  "ransom": "cdf173d7d26161501cdbf4a3ce2602832f0844542a8fb0a80f764ac2bc8b6e65"
+  "ransom": "cdf173d7d26161501cdbf4a3ce2602832f0844542a8fb0a80f764ac2bc8b6e65",
+  "mamluk": "83fd8f80365c226bc5cb8c7659c5bc526073b21df723fd4b39581e8034162846"
  }
 }

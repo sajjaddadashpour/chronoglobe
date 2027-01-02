@@ -210,9 +210,26 @@ class OneHill(unittest.TestCase):
         for line in ('ΜΗΘΕΝΑΑΛΛΟΓΕΝΗΕΙΣΠΟ', 'ΡΕΥΕΣΘΑΙΕΝΤΟΣΤΟΥΠΕ', 'ΡΙΤΟΙΕΡΟΝΤΡΥΦΑΚΤΟΥΚΑΙ', 'ΠΕΡΙΒΟΛΟΥΟΣΔΑΝΛΗ', 'ΦΘΗΕΑΥΤΩΙΑΙΤΙΟΣΕΣ', 'ΤΑΙΔΙΑΤΟΕΞΑΚΟΛΟΥ', 'ΘΕΙΝΘΑΝΑΤΟΝ'):
             self.assertIn(line, text)
 
+    def test_the_quiet_years_are_told_with_what_they_did_not_heal(self):
+        p = rules.load(SLUG)
+        text = [s['text'] for s in p['path']['mamluk']]
+        self.assertIn('only Muslims may enter the sanctuary', text[1])
+        self.assertIn('like so many boys here', text[2])
+        for line in ('people ate grass', 'Both are true'):
+            self.assertIn(line, text[3])
+        for line in ('Muslims, old men', 'mocked and beaten', 'most delightful of prisons'):
+            self.assertIn(line, text[4])
+        for line in ('a crowd tore this house down', 'Sultan Qaytbay, a Muslim, gave the order: build it up again', 'Hear, O Israel'):
+            self.assertIn(line, text[5])
+        for line in ('shared Jerusalem without a battle', 'Three hundred, it is said, reached the sea'):
+            self.assertIn(line, text[6])
+        self.assertIn('argued', p['path']['mamluk'][6]['know'])
+        self.assertIn('a pool of quiet water', text[7])
+        self.assertLessEqual({w[0] for c in p['crews'] if c['name'] == 'mamluk' for w in c['who']}, {'carrier', 'mason', 'merchant', 'doorkeeper', 'pilgrim', 'widow', 'girl', 'reader', 'guide'})
+
     def test_every_age_since_the_temple_stands_once_on_the_same_spot(self):
         p = rules.load(SLUG)
-        for i in ('temple', 'city', 'fallen', 'return', 'lights', 'herod', 'ashes', 'aelia', 'feast', 'umar', 'dome', 'traveller', 'ransom'):
+        for i in ('temple', 'city', 'fallen', 'return', 'lights', 'herod', 'ashes', 'aelia', 'feast', 'umar', 'dome', 'traveller', 'ransom', 'mamluk'):
             self.assertIn([11, -19.5], [s['at'] for s in p['path'][i]], i)
         for a, b in zip(p['phases'][-3:], p['phases'][-2:]):
             self.assertEqual(a['to'] + 1, b['from'])
