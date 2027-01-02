@@ -66,8 +66,10 @@ def problems(p):
             out.append(f'{i}: confirmed without an opened scholarly, primary or reference source')
         if e.get('evidence') == 'reconstructed' and e.get('dates') != 'reconstructed':
             out.append(f'{i}: reconstructed but does not say so in dates')
-        r = e.get('readings', [])
-        if (e.get('evidence') == 'disagree' and len(r) < 2) or any(not x.get('sources') or set(x['sources']) - set(src) for x in r):
+        r, leader = e.get('readings', []), next((x for x in p['elements'] if x['id'] == e.get('follows')), {})
+        if e.get('follows') and (r or len(leader.get('readings', [])) < 2):
+            out.append(f'{i}: follows a piece that has no readings, or has its own')
+        if (e.get('evidence') == 'disagree' and len(r) < 2 and not e.get('follows')) or any(not x.get('sources') or set(x['sources']) - set(src) for x in r):
             out.append(f'{i}: readings missing or unsourced')
         if set(e['phases']) != set(phases) or set(e['phases'].values()) - STATES:
             out.append(f'{i}: a phase has no state')
@@ -178,7 +180,7 @@ class Models(unittest.TestCase):
             stones = f'{s}/surfaces' if load(s, 'light.json').get('view', {}).get('surfaces') else 'surfaces'  # a place may bring its own
             large, small = {**folder(stones), **folder(s)}, {**folder(f'{stones}/small'), **folder(f'{s}/small')}
             self.assertEqual({f for f in small if not f.endswith('.glb')}, {f for f in large if f.endswith('.webp') and f != 'stones.webp'}, 'run python3 tools/places/phones.py')
-            shared = {f: n for f, n in large.items() if not f.startswith(('model-', 'afar-', 'light-', 'nature-', 'fine-', 'piece-', 'crew-', 'walk-', 'build')) and not f.endswith('.mp3')}  # voices come later, with the sound
+            shared = {f: n for f, n in large.items() if not f.startswith(('model-', 'afar-', 'light-', 'nature-', 'fine-', 'piece-', 'crew-', 'walk-', 'build', 'record')) and not f.endswith('.mp3')}  # voices come later, with the sound
             small_own = {k: small.pop(k) for k in list(small) if k.startswith(('fine-', 'piece-', 'crew-'))}
             for ph in load(s)['phases']:
                 fine = f'fine-{ph["id"]}.webp'
@@ -259,6 +261,10 @@ class Models(unittest.TestCase):
                         apart.add(e['id'])
                         for half in ('', 'small'):
                             self.assertTrue(os.path.exists(os.path.join(PLACES, s, half, e['shared'])), e['shared'])
+                for e in p['elements']:  # what the viewer draws itself, without a shape in the file: a line of light (marks) or an animal that swims (deep.mjs)
+                    if e.get('drawn') and e['id'] in there:
+                        self.assertTrue(any(e['id'] in m['elements'] and ph['id'] in m['phases'] for m in p.get('marks', [])) or load(s, f'walk-{ph["id"]}.json').get('deep'), e['id'])
+                        apart.add(e['id'])
                 seen = {n['extras']['element'] for n in g['nodes']} | {q['element'] for q in g['scenes'][0]['extras']['props']}
                 afar = {e['id'] for e in p['elements'] if e.get('afar') and e['id'] in there}  # drawn only on the flight from above, in a file of its own
                 self.assertEqual(seen - apart, there - afar - apart, ph['id'])

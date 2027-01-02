@@ -76,10 +76,16 @@ def about(p, url):
     sources = ''.join(f'<li>{link(s["url"], E(s["cite"]))}.{state[s["opened"]]} <span class="fine">{E(s.get("note", ""))}</span></li>' for s in p['sources'])
     left = ''.join(f'<li>{E(x["name"])}: {E(x["why"])}</li>' for x in p['not_shown'])
     phases = ''.join(f'<li><a href="?year={x["year"]}">{E(x["date"])}</a>: {E(x["text"])}</li>' for x in p['phases'])
+    record = ''
+    if p.get('record'):  # the years after the last walk (docs/places.md, "A dated record")
+        r = _read(p['slug'], 'record.json')
+        record = f'<h2>{E(r["title"])}</h2>' + ''.join(f'<p>{E(x)}</p>' for x in r['intro'][:2]) + '<ul>' + ''.join(
+            f'<li><b>{E(x["when"])}: {E(x["title"])}.</b> {E(x["text"])} <span class="chip k-{E(x["label"])}">{E(labels.NAMES[x["label"]])}</span> '
+            + '; '.join(link(s['url'], E(s['cite'])) for s in x['sources']) + '</li>' for x in r['entries']) + f'</ul><p>{E(r["until"])}</p>'
     return (f'<h1>{E(p["name"])} in 3D</h1><p>{E(p["summary"])}</p><p>{E(p["frame"]["placement"]["why"])}</p>'
             f'<h2>Phases</h2><ul>{phases}</ul><h2>Every part, its label and its sources</h2>'
             f'<table><tr><th>Part</th><th>Label</th><th>What the sources say</th></tr>{rows}</table>'
-            f'<h2>Left out</h2><ul>{left}</ul><h2>Sources</h2><ol>{sources}</ol>'
+            f'<h2>Left out</h2><ul>{left}</ul>{record}<h2>Sources</h2><ol>{sources}</ol>'
             + cite.cite_block(f'{p["name"]} in 3D', url, p['reviewed']))
 
 

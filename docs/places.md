@@ -17,7 +17,7 @@ A 3D place is a walkable model of a historical site. It opens from the site's ca
 | `public/places/<slug>/fine-<phase>.webp` | the same light, stored for every spot on walls, floors and columns. Optional. Built by `fine.py` |
 | `public/places/<slug>/sculptures.glb` | guardians, capitals and other statues, each in a near and a far version. Built by `sculptures.py` |
 | `public/places/<slug>/piece-*` | showpieces sculpted finer than the rest. Optional. Built by `pieces.py` from `pieces.json` |
-| `public/places/<slug>/crew-*` | figures that belong to one building, with pictures of their own. Optional. Listed as `crews` in place.json and fetched when a visitor is within `near` metres: `who` holds shape, x, y, z, turn and size, `things` the shapes that are no people, `solids` what blocks the way. The model and its stored light stay as they are. Example: `persepolis/treasury_people.py` In the colour picture, alpha says what the surface is: 255 cloth and coat, about 180 skin, about 105 an eye, about 38 polished metal (`tools/places/amarna/royal.py`) |
+| `public/places/<slug>/crew-*` | figures that belong to one building, with pictures of their own. Optional. Listed as `crews` in place.json and fetched when a visitor is within `near` metres: `who` holds shape, x, y, z, turn and size, `things` the shapes that are no people, `reading` the reading they belong to, `solids` what blocks the way. The model and its stored light stay as they are. Example: `persepolis/treasury_people.py`. In the colour picture, alpha says what the surface is: 255 cloth and coat, about 180 skin, about 105 an eye, about 38 polished metal (`tools/places/amarna/royal.py`) |
 | `public/places/<slug>/people.glb`, `people-*.webp` | the people, near and far, with one picture for their colours and one for their folds. Built by `people.py` |
 | `public/places/<slug>/relief-*.webp`, `reliefs.json` | carved and painted panels. Built by `reliefs.py`: figures are shaped in 3D (`relief_people.py`, `relief_court.py`, `relief_furniture.py`, `relief_beasts.py`), then pressed flat (`press.py`) |
 | `public/places/surfaces/` | stone, plaster, brick, wood, earth and cloth, for every place. Made by `tools/places/textures.py` from CC0 scans |
@@ -161,6 +161,9 @@ stays exactly as it was.
 
 | Setting | What it does | Default |
 |---|---|---|
+| `soil` | tint of bare earth (red, green, blue), and how plain the prints of shoes in it are; `0` for a land without people | `[1, 1, 1, 1]` |
+| `slope` | tint of the rock that shows on steep ground: takes the moss out of it in a dry season | `[1, 1, 1]` |
+| `thick` | how many times more blades of grass a phone draws. Short spring grass on dark soil needs about 3 | `1` |
 | `growth` | height in metres of low turf, tall grass and sedge | `[.11, .40, .34]` |
 | `away` | height of the eye in metres from which no blade is drawn. From high up blades are smaller than a point and only sparkle | not set |
 | `green`, `straw`, `sedge` | colours of fresh, dry and bog growth. Change these first for another climate | late summer in the north |
@@ -223,7 +226,7 @@ the rest of the menu steps aside so the change can be seen.
 - **One guide leads through every date.** "Walk with the guide" starts at the time the place opens at, goes back to what came before and then on to what came after,
   so the whole picture grows round the place at its height. The last stop of each date has a button to the next one, and the voice goes there by itself. Each new date begins
   with its flight from above. The count says "9 of 9, part 1 of 4". Whoever begins at another date is led forward in time first, and then to the earlier dates not yet told (`following()`): from 2019 to today, not back to 1258.
-- `story` in `place.json` sets another order, as a list of every phase's `id` (Stonehenge: the stones, then the village on the same day, then back to 2900 BCE).
+- `story` in `place.json` sets another order, as a list of every phase's `id` (Stonehenge: the stones, then the village on the same day, then back to 2900 BCE). A `story` in order of time (One Hill) goes on from the date where a visitor came in, and only then back to the earlier ones.
 - `invite` in a phase says in a few words what waits there ("the day the king founded this city"). The button puts the date before it. `onward.say` wins when the next date is the one it names.
   Never let a spoken line name "the next date": the two orders differ.
 - **Start from the beginning** is always there: on the start card, and at the top right for the rest of the visit. It tells every date in order of time, from the earliest.
@@ -260,6 +263,9 @@ phases and sources from it, so a correction shows in both.
   - `assumed`: what the model had to choose that no source gives. Visitors see this list.
   - `bare`: optional list of materials that stay unpainted on this part even when the visitor has colour switched on.
   - `readings`: rival versions, each with its sources. The first is shown; a visitor can switch.
+  - `follows`: the id of a piece with readings. This piece then stands and goes with it, and has no switch of its own.
+  - `unroof` on a reading that takes a building away: `boxes` [x0, x1, y0, y1] and `like` [x, y, z]. Light stored inside the building is replaced there by the light of that open spot. Flames and smoke
+    (`[x, y, z, height, density, element, reading]`) go with their reading too.
   - `phases`: `absent`, `started`, `standing` or `ruin` in each phase
 - `sources`: `opened` is `yes`, `excerpt` or `no`.
 - A visit opens at the phase of the globe's year. If that phase has no guided path, or is the last one (`to` is `null`), it opens at the place's main phase: `complete`,
@@ -330,6 +336,13 @@ phases and sources from it, so a correction shows in both.
 Nobody has to know the place already. The first one or two stops say where on earth this is, in which year, who the people are, where they came from
 and why they are here, in plain words and before any story starts. Say what they did not come for as well, if visitors are likely to think so.
 
+### A dated record
+
+A place whose story runs on to living people can end in a page to read instead of a scene. `record` in `place.json` names the time it follows (`after`), what the last button says (`go`) and
+its tiles in the row of dates (`tiles`: page, date, name). The words lie in `record.json`, which is fetched only when a visitor opens it, by `record.mjs`: `title`, `intro`, `entries` (`when`, `title`,
+`text`, `label`, `quiet` for a good or a quiet day, `sources` with `says`, `cite`, `url`, `tier`), `until`, and `today` (`title`, `text`, `ask`, `hint`, and `lines`, the thin drawing under the blank sheet).
+The page without 3D prints the entries too. A place without `record` is not changed by any of this.
+
 ## Labels
 
 | Evidence | Labels allowed |
@@ -384,7 +397,8 @@ the exact position. Where buildings stand is labelled once for the whole place, 
 A place may ask `fine.py` for more in the `light` part of its `site.json`: `"spots": {"rays": 512, "quality": [100, 100]}`. Quality 100 packs the light without loss; below that, dim walls show faint coloured patches, because the viewer brightens them. Rooms lit
 only by small windows come out streaky at the usual 64 rays. Above 64, each fire also gets a width, so its shadows are soft.
 `FINE_WORKERS` (4) sets how many jobs run side by side. In the same part, `fine` is the number of rays `bake.py` sends from points
-indoors, and `flame` under `view` is the size of a flame (1 for a brazier, .13 for a lamp).
+indoors, and `flame` under `view` is the size of a flame (1 for a brazier, .13 for a lamp). `flames`
+gives an element its own size, where small lamps and a great fire burn in the same age. A flame is drawn 1.4 m above the foot of its shape if it is small.
 
 ## Teotihuacan: sources and what still needs checking
 
@@ -570,8 +584,260 @@ slips about 300 BCE, and today. It opens at the merchants' quay; buttons lead on
 - The houses round the square have windows, floors, balconies and stone feet on every side, and broad kerbs lie on the slope below them. All of this is our guess, as is the clay on the roofs of the ship sheds.
 - `vista` under `view` in `site.json` is the look from afar: shadows of clouds that drift, fields, orchards and hedges outside `town` (Appian, section 117, tells of the gardens and hedges of Megara; where each one
   lies is invented), roofs that differ, and a `horizon` and `zenith` of its own for a clearer sky. A place that doesn't set it stays as it was.
+- The dates are a belt of tiles (`#years` in `viewer.mjs`), for every place. `picture` on a phase, a path below the place's folder, gives its tile a picture (372 by 186, under 20 KB). One tap on the arrow folds the belt into a small button.
+- A phone closes a page that sends its graphics card too much. `thin()` in `render.mjs` sends a list of copies only if it has changed, and never an empty one: a range of 0 means the whole list to WebGL.
 - On a phone the card before the walk stands above the row of dates (`--years` in `viewer.css`), for every place that opens with a flight.
 
+## One Hill (Jerusalem), the first age: the bare hill, about 7000 BCE
+
+Not on the site: the place is missing from `index.json` on purpose, and `tests/test_one_hill.py` keeps it so. The plan is to show the hill in every age, with the peace and the losses of each, and to
+publish no faith's age alone. Readers from the three faiths and an archaeologist look at it first.
+
+- The ground is the bare rock of Warren's plates of 1884, traced from the scans (`contours.json`, in plan metres) and laid out by `terrain.py`, with the Copernicus height model beyond his lines. It fits
+  his lines within 0.03 m at half of their points and 0.7 m at 99 of 100. Zero is the top of the rock, 743.7 m above the sea; the y axis runs 8.5 degrees west of true north, as the later platform does.
+- What the rock map cannot know: stone that people had cut away before 1867, and the rock between two shafts. The soil, the low steps of the slopes (up to half a metre), the cave mouth and the brook are ours.
+- Debated, and said so: how wooded the hills were, whether the first town began on the ridge or near the top, the age of the cave under the rock (left out).
+- Nobody is shown on the hill, because no house of this age has been found on it. The town of Motza, about 7 km west, is only a thin smoke.
+- Order: `terrain.py`, `surfaces.py` (4 minutes), `sculptures.py`, `blanks.py` (empty files for people and carvings, which the viewer asks for), then `build.mjs`, `bake.py`, `fine.py`, `phones.py`,
+  `narrate.py` and `check.mjs` as for any place.
+- New for every place: `soil` under `view.nature` (see the table), `nav.brooks` in the walking map (`[x, y, z, 0, height]`: running water that is heard but not drawn as a jet), and clear water keeps its bed
+  while the picture still glides after the opening flight. Before, a brook with clear water was black for the first seconds.
+
+The trees are grown with `tools/places/trees.mjs`. Evergreen oaks have leaves of only two to four centimetres, so near the eye each twig carries four cards that show a small spray (`growth.mjs`,
+`crown_`), and every card takes most of its light from the way out of the crown. Give such leaves `matte: 1`, or the rounded light shines blue at the rim. The far copy of a tree needs its own
+light wood of plain bars (`farWood`): the thinned limbs of a grown tree are still thousands of triangles. Rock that must look broken gets flat, tilted pieces (`broken` in `rocks.mjs`); a smooth
+shell of rock, such as the cave, is hidden under single beds.
+
+## One Hill, before the first age: the sea, the first people, the neighbours
+
+Three scenes that come before 7000 BCE in the row of dates. The guide starts with the sea.
+
+- **About 90 million years ago** (`sea.mjs`): the shallow sea whose mud became the rock of the hill. Known: three-toed tracks at Beit Zayit, reefs of rudists, snails, a sea snake with legs from Ein Yabrud. Ours: where the bank lay, colours, plants, the company of the animals.
+- **About 250,000 years ago** (`early.mjs`, `flint`): a flint workshop at Ramat Rachel, four kilometres south of the hill. Known: 4,073 flints, 108 tools, 45 scrapers, 36 burnt pieces, no bones. **The number of years is our round guess**, the report gives only a span of cultures. All people, hides and the fire are ours. Whether the hill could be seen from the ridge was worked out from the heights of today.
+- **About 8400 BCE** (`early.mjs`, `motza`): the village at Motza, seven kilometres west. Known: curved and four-sided houses, red lime floors, nine graves, obsidian from Anatolia, a pendant with the face of a bird, a clay figure 30 mm high. Graves are told and not shown opened. On the hill itself nothing of that time was found, and the guide says so and says what that does not prove.
+- The second and third scenes have a land of their own (`early.py` writes `early-flint.json` and `early-motza.json`; `setLand` in `land.mjs`), with their own middle at 0, 0, 0. Nothing in them uses the plan of the hill.
+- People: `CREW=flint|motza python3 tools/places/one-hill/early_people.py <name>`, then `pack`.
+- To check: a prehistorian should read all three.
+
+### Under water (`public/places/deep.mjs`), for any place
+
+- Switched on by `S.nav.deep = { level, clear, swims }` in the scene: `level` is the height of the water, `clear` how fast red, green and blue are lost in it per metre, `swims` the companies of animals (`kind`, `n`, `at`, `r` the circle they swim, `speed`, `size`, `rise`).
+- Bright, neutral mud needs the surface `speckled`; `mudplaster` and `earth` turn orange under water. `view.ground.turf: -1` takes the grass away and `view.ground.stones: 0` the loose stones.
+- A shore must stand 1.5 m above the water or it is lost in the flight from above.
+- A part that the viewer draws by itself, such as these animals or a line of light, has a record with `drawn`, so that the test does not look for its shape in the model.
+
+## One Hill, the second age: the first town, about 1780 BCE
+
+- The bare rock of the first age lies under it unchanged. `townplan.mjs` holds the plan (town wall, gate, rock pool, passage), `town.mjs` builds it, `household.mjs` what stood in and around the houses,
+  `life.mjs` the people and animals, `people.py` their bodies and clothes.
+- Found: parts of the town wall, the great stones over the spring, the rock pool, the channel, houses on terraces. Argued: the tower over the spring is dated to this age by its diggers and about 900 years
+  later by a radiocarbon study of 2017; the guide gives both as switchable readings. Ours: the course of the wall between the finds, the gate's shape, almost every house, the lanes and the fields.
+- The people wear the patterned wool of the Beni Hasan painting (about 1900 BCE). It shows visitors from the wider region, not people of this town, and the guide says so.
+- An age may have its own ground colours: `nature` under `view` of its hour in `site.json` now works. Before, the viewer read only the settings of the opening date.
+- The element that holds the people must have the id `people`: `bake.py` leaves them out by that name.
+- A guide clip of about 105 to 115 words stays under 260,000 bytes.
+
+## One Hill, the third age: the letters to Egypt, about 1350 BCE
+
+- The town of the second age, built again by the same code with other wishes: `settle` takes the number of houses, what to keep clear and a seed. Every fifth house is an empty one (`H.fell`): low walls without
+  a roof. Where houses are gone, vines grow (`gardens` in `letters.mjs`).
+- `letters.mjs` holds what is new: the ruler's house round a court, the clay bench with letters of true size, the wine press. `letters_people.py` makes the ruler, his scribe, two soldiers and four young women; they
+  are a crew (`crews` in `place.json`), fetched near the gate and the court. Twenty-one women walk down the path because his letter counts twenty-one; a test holds that number.
+- Found: his letters, in Egypt. In the ground of Jerusalem almost nothing of this age, and some say there was no town. The guide says both. Ours: the ruler's house, the press, every face and all clothes.
+- The words quoted are from P. Handcock's translation of 1920, which is free to use.
+- A screenshot taken before the crew has arrived shows an empty court: wait for `window.__crews()`.
+
+## One Hill, the fourth age: the threshing floor, about 1000 BCE
+
+- `threshing.mjs` holds what is new: the stepped stones (`stepped`), the great house on the ridge (`great`), the ditch (`ditch`), the threshing floor beside the rock (`threshing`) and the poor man's yard (`yard`). The
+  land for them is cut by `cuts` in `townplan.mjs`; `NORTH` opens a second way out of the wall in this age only.
+- David is honoured by Jews, Christians and Muslims. He is spoken of and never shown; a test holds that. What belongs to a book is told as the book's word, after the King James Version and Rodwell's Koran of 1861.
+- Found: the stepped stones, large walls above them, the ditch. Argued: the date of all three. The stones and the house can be switched off (`readings`: "Not there yet", "No such house"). Ours: the plan of the house,
+  the bank where the ditch is crossed, the threshing floor, every person. No find can show or deny the threshing floor.
+- The two oxen and the lamb belong to the crew (`threshing_people.py`), not to `sculptures.glb`, so the other ages do not grow by them. A crew may hold any carved shape: `beast` gives it as one coloured part.
+- Two companies may share one set of crew files: give both the same `name`, each with its own `at` and `near`.
+- Keep numbers and verses out of the guide's words, or write them as words. A new entry in `guide.respell` records every clip of the place again.
+- A new age needs `fine.py` before its first pictures: without that file no crew is fetched.
+- In `Geo`, `p` and `n` are stored as x, height, minus y.
+
+## One Hill, the fifth age: the first Temple, told as about 950 BCE
+
+- `temple.mjs` holds the house, its court, the king's building site and the feast outside the gate. Every measure of the house, the pillars and the Sea comes from the first book of Kings, chapters 6 and 7, with a cubit of
+  52.5 cm; the altar's from the second book of Chronicles. The look comes from Motza, Ain Dara, Tayinat and the stone model of Khirbet Qeiyafa.
+- Nothing of this temple was ever found, and the guide says so at its first stop. The first reading is the book's house; the second is a hill where it does not stand yet. `follows` lets the inside, the court and the king's
+  yard go with it, so nothing is left behind.
+- Ours: the place on the rock, thick walls, podium, carving, paving, the court's plan, the gate, the building site, the booth, every person.
+- Solomon is honoured by Jews, Christians and Muslims (Sulayman in the Qur'an): he is spoken of and never shown. The inner room stays closed and the ark is not modelled. No offering is shown on the altar.
+- `ashlar()` lays dressed blocks along any line, with openings; `split()` turns a drawn height field into carved wood and the gold on what stands out of it. Both can serve other places.
+- Paving follows the ground as one mesh for each kind of stone: separate level slabs stood up like steps on a slope.
+- The twelve oxen under the Sea use the threshing ox as a plain mesh (`ox.json`).
+- The first stop must show the famous thing large: from the Mount of Olives this house was a few dots wide on a phone.
+
+## One Hill, the sixth age: the end of the first Temple, about 600 and 586 BCE
+
+- One age in two scenes, `city` and `fallen`: the same streets on a morning in April about 600 BCE, and in the autumn after the fire. The year is 587 or 586; the guide says that both are argued.
+- `city.mjs` holds both. `veil(S, broken)` hands the first Temple's own builders a stage that renames their parts and, in the ruin, leaves out what burns and everything above a broken line, `left(x, y)`.
+- Found in the ground: Ahiel's house and the room of 53 seals (excavations of Yigal Shiloh), the great house by the ditch with its ivory and wine jars, arrowheads, the wide wall. Ours: every floor above the ground, furniture, rugs, faces, the
+  houses of the western hill one by one, how the Temple and the palace looked, and how much of them stood after the fire.
+- How big the city was and how many died is argued or not known; the guide says so. The siege and the dead are told and never shown. Jeremiah is honoured by three faiths and is not shown.
+- After the fire a house has no tall openings in its low walls: `house()` leaves a real gap for the door. Holes higher than a broken wall leave thin posts in the air.
+- `bar()` in lib.mjs draws its faces to the inside. This place sets `"solid": true` in its site.json: `solid.mjs` turns every stick after the build and closes its ends.
+- Far houses are five shapes drawn many times; only those within 18 m of the guided way are built one by one. This place is close to the phone limit, so its small surface pictures are saved at a lower quality (`phones.py`).
+- Pictures of a stop need time for the figures: they come only once `fine-<phase>.webp` matches the model.
+
+### Ruins that stand a close look (`tools/places/one-hill/ruin.mjs`, `burnt.py`)
+- `burnt.py` draws two surfaces, a bed of ash and charred wood, into `surfaces/more-*.webp`. The viewer joins them to the first fifteen: one picture may not be taller than 16,383 pixels, so a place can have a second set.
+- `lying` (a cracked, charred beam), `litter` (small broken things), `heaps` (drifts of ash), `courses` (a broken wall of laid stones), `skinOf` (what is left of its plaster), `crown` (loose stones along a broken top), `FARRUIN` (a whole burnt house in one piece, for afar).
+- A broken wall needs its thickness and a solid core set well behind its face, or one sees through it. Ash thins out under the ground at its edge; a cut edge looks like paper.
+- `box` floors are cut up only where something is missing: cut everywhere, the steps of one court were 1.2 million faces.
+
+## One Hill, the seventh age: the return and the second Temple, told as 407 BCE
+
+- `return.mjs` holds it. The second Temple is drawn by the first Temple's own builders through a stage that leaves out bronze, gold and carving and lays a row of timber after every three rows of stone (Ezra 6). Its size and look are ours;
+  the books give almost nothing. The year is chosen for the letter from Elephantine, dated 25 November 407 BCE, now in Berlin.
+- Found in the ground: people living in the ruined great house on the Givati dig, their fish bones, the jug with the face of Bes, the seal with false letters; the tower on the ridge and the two dogs under it. Ours: the roofs, the yard, the
+  porch where the letter is read, every person.
+- Argued: when this Temple was finished, how small the town was, and whether the wall on the ridge is Nehemiah's. The wall can be switched off (`ridge`, `open`).
+- Both voices about the foreign wives stand at one stop. The high priest, Ezra and Nehemiah are spoken of and not shown. Nobody is made the villain: the debts and the letting go of the debts are told together.
+- `python3 tools/places/backs.py <place> [phase]` lists what a visitor would see from behind and surfaces that lie in the same spot. Causes found here: a wall with a free end needs `ends` (masonry.mjs), and two walls of dressed stone must not
+  both reach the corner (`ashlar` now stops 2 cm short).
+- If a figure's size is changed, delete its files in the figures' cache folder first: stored cloth of another size stops the program.
+
+## One Hill, the eighth age: the feast of lights, told as December 164 BCE
+
+- `lights.mjs` holds it. The plain second Temple stands again, taken back: scorched gate, bushes in the court, a new altar of whole stones, a lampstand seen through the open curtain. The Temple is known here from the books of the Maccabees
+  and from Josephus only; the lampstand has the shape on a coin struck about 120 years later. No find of the building.
+- Found in the ground: the thick wall, the tower and the slope by the old ditch, bullets and points; the burnt house of dressed stone, two small gold rings, an earring, a bead. The gold is shown six times larger, and the place says so.
+- Argued: where the fortress of the king stood (`by-the-ditch`, `elsewhere`; at least nine places have been named) and what the ban was about. On the second reading the fortress is not drawn.
+- Told together: the ban and its dead, the sons lost by the other army, the people of the city who held with the king and were struck down, the peace of 141, the burning of the Samaritans' holy place by the victors' own family, and Pompey.
+- The small jar of oil is told as what families tell, with the age of the text beside it, and not as a mistake. Judas is named and not shown. Nobody goes into the house: the stop is at the top of the steps.
+- Read the sounds of every sentence before recording: "bullets of lead" was first read as in "to lead" (now in phrases.txt).
+
+## One Hill, the ninth age: Herod's Temple in the time of Jesus, about 30 CE
+
+- `herod.mjs` holds it, with its own ground (`cuts`, handed to land.mjs by `shape`): the platform hides the hill, and streets and squares lie on fill. Found: the four walls, the southern stairs and gates, the spring of Robinson's arch and its pier,
+  the street, the stones that warn strangers, the stone of the trumpets, pieces of columns and cut floors. Of the house nothing was found that is agreed on: its measures are the Mishnah's (Middot), its splendour is Josephus'.
+- They differ: altar 32 cubits (Mishnah) or 50 (Josephus), door 40 by 20 cubits or 70 by 25. We draw the Mishnah's and say so. Three proposals for the place of the house are kept as `readings`.
+- Levels: we fitted twelve, fifteen and twelve steps to the known height of the outer court. So the rock lies inside the foundation of the house, and the stop on the same spot as in every age stands beside its southern wall.
+- Jesus is told in the words of the gospels and of Josephus, with their dates and doubts, and never drawn; nor are Pilate and Hillel. A Roman governor puts him to death: the guide blames no people. Of thousands crucified, one is named.
+- Peace has its own places: Hillel's answer, the daily sacrifice for the emperor, the necks laid bare, the full tables of the feast.
+- `laid` lays any plain wall in blocks, `flags` a floor in slabs, `column` a Corinthian column of any size, `letters` writes Greek on a wall. The crowd is made of simple figures (`figure`), meant for some metres away; those at the stops are in `herod_people.py`.
+- `upright` on a stop is the longer lens for a phone held upright, as `lens` is for a wide screen.
+
+## One Hill, the tenth age: the fire of 70 CE, late autumn
+
+- `ashes.mjs` builds `herod.mjs` again through a stand-in stage (`ruin`): each part keeps its place, and a height map (`left`, `houseLeft`) decides what still stands. So the ruin fits the Temple before it, stone for stone, and a change there comes through here.
+- Found: the heap in the western street, the stone "to the place of trumpeting", the drain with its pots, lamps and sword, the burnt house with the weight of the son of Kathros and the spear, the lowest courses of the walls. Ours: how high each wall was left, the soldiers' post, the shelter of the five who are left, their faces.
+- Argued and kept as `readings`: who threw the stones down (soldiers in 70, or the earthquake of 363), and where the Tenth Legion camped. Said by the guide: Josephus and Sulpicius Severus disagree on what Titus wanted; the number of the dead is Josephus' million or, for scholars today, far fewer.
+- Not shown: anyone dying or dead, the woman whose arm bone lay in the burnt house (her place is left empty), Yohanan ben Zakkai and Joshua. The guide says that Christians later used this fall against Jews, and that a stone says nothing of the kind.
+- Peace has the last word: the saying on deeds of loving kindness, Yavneh, the new village at Shuafat, a lamp and bread.
+- People: `ashes_people.py`. `wrap` hangs a mantle or cloak round a dressed figure, over the head if wanted, and lets it fall in the cloth solver. The faces of the garment below must look outward, or the mantle falls through it. `helmet`, `arms_of` and `shoes` fit a helmet, a soldier's belt and sandals to any figure. Merge small rods into one part: each part is baked by itself.
+
+## One Hill, the eleventh age: Aelia Capitolina, a spring morning about 150 CE
+
+- `aelia.mjs` builds the ruined platform of `ashes.mjs` with `wear.k = .42` (eighty years of carrying stone away) and round it the Roman town. The street runs on a slant: `on(s, v)` gives the spot `s` metres along it and `v` across, `where` the way back, `level` its height.
+- Found: the eastern arch and a tower of the northern gate, some fifty metres of the broad street with its slanting slabs and its shops cut in the rock, arches of the causeway, the small theatre under Wilson's Arch, the stone that Claudia Ionice set for the centurion Fatalis, the base with the name of Antoninus Pius. Ours: the rest of the street's course, most houses, every roof, how far the work had come.
+- Argued and kept as `readings`: two statues on the hill, or a temple of Jupiter (one line of Cassius Dio); where the Tenth Legion camped. Said by the guide: how strict the ban on Jews was, and for how long.
+- Not shown: Akiva and his three companions, Hadrian at work on the war, anyone dying. The war of 132 to 135 is told in numbers that are Dio's and are said to be argued.
+- Peace: a woman's gratitude, a game scratched in the paving, bread, the promise of old people in the sun, and the Mishnah as a way of building.
+- A strip of slabs (`SLANT`) repeats every five metres; `putX(… pitch)` tilts it along the street. Roofs have boards and rafters below (`RAFTER`): a tile seen from beneath is a red sheet.
+- A wall that stands on a raised floor needs its stones down to the next floor once the raised floor is broken: see `innerwall` in `ashes.mjs`, where stones hung in the air.
+- People: `aelia_people.py`. Bronzes: `emperors.py`.
+
+## One Hill, the twelfth age: the Christian city, at the feast of the churches, mid September about 384 CE
+
+- `feast.mjs` builds the churches on Golgotha (steps and columns on the street, the hall with five aisles and its apse of twelve columns, the open court with the rock, the round church over the tomb), an inn, the houses of guests, the churches on Zion and on the Mount of Olives. It stands in Aelia's town: `aelia.mjs` hands over `town`, `summit`, `eastArch` and `street` with a `gap` where the church meets the western street.
+- Found: the lower wall of the round church to eleven metres, the line of its columns, the cuttings of the quarry round the rock, walls of the hall under the later church, pieces of its front on the street, the apse of the hall, the foundations of the churches on the Mount of Olives, the line of Isaiah under Robinson's Arch. Written by people who stood there: Eusebius (gold ceiling, twelve columns with silver bowls, three doors to the sunrise), the traveller of Bordeaux (two statues, a pierced stone), Egeria (the lamps, the curtains, the three languages, the boys' answer, the guards at the wood).
+- Ours: colours of the marble, the patterns of the floors, how the light fell, the small house over the tomb in its details, the inn, which stone is the pierced one, every face.
+- Argued and said by the guide: whether this is the tomb; what happened in 363; when the line of Isaiah was cut (4th to 11th century); what Gregory of Nyssa thought of the pilgrims' city. The dates of Egeria's journey are taken as 381 to 384.
+- Not shown: Jesus (cross and tomb are empty), the yearly day of mourning, the fire of 363. The guide says that Jerome wrote of the mourners without pity, and that building joy on the grief of others is a temptation of every age here.
+- Peace: a bishop who sold silver for bread, three languages at one service, a table for strangers, guests whose feet are washed.
+- Spilled oil on pale stone soon looks like blood: keep the colour of the stone, only darker, with a round edge. Letters set one by one on a surface must be checked for their direction: Hebrew and Arabic run from right to left.
+- A flight (`above`) should keep the subject of the age in view nearly all the way: put `look` on it, not on the place as a whole.
+- People: `feast_people.py`. Its cache (`~/.cache/chronoglobe-places/people-feast`) has to be emptied for a figure whose `bare` or `long` changes, or Blender stops with "invalid next size".
+
+## One Hill, the thirteenth age: when Umar comes, about 638 CE
+
+- `umar.mjs` builds on `feast.mjs`: the western gate with its cross, the chapel before the cave of the dead of 614, the mended church with a sheet on a stand, the inn of the age before with camels and coins, the rock in its pit of rubbish, the first house of prayer of planks and beams, the camp of the seventy families by the southern wall, tents on the Mount of Olives. Its opening tells the storm of 614, so the age runs from 614.
+- Found: the small chapel near the Jaffa Gate with its mosaic (crosses, and the line "for the redemption and salvation of those, God knows their names") and the cave of bones behind it; the gate's place; the rock itself. Written: Strategius (the man Thomas, who buried and counted the dead), Arculf as Adomnan wrote it down (the house of planks, three thousand people), Sebeos, Theophanes, Eutychius, the page from the Cairo Geniza (seventy families).
+- Argued and said by the guide: the number of the dead; whether Jews of the city took part in 614 (one side's voice); how much of Umar's promise is his own wording; who showed him the rock (Jews, the bishop, or Jews who already prayed there); whether Jews were let in at once.
+- Called a story by the guide: Umar and the hour of prayer in the church; Kaab and the rock.
+- Ours: the look of the gate's upper part, the painting in the chapel, the sheet of the promise, how deep the rubbish lay and how the rock lay in it, every beam of the house of prayer, the camp, the tents, every face.
+- Not shown: Umar, Sophronius and Kaab (spoken of, never seen), the storm of 614, anyone dying.
+- Peace: a promise that was kept, an inn that goes on as before, a friend carried home to be buried, seventy families with their scroll, a city that wakes on the morning after.
+- Each of the three traditions remembers its own people as those who knew the rock. The guide gives all three, in the same breath.
+- `dig()` is the height of the pit and the heaps. `open()` cuts the older floor away above it; without it an older floor hides the new shape. A flame needs its ball at 1.40 in its own shape, and is then set 1.40 lower.
+- Camels with one hump: `dromedaries.py` (written into `sculptures.glb`, which all ages share). People: `umar_people.py`.
+
+## One Hill, the fourteenth age: the Dome of the Rock, 692 CE
+
+- `dome.mjs` builds on `umar.mjs`: the old ruins on the hill are gone, a platform with four flights of steps carries the Dome of the Rock, the small dome beside it, a yard where lamps and mats are made, and young olives. `stage(S, false)` in `aelia.mjs` lays the court without the ruins.
+- Known: the plan and nearly all measures (Creswell), the columns of older buildings, the mosaics inside, their writing with the year 72, the bronze on the beams, two copper plates.
+- Ours: the mosaics outside (gone since the sixteenth century), the marble, the painted ceiling of the dome, screen, curtains, lamps and gifts (told by old books), the outline of the platform, the yard, every face.
+- Argued and said by the guide: whether the house was finished or begun in that year; why it was built (pilgrims and Mecca, or the churches); what the small dome was for; why the writing does not speak of the Night Journey.
+- Called a late story by the guide: the melted gold, the scents, the chain.
+- Not shown: Abd al-Malik, Raja, Yazid; the siege of Mecca, told at the last stop because it was the same year.
+- `mosaic.mjs`: flat shapes for walls of mosaic (`Paint`: leaves, scrolls, vases, trees, palms, wings, crowns, jewels), walls with arches, the underside of an arch, and `bend` for round walls. The grain of the cubes is the surface `tesserae` (`burnt.py`).
+- `writing.py` writes `writing.json`, the letters of both lines as flat shapes, from the free font Reem Kufi. The builder's name stands where al-Mamun's stands today; the place file says so. A reader of old Arabic should check it.
+- One whole shell of a ceiling is taken for a solid and turned outwards by `solid.mjs`: build it in gores.
+- People: `dome_people.py`.
+
+## One Hill, the fifteenth age: fallen and mended, 1009 to 1048, told as spring 1047
+
+- `traveller.mjs` builds on `dome.mjs` and `feast.mjs`. It takes the great church of 384 and keeps only low stumps of its hall (`church`, through a proxy that cuts what stands higher), and turns the golden dome into a dome under lead.
+- The guide follows Nasir Khusraw, who came on 5 March 1047 and wrote down what he saw. He is spoken of and never shown.
+- Known: the order of 1009 and the rebuilding, finished about 1048; the fall of the dome in 1016 and its beams of 1022; the earthquake of December 1033; the mosaics and the writing of 1035 on the great arch of the mosque; the letters about the ban that was not spoken.
+- Ours: heights, roofs and most columns of the mosque, the gate of David, the hospital (its place, plan, beds and medicines), the order of the pictures in the church, the graves in the valley, the circle on the Mount of Olives, every face.
+- Argued and said by the guide or the place file: why al-Hakim gave the order; how large the mosque of 1035 was (he counts 280 columns, the plan of seven aisles has room for fewer); what covered the dome in 1047.
+- Named as false by the guide: the charge in France that Jews had caused the order.
+- Two points on a path that are the same made `line` in `land.mjs` answer "not a number", and the town and all grass were missing without an error. `line` now takes such a pair; look at the land from above in a new age.
+- `light.box` reaches west to the church and the hospital (x from -520). Rooms outside the box get no light from lamps or through doors.
+- People: `traveller_people.py`.
+
+## One Hill, the sixteenth age: one shout, 1099 to 1187, told in October 1187
+
+- `ransom.mjs` builds on `traveller.mjs`, `dome.mjs` and `feast.mjs`. A proxy (`less`) leaves out what had gone by then, and the market street is vaulted between y 8 and 62.
+- The guide stands in the days after 2 October 1187 and looks back on eighty-eight years: the killing of July 1099 is told at the same standing spot as every age, and the year 1187 ends with who could pay and who could not.
+- Known: the cross on the dome and its fall, the marble and the iron screen round the rock, the Latin lines on the dome (John of Wuerzburg and Theoderic wrote them down), the church blessed on 15 July 1149 and its front, the rules of the hospital of 1181/82, the price of ten, five and two coins, the pulpit of Nur al-Din and the day Saladin kept the church.
+- Ours: where the cross lay and how it bent, how far the work on the marble had come, the look of the mosque's porch, the hospital's plan, which shop stood where, the table at the gate, every face.
+- Argued and said by the guide or the place file: how many were killed in 1099 and how many were led away in 1187; when the pulpit came.
+- Saladin, Balian, the patriarch, Usama and Fulcher are spoken of and never shown. No killing is shown.
+- The long paving shape `LAY` has to lie with its y along a slope: `tilt` lifts the far side (y) before the turn. The western street had it across from 384 on, so half of every strip lay under the earth; mended in `feast.mjs` for all five ages.
+- A cut in the ground works only where the grid of `land.mjs` is fine enough. A raw cell that lies across the border of two zones stays coarse: let one zone cover both.
+- People: `ransom_people.py`.
+
+## One Hill, the seventeenth age: a pool of quiet water, 1188 to 1516, told in the summer of 1483
+
+- `mamluk.mjs` builds on `ransom.mjs`, `traveller.mjs`, `dome.mjs` and `feast.mjs`, with a proxy (`less`) as before. The valley has filled up, so `cuts` lifts the ground under the cotton market.
+- Three people who were there carry the guide: Felix Fabri (1483), Mujir al-Din (about 1496) and Obadiah of Bertinoro (1488). The years between 1187 and 1483 are told at a wall that was pulled down in 1219.
+- Known: the fountain of Qaytbay with its measures, the school as it was seen when new, the market of the cotton merchants (1336/37), four minarets, the locked church and its keepers, the long synagogue with its four old columns and its well, the list of a dying glazier (1391), a city without walls.
+- Ours: the plan, height and stairs of the school and which wall was not finished, all goods, the lane, court and houses in the south, the cupboard for the scrolls, where pieces of the walls lay, where the old guide sat, every face.
+- Argued and said: the numbers of 1244; whether this hall was the first synagogue of Nahmanides. Felix Fabri insults Islam in many places and Mujir al-Din was against the synagogue: the sources say so, and the guide does not repeat it.
+- Qaytbay, Felix Fabri and Obadiah are spoken of and never shown, nor are the crowd of 1474 and the riders of 1244.
+- No new surface: colours on surfaces that were there. Roof tiles are pale in this age, as most roofs were flat and of stone.
+- People: `mamluk_people.py`, with wound turbans (`turban`).
+
+## One Hill, the eighteenth age: the day they all prayed for rain, 1517 to 1865, told on a morning in May 1865
+
+- The last age that can be walked. What came after is still remembered by living people, so it will be a dated record and not a scene.
+- `rain.mjs` builds on `mamluk.mjs`, `ransom.mjs`, `traveller.mjs`, `dome.mjs` and `feast.mjs`, with a proxy (`less`) as before.
+- The thread is water: the survey of 1864/65 was made because the water of the city made people ill, and it measured the cisterns under the hill.
+- Known: Suleiman's wall (1537 to 1541) and the gate with four animals; the tiles of the Dome; Hurrem's kitchen (deed of 1552) with five cauldrons of which one was in use about 1860; the lane at the Western Wall, about 28 by 3.5 m; the ladder, already on a picture of 1728, and the church after the fire of 1808; the Hurva synagogue, opened in 1864; the drought and the prayers of December 1855, as James Finn wrote them down.
+- Ours: the patterns of the tiles, colours and furniture of the kitchen and the synagogue, where their doors stood, where the camera and the theodolite stood, every face.
+- Argued and said: whether the animals are lions or panthers; why Suleiman built the wall; who owns the ladder; how many people lived here; whether all cisterns are joined.
+- The pasha, the rabbis, the consul, Captain Wilson and Sergeant McDonald are spoken of. The soldiers that are shown are nobody's portrait.
+- A flame is drawn about one metre above its own point (`LIFT` in `rain.mjs`): put it that much lower, or the fire burns above the pot.
+- No new surface: colours on surfaces that were there.
+- People: `rain_people.py`, with red caps, branches, bowls and books, and `rain_west.py`, three men of the survey in straight trousers, which borrows the clothes tools of Notre-Dame. Both write into one work folder; `rain_people.py pack` joins them into two companies, `crew-rain` and `crew-hearth`.
+
+## One Hill, after the last age: the record since 1865, and Today
+
+- `record.json` holds 37 dated entries, 1892 to the end of 2026, and the words of the page Today. They are written by hand; the numbers of both sides stand in the same entry, where sources differ both numbers are given, and where the sides tell it differently both are told.
+- The same plain words for everyone: killed, hurt, made to leave, burned, rebuilt. No word that belongs to one side; `tests/test_one_hill.py` looks for them.
+- A leaf marks a good or a quiet day: about every third entry, and the first and the last.
+- Labels follow the rule of the site: confirmed only where we opened a primary or scholarly source; "not yet checked" where we have read only a general page or a newspaper.
+- Today shows the hill from the Mount of Olives as thin lines, with no flags and no people, drawn from the directions in our model of 1865 and not from a photograph. The visitor may draw on it. The drawing is never stored and never sent.
+- To check before it goes live: a Palestinian and an Israeli historian should read the record line by line. Weakest: the losses of 1917 on the Ottoman side (we found no number to trust), the riots of 1920, April 1948, and the days of July 2017.
 
 ## Shushtar: sources and what still needs checking
 
