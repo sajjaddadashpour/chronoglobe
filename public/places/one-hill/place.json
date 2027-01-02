@@ -5,7 +5,7 @@
  "slug": "one-hill",
  "name": "One Hill",
  "site": "Jerusalem",
- "summary": "The hill of Jerusalem from the beginning. First the bare hill, about 7000 BCE. Then the first town by the spring, about 1780 BCE. Then the town of about 1350 BCE, whose ruler wrote to Pharaoh. Then the time of David, about 1000 BCE. Then the first Temple, told as about 950 BCE. Then the last city before Babylon, about 600 BCE, and the same streets after the fire, 586 BCE. Then the return and the second Temple, 407 BCE. Then the feast of lights, 164 BCE. Then Herod’s Temple in the time of Jesus, about 30 CE. Then the fire of the year 70, and what was carried away from it. Then the Roman town of Aelia, on a quiet morning after another war. Then the Christian city, on the first morning of a feast, about 384 CE. Then the year when Umar comes, about 638 CE, and the rock is dug free.",
+ "summary": "The hill of Jerusalem from the beginning. First the bare hill, about 7000 BCE. Then the first town by the spring, about 1780 BCE. Then the town of about 1350 BCE, whose ruler wrote to Pharaoh. Then the time of David, about 1000 BCE. Then the first Temple, told as about 950 BCE. Then the last city before Babylon, about 600 BCE, and the same streets after the fire, 586 BCE. Then the return and the second Temple, 407 BCE. Then the feast of lights, 164 BCE. Then Herod’s Temple in the time of Jesus, about 30 CE. Then the fire of the year 70, and what was carried away from it. Then the Roman town of Aelia, on a quiet morning after another war. Then the Christian city, on the first morning of a feast, about 384 CE. Then the year when Umar comes, about 638 CE, and the rock is dug free. Then a dome of gold over the rock, 692 CE.",
  "reviewed": "2026-12-30",
  "frame": {
   "_doc": "Zero is the top of the rock, 743.7 m above the sea.",
@@ -636,7 +636,7 @@
    "id": "umar",
    "name": "When Umar comes",
    "from": 614,
-   "to": null,
+   "to": 690,
    "year": 638,
    "date": "About 638 CE, an afternoon in spring",
    "text": "The city has opened its gate to a new army and a young faith, by agreement. On the hill, earth is carried away in cloaks and baskets, and the rock sees the light again.",
@@ -695,6 +695,59 @@
    ],
    "picture": "ages/umar.webp",
    "invite": "a city that opens its gate, and a rock that sees the light again"
+  },
+  {
+   "id": "dome",
+   "name": "A dome over the rock",
+   "from": 691,
+   "to": null,
+   "year": 692,
+   "date": "692 CE, a morning in spring",
+   "text": "A caliph has set a house of gold and glass over the bare rock. It is the oldest great building of Islam that still stands.",
+   "start": {
+    "at": [
+     47,
+     -60.5
+    ],
+    "look": [
+     0,
+     0,
+     10
+    ],
+    "above": {
+     "from": [
+      238,
+      -205,
+      112
+     ],
+     "look": [
+      0,
+      0,
+      9
+     ],
+     "r": 330,
+     "secs": 17,
+     "by": [
+      [
+       190,
+       -90,
+       84
+      ],
+      [
+       122,
+       -84,
+       46
+      ]
+     ]
+    }
+   },
+   "sources": [
+    "creswell-dome",
+    "dome-writing",
+    "mourad-dome"
+   ],
+   "picture": "ages/dome.webp",
+   "invite": "a house of gold and glass over the bare rock"
   }
  ],
  "evidence_kinds": {
@@ -757,7 +810,8 @@
     "ashes": "standing",
     "aelia": "standing",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    },
    "dates": "reconstructed"
   },
@@ -800,7 +854,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    },
    "dates": "reconstructed"
   },
@@ -838,7 +893,8 @@
     "ashes": "standing",
     "aelia": "standing",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    },
    "why": "Beds of this limestone are certain. Which ones stood bare is not known."
   },
@@ -882,7 +938,8 @@
     "ashes": "standing",
     "aelia": "standing",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    },
    "dates": "reconstructed"
   },
@@ -924,7 +981,8 @@
     "ashes": "absent",
     "aelia": "standing",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    },
    "readings": [
     {
@@ -976,7 +1034,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    },
    "why": "The tree is well attested 5 kilometres away. On this hill nobody has found it."
   },
@@ -1010,7 +1069,8 @@
     "ashes": "absent",
     "aelia": "standing",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    },
    "why": "It follows the plants of today."
   },
@@ -1048,7 +1108,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    },
    "why": "It follows the plants of today."
   },
@@ -1086,7 +1147,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -1119,7 +1181,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    },
    "why": "Every village of this age kept animals. These are ours."
   },
@@ -1158,7 +1221,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    },
    "why": "No picture of a person from this town is known. The clothes follow a painting in Egypt."
   },
@@ -1193,7 +1257,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    },
    "why": "The town is well attested. The smoke of this morning is ours."
   },
@@ -1238,7 +1303,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    },
    "readings": [
     {
@@ -1300,7 +1366,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    },
    "readings": [
     {
@@ -1358,7 +1425,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    },
    "dates": "reconstructed"
   },
@@ -1392,7 +1460,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    },
    "why": "On a slope this steep there must have been terraces and steps. Where they ran is not known."
   },
@@ -1431,7 +1500,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    },
    "why": "Only pieces of walls and floors are left in this town. The houses follow the village in the next valley."
   },
@@ -1465,7 +1535,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    },
    "why": "The kinds of things are known from villages of this age. Which house had what is not known."
   },
@@ -1503,7 +1574,8 @@
     "ashes": "absent",
     "aelia": "standing",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    },
    "why": "People here lived from their fields. Where they lay is not known."
   },
@@ -1547,7 +1619,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -1580,7 +1653,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -1623,7 +1697,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -1663,7 +1738,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    },
    "readings": [
     {
@@ -1740,7 +1816,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -1784,7 +1861,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    },
    "dates": "reconstructed"
   },
@@ -1819,7 +1897,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -1862,7 +1941,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -1956,7 +2036,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -1998,7 +2079,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -2039,7 +2121,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -2075,7 +2158,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -2110,7 +2194,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -2148,7 +2233,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -2187,7 +2273,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -2227,7 +2314,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -2262,7 +2350,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -2298,7 +2387,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -2332,7 +2422,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -2370,7 +2461,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -2419,7 +2511,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -2463,7 +2556,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -2511,7 +2605,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -2551,7 +2646,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -2585,7 +2681,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -2627,7 +2724,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -2666,7 +2764,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -2711,7 +2810,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -2748,7 +2848,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -2782,7 +2883,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -2824,7 +2926,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -2858,7 +2961,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -2897,7 +3001,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -2960,7 +3065,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -2999,7 +3105,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -3039,7 +3146,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -3075,7 +3183,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -3115,7 +3224,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -3150,7 +3260,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -3185,7 +3296,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -3219,7 +3331,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -3260,7 +3373,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -3300,7 +3414,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -3367,7 +3482,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -3408,7 +3524,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -3442,7 +3559,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -3476,7 +3594,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -3510,7 +3629,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -3554,7 +3674,8 @@
     "ashes": "ruin",
     "aelia": "ruin",
     "feast": "ruin",
-    "umar": "ruin"
+    "umar": "ruin",
+    "dome": "ruin"
    }
   },
   {
@@ -3590,7 +3711,8 @@
     "ashes": "ruin",
     "aelia": "ruin",
     "feast": "ruin",
-    "umar": "ruin"
+    "umar": "ruin",
+    "dome": "ruin"
    }
   },
   {
@@ -3630,7 +3752,8 @@
     "ashes": "standing",
     "aelia": "standing",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -3666,7 +3789,8 @@
     "ashes": "standing",
     "aelia": "standing",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -3701,7 +3825,8 @@
     "ashes": "standing",
     "aelia": "standing",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -3736,7 +3861,8 @@
     "ashes": "standing",
     "aelia": "standing",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -3775,7 +3901,8 @@
     "ashes": "ruin",
     "aelia": "ruin",
     "feast": "ruin",
-    "umar": "ruin"
+    "umar": "ruin",
+    "dome": "ruin"
    }
   },
   {
@@ -3816,7 +3943,8 @@
     "ashes": "ruin",
     "aelia": "ruin",
     "feast": "ruin",
-    "umar": "ruin"
+    "umar": "ruin",
+    "dome": "ruin"
    }
   },
   {
@@ -3850,7 +3978,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3886,7 +4015,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3922,7 +4052,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3959,7 +4090,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    },
    "dates": "reconstructed"
   },
@@ -3995,7 +4127,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -4036,7 +4169,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -4075,7 +4209,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    },
    "dates": "reconstructed"
   },
@@ -4115,7 +4250,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    },
    "dates": "reconstructed"
   },
@@ -4155,7 +4291,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    },
    "dates": "reconstructed"
   },
@@ -4220,7 +4357,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -4258,7 +4396,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    },
    "dates": "reconstructed"
   },
@@ -4293,7 +4432,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    },
    "dates": "reconstructed"
   },
@@ -4329,7 +4469,8 @@
     "ashes": "standing",
     "aelia": "standing",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -4369,7 +4510,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    },
    "dates": "reconstructed"
   },
@@ -4405,7 +4547,8 @@
     "ashes": "ruin",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -4443,7 +4586,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -4477,7 +4621,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -4511,7 +4656,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -4547,7 +4693,8 @@
     "ashes": "ruin",
     "aelia": "ruin",
     "feast": "ruin",
-    "umar": "ruin"
+    "umar": "ruin",
+    "dome": "absent"
    }
   },
   {
@@ -4582,7 +4729,8 @@
     "ashes": "ruin",
     "aelia": "ruin",
     "feast": "ruin",
-    "umar": "ruin"
+    "umar": "ruin",
+    "dome": "absent"
    }
   },
   {
@@ -4617,7 +4765,8 @@
     "ashes": "ruin",
     "aelia": "ruin",
     "feast": "ruin",
-    "umar": "ruin"
+    "umar": "ruin",
+    "dome": "ruin"
    }
   },
   {
@@ -4671,7 +4820,8 @@
     "ashes": "ruin",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -4711,7 +4861,8 @@
     "ashes": "standing",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -4748,7 +4899,8 @@
     "ashes": "ruin",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -4782,7 +4934,8 @@
     "ashes": "standing",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -4821,7 +4974,8 @@
     "ashes": "standing",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -4878,7 +5032,8 @@
     "ashes": "standing",
     "aelia": "standing",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -4917,7 +5072,8 @@
     "ashes": "standing",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -4951,7 +5107,8 @@
     "ashes": "standing",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -4991,7 +5148,8 @@
     "ashes": "ruin",
     "aelia": "ruin",
     "feast": "ruin",
-    "umar": "ruin"
+    "umar": "ruin",
+    "dome": "absent"
    }
   },
   {
@@ -5030,7 +5188,8 @@
     "ashes": "standing",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -5070,7 +5229,8 @@
     "ashes": "absent",
     "aelia": "standing",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -5106,7 +5266,8 @@
     "ashes": "absent",
     "aelia": "standing",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -5146,7 +5307,8 @@
     "ashes": "absent",
     "aelia": "standing",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -5186,7 +5348,8 @@
     "ashes": "absent",
     "aelia": "standing",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -5221,7 +5384,8 @@
     "ashes": "absent",
     "aelia": "standing",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -5257,7 +5421,8 @@
     "ashes": "absent",
     "aelia": "standing",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -5325,7 +5490,8 @@
     "ashes": "absent",
     "aelia": "standing",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -5359,7 +5525,8 @@
     "ashes": "absent",
     "aelia": "standing",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "absent"
    }
   },
   {
@@ -5393,7 +5560,8 @@
     "ashes": "absent",
     "aelia": "standing",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "absent"
    }
   },
   {
@@ -5427,7 +5595,8 @@
     "ashes": "absent",
     "aelia": "standing",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -5467,7 +5636,8 @@
     "ashes": "absent",
     "aelia": "standing",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -5502,7 +5672,8 @@
     "ashes": "absent",
     "aelia": "standing",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -5559,7 +5730,8 @@
     "ashes": "absent",
     "aelia": "standing",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -5595,7 +5767,8 @@
     "ashes": "absent",
     "aelia": "standing",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -5634,7 +5807,8 @@
     "ashes": "absent",
     "aelia": "standing",
     "feast": "absent",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -5674,7 +5848,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -5713,7 +5888,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -5757,7 +5933,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -5792,7 +5969,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "standing",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -5830,7 +6008,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "standing",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -5869,7 +6048,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -5908,7 +6088,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -5942,7 +6123,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -5982,7 +6164,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -6021,7 +6204,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -6060,7 +6244,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -6098,7 +6283,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -6132,7 +6318,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -6166,7 +6353,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "standing",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -6206,7 +6394,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "standing",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -6241,7 +6430,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "standing",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -6281,7 +6471,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "absent"
    }
   },
   {
@@ -6315,7 +6506,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -6354,7 +6546,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -6393,7 +6586,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -6427,7 +6621,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "standing",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -6461,7 +6656,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "standing",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -6499,7 +6695,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "standing",
-    "umar": "absent"
+    "umar": "absent",
+    "dome": "absent"
    }
   },
   {
@@ -6539,7 +6736,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -6574,7 +6772,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -6610,7 +6809,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -6645,7 +6845,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -6681,7 +6882,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "absent"
    }
   },
   {
@@ -6716,7 +6918,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "absent"
    }
   },
   {
@@ -6755,7 +6958,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "absent"
    }
   },
   {
@@ -6789,7 +6993,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "absent"
    }
   },
   {
@@ -6823,7 +7028,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "absent"
    }
   },
   {
@@ -6857,7 +7063,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "absent"
    }
   },
   {
@@ -6897,7 +7104,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "absent"
    }
   },
   {
@@ -6931,7 +7139,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "absent"
    }
   },
   {
@@ -6971,7 +7180,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -7005,7 +7215,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "standing"
    }
   },
   {
@@ -7043,7 +7254,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "absent"
    }
   },
   {
@@ -7077,7 +7289,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "absent"
    }
   },
   {
@@ -7111,7 +7324,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "absent"
    }
   },
   {
@@ -7149,7 +7363,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "absent"
    }
   },
   {
@@ -7187,7 +7402,8 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "absent"
    }
   },
   {
@@ -7221,7 +7437,841 @@
     "ashes": "absent",
     "aelia": "absent",
     "feast": "absent",
-    "umar": "standing"
+    "umar": "standing",
+    "dome": "absent"
+   }
+  },
+  {
+   "id": "rock-dome",
+   "building": "land",
+   "name": "The Dome of the Rock",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "An eight-sided house round the rock: an outer wall, an inner octagon, and a ring of piers and columns that carries the dome.",
+   "assumed": [
+    "The marble on the walls, the patterns in the windows, the painted beams and the parapet’s colours.",
+    "The mosaic of the inner walls is later in parts; we show the first design all round."
+   ],
+   "sources": [
+    {
+     "id": "creswell-dome",
+     "says": "Plan, heights and measures."
+    },
+    {
+     "id": "mourad-dome",
+     "says": "Ready by about 692."
+    }
+   ],
+   "why": "The same walls and piers still stand, and people pray there today.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "standing"
+   }
+  },
+  {
+   "id": "golden-dome",
+   "building": "land",
+   "name": "The dome",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A dome of wood with plates of gilt brass.",
+   "assumed": [
+    "Its exact curve. The first one fell in an earthquake in 1016."
+   ],
+   "sources": [
+    {
+     "id": "creswell-dome",
+     "says": "Two shells of wood; a writer of 913 counts 10,210 plates of gilt brass."
+    },
+    {
+     "id": "le-strange-dome",
+     "says": "The gold that was left over was melted for it."
+    }
+   ],
+   "why": "The plates of today were given in 1994.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "standing"
+   }
+  },
+  {
+   "id": "dome-ceiling",
+   "building": "land",
+   "name": "The dome from below",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Painted and gilt wood with ribs.",
+   "assumed": [
+    "All of its pattern. The ceiling of today is much younger."
+   ],
+   "sources": [
+    {
+     "id": "creswell-dome",
+     "says": "The inner side was renewed several times."
+    }
+   ],
+   "why": "What the first visitors saw above them is lost.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "standing"
+   }
+  },
+  {
+   "id": "dome-columns",
+   "building": "land",
+   "name": "Columns from older buildings",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Twenty-eight columns of many kinds of stone, in two rings.",
+   "assumed": [
+    "Which colour stands where. Our capitals are all of one kind."
+   ],
+   "sources": [
+    {
+     "id": "creswell-dome",
+     "says": "Columns and capitals of older buildings; one capital bears a cross."
+    }
+   ],
+   "why": "They still carry the arches.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "standing"
+   }
+  },
+  {
+   "id": "dome-beams",
+   "building": "land",
+   "name": "Beams in gilt bronze",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Long beams over the columns of the octagon, covered with bronze: vines, leaves and grapes.",
+   "assumed": [
+    "The exact pattern of each beam."
+   ],
+   "sources": [
+    {
+     "id": "creswell-dome",
+     "says": "Plates of bronze, worked from behind, with vines and grapes, gold on green and black."
+    }
+   ],
+   "why": "The plates are still in place.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "standing"
+   }
+  },
+  {
+   "id": "dome-mosaics",
+   "building": "land",
+   "name": "Gardens of glass",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Vines out of vases, palms, trees, jewels, wings and crowns, in cubes of glass, gold and pearl shell.",
+   "assumed": [
+    "Each scene is simplified. Ours repeat; the real ones do not."
+   ],
+   "sources": [
+    {
+     "id": "creswell-dome",
+     "says": "No person and no animal. Jewels and crowns are on the faces that look to the rock."
+    }
+   ],
+   "why": "The greatest wall mosaics left from that whole age.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "standing"
+   }
+  },
+  {
+   "id": "dome-outside",
+   "building": "land",
+   "name": "Mosaic on the outer walls",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Trees, palms and vines on gold.",
+   "assumed": [
+    "All of the design. Only the fact is known."
+   ],
+   "sources": [
+    {
+     "id": "creswell-dome",
+     "says": "The walls outside were covered in mosaic until tiles took its place in the sixteenth century."
+    }
+   ],
+   "why": "Today blue tiles cover these walls.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "standing"
+   }
+  },
+  {
+   "id": "dome-writing",
+   "building": "land",
+   "name": "The writing in gold",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "Two lines of Arabic, gold on blue, all round the octagon.",
+   "assumed": [
+    "The shapes of the letters follow a font, not the wall itself.",
+    "We wrote the builder’s name, Abd al-Malik, where al-Mamun’s stands today.",
+    "A reader of old Arabic should check it."
+   ],
+   "sources": [
+    {
+     "id": "dome-writing",
+     "says": "The words, the year 72, and the changed name."
+    }
+   ],
+   "why": "One of the oldest dated writings of Islam.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "standing"
+   }
+  },
+  {
+   "id": "dome-doors",
+   "building": "land",
+   "name": "Four doors",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A door to each side of the world, with a porch on two columns. Over the eastern and the northern one hangs a plate of copper.",
+   "assumed": [
+    "The porches’ look, the door leaves. The lines on our plates are marks, not words."
+   ],
+   "sources": [
+    {
+     "id": "creswell-dome",
+     "says": "Four doors with porches, and lintels covered with gilt bronze."
+    },
+    {
+     "id": "copper-plates",
+     "says": "The words of the plates."
+    }
+   ],
+   "why": "The plates are kept in the museum on the hill.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "standing"
+   }
+  },
+  {
+   "id": "dome-curtains",
+   "building": "land",
+   "name": "Curtains",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Heavy curtains between the columns, drawn aside.",
+   "assumed": [
+    "Their colours and how they hung."
+   ],
+   "sources": [
+    {
+     "id": "elad-service",
+     "says": "Curtains were let down while the rock was scented, and raised for the people."
+    }
+   ],
+   "why": "Cloth does not last. Books remember it.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "standing"
+   }
+  },
+  {
+   "id": "dome-floor",
+   "building": "land",
+   "name": "A floor of many marbles",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Slabs of marble in rings.",
+   "assumed": [
+    "All of it."
+   ],
+   "sources": [
+    {
+     "id": "creswell-dome",
+     "says": "The first floor is not known."
+    }
+   ],
+   "why": "Carpets cover the floor today.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "standing"
+   }
+  },
+  {
+   "id": "dome-lamps",
+   "building": "land",
+   "name": "Lamps and censers",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Small glass lamps on hoops, and vessels for incense.",
+   "assumed": [
+    "Their shape and number."
+   ],
+   "sources": [
+    {
+     "id": "elad-service",
+     "says": "Lamps burned here, and incense filled the dome."
+    }
+   ],
+   "why": "The Jews of the city made the glass, an old book says.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "standing"
+   }
+  },
+  {
+   "id": "chain-gifts",
+   "building": "land",
+   "name": "Gifts on a chain",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A pearl, a pair of ram’s horns and a crown.",
+   "assumed": [
+    "Their look and how they hung."
+   ],
+   "sources": [
+    {
+     "id": "le-strange-dome",
+     "says": "A great pearl, the horns of Abraham’s ram, and the crown of the king of Persia hung from a chain in the middle of the dome."
+    }
+   ],
+   "why": "They were taken to Mecca some sixty years later, the same books say.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "standing"
+   }
+  },
+  {
+   "id": "rock-screen",
+   "building": "land",
+   "name": "A low screen",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Dark wood with small beads of ivory, round the rock.",
+   "assumed": [
+    "All of its pattern."
+   ],
+   "sources": [
+    {
+     "id": "elad-service",
+     "says": "A screen of ebony round the rock."
+    }
+   ],
+   "why": "A screen of wood still stands round the rock.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "standing"
+   }
+  },
+  {
+   "id": "chain-dome",
+   "building": "land",
+   "name": "The small dome",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "An open dome on seventeen columns.",
+   "assumed": [
+    "The covering of the roofs and the mosaic."
+   ],
+   "sources": [
+    {
+     "id": "chain-dome",
+     "says": "Six columns within, eleven without."
+    }
+   ],
+   "why": "It still stands a few steps to the east, and its purpose is still argued.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "standing"
+   }
+  },
+  {
+   "id": "left-gold",
+   "building": "land",
+   "name": "The gold that was left",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Three chests, gold coins, and thin plates of gilt brass.",
+   "assumed": [
+    "All of it. Whether the story is true."
+   ],
+   "sources": [
+    {
+     "id": "elad-service",
+     "says": "A hundred thousand gold coins were left over."
+    },
+    {
+     "id": "le-strange-dome",
+     "says": "They were melted and spread on the dome."
+    }
+   ],
+   "why": "The story was written down more than three hundred years later.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "standing"
+   }
+  },
+  {
+   "id": "dome-platform",
+   "building": "land",
+   "name": "The platform round the dome",
+   "evidence": "reconstructed",
+   "label": "debated",
+   "what": "A raised stone floor with stairs on its four sides.",
+   "assumed": [
+    "Its outline in this year, its stairs and its kerb."
+   ],
+   "sources": [
+    {
+     "id": "le-strange-dome",
+     "says": "In 903 a writer saw a platform with six flights of steps."
+    }
+   ],
+   "why": "The platform of today is larger and has eight stairs.",
+   "dates": "reconstructed",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "standing"
+   }
+  },
+  {
+   "id": "dome-court",
+   "building": "land",
+   "name": "The great court, cleared",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Paving, and a plain wall along the edge.",
+   "assumed": [
+    "The paving, and how far the clearing had come in this year."
+   ],
+   "sources": [
+    {
+     "id": "mourad-dome",
+     "says": "The great mosque and the palaces came later."
+    }
+   ],
+   "why": "The whole court is called the Noble Sanctuary, and it is also the Temple Mount.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "standing"
+   }
+  },
+  {
+   "id": "court-trees",
+   "building": "land",
+   "name": "Young olive trees",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Olive trees in the court.",
+   "assumed": [
+    "Every tree."
+   ],
+   "sources": [
+    {
+     "id": "le-strange-dome",
+     "says": "Later visitors tell of trees in the court."
+    }
+   ],
+   "why": "Olives stand there today.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "standing"
+   }
+  },
+  {
+   "id": "lamp-yard",
+   "building": "land",
+   "name": "Lamps and mats",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Two cloths on poles: under one, a small furnace and glass; under the other, mats of palm leaf.",
+   "assumed": [
+    "All of it, and that the work was done here and not in the town."
+   ],
+   "sources": [
+    {
+     "id": "elad-service",
+     "says": "Jews made the lamps and lit them; Christians wove the mats and swept. Neither paid the tax."
+    }
+   ],
+   "why": "Their children had the work after them.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "standing"
+   }
+  },
+  {
+   "id": "left-cubes",
+   "building": "land",
+   "name": "Cubes of glass",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Trays with small cubes: gold, green, blue, red, pearl.",
+   "assumed": [
+    "All of it."
+   ],
+   "sources": [
+    {
+     "id": "creswell-dome",
+     "says": "Cubes of glass and stone, gold leaf under glass, and mother-of-pearl."
+    }
+   ],
+   "why": "Over a million of them still shine on the walls inside.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "standing"
+   }
+  },
+  {
+   "id": "dome-visitors",
+   "building": "land",
+   "name": "People on a morning",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "Visitors on the platform and under the dome.",
+   "assumed": [
+    "Every one of them."
+   ],
+   "sources": [
+    {
+     "id": "elad-service",
+     "says": "On the open days the people came running."
+    }
+   ],
+   "why": "No one counted them.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "standing"
+   }
+  },
+  {
+   "id": "dome-neighbours",
+   "building": "land",
+   "name": "People close by",
+   "evidence": "illustration",
+   "label": "unconfirmed-lead",
+   "what": "A man with a censer, an accountant, a mosaic worker, a lamp maker, a mat weaver, a doorkeeper, a woman on a visit, a child.",
+   "assumed": [
+    "Every face, body, dress and pose."
+   ],
+   "sources": [
+    {
+     "id": "elad-service",
+     "says": "Those who served here: Muslims, Jews and Christians."
+    }
+   ],
+   "why": "All of them are ours. Abd al-Malik, Raja and Yazid are only spoken of.",
+   "phases": {
+    "hill": "absent",
+    "town": "absent",
+    "letters": "absent",
+    "threshing": "absent",
+    "temple": "absent",
+    "city": "absent",
+    "fallen": "absent",
+    "return": "absent",
+    "lights": "absent",
+    "herod": "absent",
+    "ashes": "absent",
+    "aelia": "absent",
+    "feast": "absent",
+    "umar": "absent",
+    "dome": "standing"
    }
   }
  ],
@@ -7481,6 +8531,20 @@
     "avni-614",
     "expelled-630"
    ]
+  },
+  {
+   "name": "Abd al-Malik, Raja and Yazid",
+   "why": "The caliph and the two men who had charge of the work. No likeness of them from this building is known, so they are only spoken of.",
+   "sources": [
+    "elad-service"
+   ]
+  },
+  {
+   "name": "The siege of Mecca",
+   "why": "It happened in the same year, 1,200 kilometres away. We tell of it on the Mount of Olives and show nothing.",
+   "sources": [
+    "siege-692"
+   ]
   }
  ],
  "marks": [],
@@ -7614,7 +8678,30 @@
   "desert-tents",
   "hill-workers",
   "city-folk",
-  "umar-neighbours"
+  "umar-neighbours",
+  "rock-dome",
+  "golden-dome",
+  "dome-ceiling",
+  "dome-columns",
+  "dome-beams",
+  "dome-mosaics",
+  "dome-outside",
+  "dome-writing",
+  "dome-doors",
+  "dome-curtains",
+  "dome-floor",
+  "dome-lamps",
+  "chain-gifts",
+  "rock-screen",
+  "chain-dome",
+  "left-gold",
+  "dome-platform",
+  "dome-court",
+  "court-trees",
+  "lamp-yard",
+  "left-cubes",
+  "dome-visitors",
+  "dome-neighbours"
  ],
  "finds": [],
  "music": [],
@@ -7838,7 +8925,8 @@
   "ashes": [],
   "aelia": [],
   "feast": [],
-  "umar": []
+  "umar": [],
+  "dome": []
  },
  "path": {
   "hill": [
@@ -14481,6 +15569,534 @@
     "lens": 1.9,
     "upright": 1.1
    }
+  ],
+  "dome": [
+   {
+    "title": "Gold over the rock",
+    "at": [
+     40,
+     -52
+    ],
+    "look": [
+     0,
+     0,
+     11
+    ],
+    "via": [],
+    "elements": [
+     "rock-dome",
+     "golden-dome",
+     "dome-outside",
+     "dome-platform",
+     "court-trees"
+    ],
+    "text": "Jerusalem, in the year seventy-two of the Muslim calendar: six hundred and ninety-two. A morning in spring. Where the rock lay open to the sky, a caliph has set a house over it. His name is Abd al-Malik. Look at it: eight sides, walls of marble and glass, and a dome with plates of gold. The people who made it had grown up among churches, and you can see that. But it is not a church. And it is not quite a mosque either. It is a house round a rock, made so that people can walk around it. For more than six hundred years this hill lay in ruins. This morning it shines. And of all the great houses we have seen here, it is the only one that still stands.",
+    "know": "The year 72 is written inside. Whether the work was finished or begun then is argued; most think finished. The mosaic outside is gone, and its pattern here is ours.",
+    "shows": [
+     {
+      "on": "Look at it: eight",
+      "look": [
+       0,
+       0,
+       14
+      ]
+     },
+     {
+      "on": "This morning it shines",
+      "look": [
+       0,
+       0,
+       24
+      ]
+     }
+    ],
+    "lens": 1.0,
+    "upright": 1.0
+   },
+   {
+    "title": "The gold that was left",
+    "at": [
+     42.0,
+     -4.9
+    ],
+    "look": [
+     41.1,
+     -1.3,
+     -1.1
+    ],
+    "via": [
+     [
+      44,
+      -32
+     ],
+     [
+      44,
+      -14
+     ]
+    ],
+    "elements": [
+     "chain-dome",
+     "left-gold",
+     "golden-dome",
+     "dome-neighbours"
+    ],
+    "text": "A small dome beside the great one, open on all sides, on seventeen columns. What was it for? A model, a treasury, a place of judgement: people still argue. One old book says that the money lay here. The caliph gave the taxes of Egypt, seven years of them. Two men had charge of the work: Raja, a scholar, and Yazid, from Jerusalem. When the house was done, a hundred thousand gold coins were left. Take them, wrote the caliph, they are your reward. And they answered: we would rather add the jewels of our wives. So he had the gold melted, and spread over the dome. It was written down centuries later, and it is almost too good a story. But someone wanted it to be remembered like that.",
+    "know": "The story comes from al-Wasiti, a preacher of Jerusalem in the eleventh century. The chests, the coins and the plates are ours.",
+    "shows": [
+     {
+      "on": "One old book says",
+      "look": [
+       41.7,
+       -2.0,
+       -1.3
+      ]
+     },
+     {
+      "on": "So he had the",
+      "look": [
+       0,
+       0,
+       26
+      ]
+     }
+    ],
+    "lens": 1.1,
+    "upright": 1.0
+   },
+   {
+    "title": "A scent on your clothes",
+    "at": [
+     32.2,
+     -1.7
+    ],
+    "look": [
+     24.85,
+     0.2,
+     1.1
+    ],
+    "via": [
+     [
+      42,
+      -10.2
+     ],
+     [
+      36,
+      -9.6
+     ],
+     [
+      32.6,
+      -5
+     ]
+    ],
+    "elements": [
+     "dome-doors",
+     "dome-curtains",
+     "dome-neighbours",
+     "dome-visitors"
+    ],
+    "text": "The eastern door. On Mondays and Thursdays it was opened to everyone. An old book tells how. The evening before, they ground saffron and mixed it with musk, amber and rose water. In the morning the servants washed, and rubbed the rock with it, and lit incense until the whole dome was full of it. Then the curtains were raised, and a man called out in the market: the Rock is open, come! And people ran. They said a short prayer, and went home. And whoever met them in the street could smell it, and said: this one has been at the Rock today. Look over the door. A plate of copper hung there, with letters in gold. It still exists. He has written mercy for himself, it says, and his mercy embraces all things.",
+    "know": "The service is told by the same late book; how early it began is not certain. The plate is in the museum on the hill. Our copy carries marks in place of its words.",
+    "shows": [
+     {
+      "on": "Look over the door",
+      "look": [
+       24.85,
+       0,
+       3.1
+      ]
+     }
+    ],
+    "lens": 1.1,
+    "upright": 1.0
+   },
+   {
+    "title": "Our place",
+    "at": [
+     11,
+     -19.5
+    ],
+    "look": [
+     13.6,
+     -13.7,
+     4.6
+    ],
+    "via": [
+     [
+      29.5,
+      0
+     ],
+     [
+      25,
+      0
+     ],
+     [
+      21.7,
+      0
+     ],
+     [
+      21.9,
+      -8.8
+     ],
+     [
+      15.5,
+      -16.5
+     ]
+    ],
+    "elements": [
+     "dome-writing",
+     "dome-columns",
+     "dome-beams",
+     "rock-dome",
+     "summit"
+    ],
+    "text": "Our place. There is a roof over it now. The columns are of many colours, for they are older than the house: they were brought here from other buildings, and one of them still wears a cross. Over them lie beams in gilded bronze, with vines and grapes. Above the arches runs a line of gold letters on blue, two hundred and forty metres long. Here, high over our heads, it says who built this dome, and when: in the year seventy-two. On the real wall the name is wrong. More than a century later another caliph, al-Mamun, had his own name put in its place. But his men forgot to change the year. So a small mistake kept the truth. Here we have given the first name back. Words on a wall can be stolen, too.",
+    "know": "Al-Mamun’s name was set in about 831. The capital with the cross is in the real building; ours are all alike.",
+    "shows": [
+     {
+      "on": "Over them lie beams",
+      "look": [
+       13.43,
+       -13.43,
+       4.7
+      ]
+     },
+     {
+      "on": "Here, high over our",
+      "look": [
+       12.9,
+       -14.9,
+       8.2
+      ]
+     }
+    ],
+    "lens": 1.2,
+    "upright": 1.0
+   },
+   {
+    "title": "Under the dome",
+    "at": [
+     2.62,
+     -12.1
+    ],
+    "look": [
+     0,
+     1,
+     13
+    ],
+    "via": [
+     [
+      13.4,
+      -13.4
+     ],
+     [
+      9.2,
+      -10.4
+     ]
+    ],
+    "elements": [
+     "dome-mosaics",
+     "chain-gifts",
+     "rock-screen",
+     "summit",
+     "dome-ceiling"
+    ],
+    "text": "This is what it was built for. Below, behind a low screen of dark wood, the bare rock. Above it, two bands of gold, sixteen windows, and the dome. Vines climb out of vases. There are jewels among them, and wings, but no person and no animal anywhere. From the middle hung a chain, old books say, with a great pearl, the horns of Abraham’s ram, and the crown of a Persian king. Why here? Jews tell that the world began at this rock. And that Abraham came here with his son. Muslims tell that one night the Prophet Muhammad rose from here to heaven. The writing on these walls says nothing about that night. Perhaps everyone knew it. Perhaps the story came to the rock later. That is argued. Look up once more.",
+    "know": "The screen, the gifts and the curtains are in later books. The painted ceiling is ours: nothing is left of the first one.",
+    "shows": [
+     {
+      "on": "Below, behind a low",
+      "look": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "on": "Above it, two bands",
+      "look": [
+       0,
+       0,
+       17
+      ]
+     },
+     {
+      "on": "From the middle hung",
+      "look": [
+       0,
+       0,
+       5.7
+      ]
+     },
+     {
+      "on": "Look up once more",
+      "look": [
+       0,
+       0.8,
+       30
+      ]
+     }
+    ],
+    "lens": 1.1,
+    "upright": 1.0
+   },
+   {
+    "title": "Peace be on him",
+    "at": [
+     1.6,
+     13.2
+    ],
+    "look": [
+     -5.6,
+     17.9,
+     6.6
+    ],
+    "via": [
+     [
+      10.4,
+      -9.8
+     ],
+     [
+      14.6,
+      -3.5
+     ],
+     [
+      14.9,
+      5.2
+     ],
+     [
+      9.6,
+      11.2
+     ]
+    ],
+    "elements": [
+     "dome-writing",
+     "dome-mosaics",
+     "dome-beams"
+    ],
+    "text": "Here the letters speak to Christians. Do not say three, they say. Jesus, the son of Mary, is a messenger of God, and his word. For a Christian that is a hard sentence. And then, just here: peace be on him, the day he was born, the day he dies, and the day he is raised alive. Why was the house built? One old writer says: to keep pilgrims from Mecca, where a rival ruled. Another asked his uncle, who said: the caliph saw the churches here, so beautiful, and feared that they would dazzle the Muslims. Look beside the letters: there are crowns on the walls, and the jewels of empires. So it is a prayer, and an answer, and a show of power. In one line of gold.",
+    "know": "The words are from the Qur’an, from the chapters called Women and Mary. Yaqubi wrote in 874, as an enemy of this family; Muqaddasi in 985. What the crowns mean is argued.",
+    "shows": [
+     {
+      "on": "And then, just here",
+      "look": [
+       -4.6,
+       18.4,
+       8.2
+      ],
+      "lens": 2.2
+     },
+     {
+      "on": "Look beside the letters",
+      "look": [
+       2.09,
+       18.4,
+       6.6
+      ]
+     }
+    ],
+    "lens": 1.2,
+    "upright": 1.0
+   },
+   {
+    "title": "Those who lit the lamps",
+    "at": [
+     21.7,
+     46.4
+    ],
+    "look": [
+     22.0,
+     50.2,
+     -0.8
+    ],
+    "via": [
+     [
+      3.5,
+      14.9
+     ],
+     [
+      0,
+      17
+     ],
+     [
+      0,
+      21.6
+     ],
+     [
+      0,
+      29
+     ],
+     [
+      7,
+      38
+     ],
+     [
+      16,
+      44.4
+     ]
+    ],
+    "elements": [
+     "lamp-yard",
+     "left-cubes",
+     "dome-neighbours"
+    ],
+    "text": "Who kept this house shining? The old book that tells of the scents also has a list of the people who worked here. Jews made the glass for the lamps, and lit them. Christians wove the mats, and swept them. For that they paid no tax, nor did their children after them. So on a Monday morning three faiths came in through the same gate, with oil, and straw, and roses. What did they think? A Jewish text from the next century calls a king of the Arabs a friend of Israel, who mends what was broken on this hill. A monk, Anastasius, writes: no, this is not the Temple, do not believe it. One dome, and it was a prayer, a hope, and a fear. And somebody still had to wash the lamps.",
+    "know": "The list comes from the eleventh-century book of al-Wasiti. Which king the Jewish text means is argued: Umar or Abd al-Malik. The yard and everything in it are ours.",
+    "shows": [
+     {
+      "on": "Jews made the glass",
+      "look": [
+       22.2,
+       49.9,
+       -0.9
+      ]
+     },
+     {
+      "on": "Christians wove the mats",
+      "look": [
+       16.2,
+       49.8,
+       -1.5
+      ]
+     }
+    ],
+    "lens": 1.05,
+    "upright": 1.0
+   },
+   {
+    "title": "The same year",
+    "at": [
+     762,
+     24
+    ],
+    "look": [
+     0,
+     0,
+     18
+    ],
+    "via": [
+     [
+      30,
+      46
+     ],
+     [
+      46,
+      34
+     ],
+     [
+      57,
+      14
+     ],
+     [
+      66,
+      6
+     ],
+     [
+      76,
+      6
+     ],
+     [
+      84,
+      -10
+     ],
+     [
+      86,
+      -60
+     ],
+     [
+      70,
+      -140
+     ],
+     [
+      20,
+      -164
+     ],
+     [
+      -5,
+      -153
+     ],
+     [
+      -5,
+      -272
+     ],
+     [
+      2,
+      -284
+     ],
+     [
+      8,
+      -284
+     ],
+     [
+      30,
+      -294
+     ],
+     [
+      72,
+      -300
+     ],
+     [
+      120,
+      -308
+     ],
+     [
+      180,
+      -326
+     ],
+     [
+      250,
+      -334
+     ],
+     [
+      318,
+      -330
+     ],
+     [
+      372,
+      -262
+     ],
+     [
+      440,
+      -160
+     ],
+     [
+      520,
+      -60
+     ],
+     [
+      575,
+      -20
+     ],
+     [
+      640,
+      -4
+     ],
+     [
+      705,
+      14
+     ]
+    ],
+    "elements": [
+     "hill",
+     "golden-dome",
+     "great-church",
+     "olives-churches"
+    ],
+    "text": "The Mount of Olives. A writer who was born in this city tells what you see from here. When the first light of the sun strikes the dome, it is a wonder, and in all Islam he has seen nothing like it. But in that same year, far to the south, the caliph’s army lay round Mecca. His rival, Ibn al-Zubayr, held out there for more than half a year. Stones flew, and the holiest house of his own faith was hit. Ibn al-Zubayr went to his mother, Asma, who was very old, and asked her what to do. If you believe that you are right, she said, then go on. He was killed that autumn. One ruler, one year: this dome, and that siege. The wall inside tells us only of the one. That is why we tell you of both.",
+    "know": "The writer is Muqaddasi, about 985. The siege ran from March to the autumn of 692. What Asma said is told in several versions.",
+    "shows": [
+     {
+      "on": "When the first light",
+      "look": [
+       0,
+       0,
+       20
+      ],
+      "lens": 4.5
+     }
+    ],
+    "lens": 2.6,
+    "upright": 1.1
+   }
   ]
  },
  "sources": [
@@ -15919,6 +17535,94 @@
    "cite": "Benjamin of Tiberias",
    "url": "https://en.wikipedia.org/wiki/Benjamin_of_Tiberias",
    "note": "After the emperor had won the land back, about 630, Jews were killed or driven from the city, against the promise he had made."
+  },
+  {
+   "id": "creswell-dome",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "K. A. C. Creswell, Early Muslim Architecture, volume 1, part 1, 2nd edition, 1969, with M. van Berchem on the mosaics; and the summary at Dome of the Rock",
+   "url": "https://en.wikipedia.org/wiki/Dome_of_the_Rock",
+   "note": "Plan and measures: eight sides of 20.59 metres, 40 windows below and 16 in the drum, 16 and 12 columns, 4 and 8 piers, the ring of the dome 20.44 metres wide. Columns of older buildings, one capital with a cross. About 1,200 square metres of mosaic. The cubes outside were replaced by tiles in the sixteenth century; the dome fell in 1016 and was built again."
+  },
+  {
+   "id": "dome-writing",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "The Arabic inscriptions in the Dome of the Rock, 72 of the Muslim calendar, Islamic Awareness",
+   "url": "https://www.islamic-awareness.org/history/islam/inscriptions/DoTR.html",
+   "note": "Two lines of writing, about 240 metres together, on both faces of the inner octagon. They name the year 72. The name of the builder was replaced by that of al-Mamun about 831; the year was left."
+  },
+  {
+   "id": "copper-plates",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "The copper plates over the eastern and northern doors, Islamic Awareness",
+   "url": "https://islamic-awareness.org/history/islam/inscriptions/copper",
+   "note": "Gilt letters on copper: “He has written mercy for himself, and his mercy embraces all things.” The plates are now in the museum on the hill."
+  },
+  {
+   "id": "elad-service",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "A. Elad, Medieval Jerusalem and Islamic Worship, on ʿAbd al-Malik’s building and its service",
+   "url": "https://courses.lsa.umich.edu/israel-palestine/wp-content/uploads/sites/142/2013/12/075.-Elad-300-314.pdf",
+   "note": "From the book of al-Wasiti, a preacher of Jerusalem in the eleventh century: the money, Raja and Yazid, the scents, the open doors on Mondays and Thursdays, Jews who made and lit glass lamps and Christians who wove and swept mats, both free of the tax."
+  },
+  {
+   "id": "mourad-dome",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "S. Mourad, Umayyad Jerusalem",
+   "url": "https://sophia.smith.edu/~smourad/SA%20Mourad--Umayyad%20Jerusalem.pdf",
+   "note": "The building was ready by about 692. The reasons given for it, in old books and in new ones. The great mosque and the palaces came later."
+  },
+  {
+   "id": "le-strange-dome",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "Le Strange, Palestine under the Moslems, 1890, with the words of Yaqubi, Muqaddasi and others",
+   "url": "https://archive.org/details/palestineundermo00lestuoft",
+   "note": "Yaqubi, 874: built to keep pilgrims from Mecca. Muqaddasi, 985: his uncle’s answer about the churches, and the light of dawn on the dome. Later books: the dinars melted for the dome, the chain with the pearl, the horns and the crown."
+  },
+  {
+   "id": "chain-dome",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Dome of the Chain",
+   "url": "https://en.wikipedia.org/wiki/Dome_of_the_Chain",
+   "note": "Seventeen columns, eleven without and six within, all of them in view from any side. A treasury, a model, a place of judgement or of prayer: its purpose is argued."
+  },
+  {
+   "id": "siege-692",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Siege of Mecca (692)",
+   "url": "https://en.wikipedia.org/wiki/Siege_of_Mecca_(692)",
+   "note": "From March to the autumn of 692. Stones were thrown at the sanctuary; Ibn al-Zubayr was killed. His mother Asma told him to hold to what he believed."
+  },
+  {
+   "id": "secrets-simon",
+   "tier": "primary",
+   "opened": "yes",
+   "cite": "J. Reeves, on The Secrets of Rabbi Simon ben Yohai",
+   "url": "https://almuslih.org/wp-content/uploads/2024/11/Reeves-J-%e2%80%93-The-Secrets-.pdf",
+   "note": "A Jewish text, about 750: the second king of Ishmael will be a friend of Israel; he mends the breaches of the Temple and builds a place of prayer over the foundation stone. Whether it means Umar or Abd al-Malik is argued."
+  },
+  {
+   "id": "reinink-694",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "G. Reinink, Early Christian Reactions to the Building of the Dome of the Rock",
+   "url": "https://almuslih.org/wp-content/uploads/2024/11/Reinink-G-%E2%80%93-Early-Christian-Reactions-.pdf",
+   "note": "Christians of the time feared that the Temple was being built again. The monk Anastasius of Sinai answers that it is not so."
+  },
+  {
+   "id": "givati-lime",
+   "tier": "general",
+   "opened": "yes",
+   "cite": "Recycling the glory of Byzantium: the Givati excavations",
+   "url": "https://cris.bgu.ac.il/en/publications/recycling-the-glory-of-byzantiumnew-archaeological-evidence-of-by/",
+   "note": "Church marble was burned for lime, and bronze with crosses was melted down, in a street south of the hill at this time."
   }
  ],
  "crews": [
@@ -17740,6 +19444,194 @@
      1
     ]
    ]
+  },
+  {
+   "name": "dome",
+   "element": "dome-neighbours",
+   "phases": [
+    "dome"
+   ],
+   "at": [
+    40,
+    -2
+   ],
+   "near": 50,
+   "who": [
+    [
+     "accountant",
+     39.6,
+     0.5,
+     -1.67,
+     -1.17,
+     1
+    ],
+    [
+     "mosaicist",
+     42.6,
+     1.7,
+     -1.67,
+     -2.76,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "dome",
+   "element": "dome-neighbours",
+   "phases": [
+    "dome"
+   ],
+   "at": [
+    28,
+    -1
+   ],
+   "near": 50,
+   "who": [
+    [
+     "doorkeeper",
+     28.3,
+     -3.2,
+     -1.67,
+     0.54,
+     1
+    ],
+    [
+     "visitor",
+     28.5,
+     1.7,
+     -1.67,
+     -2.51,
+     1
+    ],
+    [
+     "boy",
+     28,
+     1,
+     -1.67,
+     -2.68,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "dome",
+   "element": "dome-neighbours",
+   "phases": [
+    "dome"
+   ],
+   "at": [
+    13,
+    -16
+   ],
+   "near": 45,
+   "who": [
+    [
+     "mosaicist",
+     13.1,
+     -15.5,
+     -1.67,
+     -2.05,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "dome",
+   "element": "dome-neighbours",
+   "phases": [
+    "dome"
+   ],
+   "at": [
+    0,
+    -13
+   ],
+   "near": 45,
+   "who": [
+    [
+     "perfumer",
+     -2.9,
+     -12.2,
+     -1.67,
+     2.6,
+     1
+    ],
+    [
+     "visitor",
+     -0.2,
+     -13.6,
+     -1.67,
+     1.56,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "dome",
+   "element": "dome-neighbours",
+   "phases": [
+    "dome"
+   ],
+   "at": [
+    -2,
+    16
+   ],
+   "near": 45,
+   "who": [
+    [
+     "accountant",
+     -2.6,
+     15.6,
+     -1.67,
+     -0.52,
+     1
+    ],
+    [
+     "visitor",
+     -4.3,
+     14.3,
+     -1.67,
+     1.76,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "dome",
+   "element": "dome-neighbours",
+   "phases": [
+    "dome"
+   ],
+   "at": [
+    20,
+    50
+   ],
+   "near": 50,
+   "who": [
+    [
+     "lampmaker",
+     22,
+     51.1,
+     -1.67,
+     -1.43,
+     1
+    ],
+    [
+     "matweaver",
+     17.4,
+     49.9,
+     -1.67,
+     -2.93,
+     1
+    ],
+    [
+     "boy",
+     20.3,
+     50.3,
+     -1.67,
+     0.44,
+     1
+    ]
+   ]
   }
  ],
  "opens": "hill",
@@ -17757,6 +19649,7 @@
   "ashes",
   "aelia",
   "feast",
-  "umar"
+  "umar",
+  "dome"
  ]
 }

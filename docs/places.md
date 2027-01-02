@@ -744,6 +744,19 @@ shell of rock, such as the cave, is hidden under single beds.
 - `dig()` is the height of the pit and the heaps. `open()` cuts the older floor away above it; without it an older floor hides the new shape. A flame needs its ball at 1.40 in its own shape, and is then set 1.40 lower.
 - Camels with one hump: `dromedaries.py` (written into `sculptures.glb`, which all ages share). People: `umar_people.py`.
 
+## One Hill, the fourteenth age: the Dome of the Rock, 692 CE
+
+- `dome.mjs` builds on `umar.mjs`: the old ruins on the hill are gone, a platform with four flights of steps carries the Dome of the Rock, the small dome beside it, a yard where lamps and mats are made, and young olives. `stage(S, false)` in `aelia.mjs` lays the court without the ruins.
+- Known: the plan and nearly all measures (Creswell), the columns of older buildings, the mosaics inside, their writing with the year 72, the bronze on the beams, two copper plates.
+- Ours: the mosaics outside (gone since the sixteenth century), the marble, the painted ceiling of the dome, screen, curtains, lamps and gifts (told by old books), the outline of the platform, the yard, every face.
+- Argued and said by the guide: whether the house was finished or begun in that year; why it was built (pilgrims and Mecca, or the churches); what the small dome was for; why the writing does not speak of the Night Journey.
+- Called a late story by the guide: the melted gold, the scents, the chain.
+- Not shown: Abd al-Malik, Raja, Yazid; the siege of Mecca, told at the last stop because it was the same year.
+- `mosaic.mjs`: flat shapes for walls of mosaic (`Paint`: leaves, scrolls, vases, trees, palms, wings, crowns, jewels), walls with arches, the underside of an arch, and `bend` for round walls. The grain of the cubes is the surface `tesserae` (`burnt.py`).
+- `writing.py` writes `writing.json`, the letters of both lines as flat shapes, from the free font Reem Kufi. The builder's name stands where al-Mamun's stands today; the place file says so. A reader of old Arabic should check it.
+- One whole shell of a ceiling is taken for a solid and turned outwards by `solid.mjs`: build it in gores.
+- People: `dome_people.py`.
+
 ## Shushtar: sources and what still needs checking
 
 The water system in three times: the dam-bridge about 268 CE, almost finished; the dividing dam, the castle and the canal about 272; and the gorge of the mills

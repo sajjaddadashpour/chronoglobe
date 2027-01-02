@@ -170,9 +170,9 @@ export const STELE = [-421.5, 505.2]; export function stele(S) { const el = 'ion
   const q = random(42); for (const [a, b, k] of [[-426.6, 508.5, .7], [-429.6, 504.2, .9], [-424.0, 512.2, .6], [-431.8, 510.8, .8], [-418.4, 510.5, .55]]) { const zz = ground(a, b); S.put(el, 'ashlarpale', 'simple', () => new Geo().box(-.34, .34, -.11, .11, -.5, 1).lathe([[.34, 0], [.34, .01]], 4), { x: a, y: b, z: zz, rot: r3(rot + .5 * (q() - .5)), tilt: r3(.12 * (q() - .5)), s: [1, 1, k] }, null, 60); S.post(a, b, .35, zz - 1, zz + 1); } pot(S, 'jug', x + .95, y - .55, ground(x + .95, y - .55) + .01, 1, 1, el); pot(S, 'bowl', x + .2, y - .78, ground(x + .2, y - .78) + .01, .9, 1, el); }
 
 // ---------- all of it ----------
-export function stage(S) { // the platform as the years had left it, open where the causeway comes in
+export function stage(S, full = true) { // the platform as the years had left it, open where the causeway comes in
   ASHES.wear.k = .42; const R0 = ASHES.ruin(S), R = new Proxy(R0, { set: (t, k, v) => { t[k] = v; return true; }, get(t, k) { if (k === 'put') return (el, mat, kind, make, at, ...r) => { if (el === 'herod-platform' && kind === 'pilaster' && ((at.x < -60 && Math.abs(at.y + 74.5) < 10.5) || (at.x > 150 && at.y > -62 && at.y < 12))) return; if (el === 'herod-street' && at.y > -106) return; if (el === 'herod-floor' && noise(at.x / 9, at.y / 9, 200) < -.55) return; return t.put(el, mat, kind, make, at, ...r); }; return t[k]; } });
-  H.platform(R); H.halls(R); H.stoa(R); H.inner(R); ASHES.wear.k = 1; S.nav.smoke = [];
+  H.platform(R); if (full) { H.halls(R); H.stoa(R); H.inner(R); } ASHES.wear.k = 1; S.nav.smoke = [];
   S.nav.bars = S.nav.bars.flatMap(b => { const [x0, y0, x1, y1, r] = b.l; if (x0 > 170 && x1 > 185 && y0 < -200 && y1 > 200) { const at = y => x0 + (x1 - x0) * (y - y0) / (y1 - y0); return [{ ...b, l: [x0, y0, at(-36), -36, r] }, { ...b, l: [at(-14), -14, x1, y1, r] }]; } if (!(x0 < -100 && x1 < -100 && y0 > 200 && y1 < -200)) return [b]; const at = y => x0 + (x1 - x0) * (y - y0) / (y1 - y0); return [{ ...b, l: [x0, y0, at(-65.6), -65.6, r] }, { ...b, l: [at(-83.4), -83.4, x1, y1, r] }]; }); // where the causeway comes in, the western wall is open
 }
 export function build(S, way) {

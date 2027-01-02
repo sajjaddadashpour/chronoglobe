@@ -1,4 +1,4 @@
-"""Four more surfaces: a bed of ash and charred wood for the burnt ages, veined marble and speckled stone for the churches. Drawn here from nothing; no photograph is in them.
+"""Five more surfaces: a bed of ash and charred wood for the burnt ages, veined marble and speckled stone for the churches, and the small glass cubes of a mosaic. Drawn here from nothing; no photograph is in them.
 
     python tools/places/one-hill/burnt.py [sheet.jpg]      # numpy, pillow, scipy; after surfaces.py, which writes the list this one adds to
 
@@ -98,8 +98,24 @@ def speckled(rng):
     return grey(v, .01), a, b, np.full((N, N), .9), size
 
 
+def tesserae(rng):
+    """Small cubes of glass pressed into plaster by hand, in rows that are not quite straight. Each one leans its own way, so a gold wall glitters. Nearly white: the material gives the colour."""
+    size, n = .62, 56
+    y, x = np.mgrid[0:N, 0:N] / N
+    x2, y2 = x + .0022 * noise(rng, 1, 6, 1.2), y + .0022 * noise(rng, 1, 6, 1.2)
+    row = np.floor(y2 * n).astype(int) % n
+    push, tone, lx, ly = rng.random(n), rng.normal(0, 1, (n, n)), rng.normal(0, 1, (n, n)), rng.normal(0, 1, (n, n))
+    u = x2 * n + push[row]
+    col = np.floor(u).astype(int) % n
+    e = np.minimum(.5 - np.abs(u % 1 - .5), .5 - np.abs(y2 * n % 1 - .5)) + .03 * noise(rng, 30, 160, .8)
+    k = step(.03, .11, e)
+    v = (.80 * np.exp(.13 * tone[row, col])) * k + .34 * (1 - k)
+    a, b = slopes(.0006 * np.clip(e / .16, 0, 1), size)
+    return grey(v, .01), a + .085 * lx[row, col] * k, b + .085 * ly[row, col] * k, .35 + .6 * k, size
+
+
 def main():
-    kinds = (ashbed, char, marbling, speckled)
+    kinds = (ashbed, char, marbling, speckled, tesserae)
     col, form, meta = np.zeros((N * len(kinds), N, 3), np.uint8), np.zeros((3, N * len(kinds), N), np.uint8), []
     for i, fn in enumerate(kinds):
         c, sx, sy, hollow, size = fn(np.random.default_rng(586 + i))
@@ -109,9 +125,9 @@ def main():
             form[k, s] = np.clip(a, 0, 1) * 255 + .5
         meta.append({'name': fn.__name__, 'size': size, 'mean': [round(float(v), 4) for v in c.mean((0, 1))]})
         print(meta[-1], 'slope', round(float(np.std(sx)), 3), flush=True)
-    Image.fromarray(col).save(os.path.join(OUT, 'more-colour.webp'), quality=74, method=6)
+    Image.fromarray(col).save(os.path.join(OUT, 'more-colour.webp'), quality=66, method=6)
     for k, name in enumerate(('slope-x', 'slope-y', 'hollow')):
-        Image.fromarray(form[k]).save(os.path.join(OUT, f'more-{name}.webp'), quality=(44, 44, 24)[k], method=6)
+        Image.fromarray(form[k]).save(os.path.join(OUT, f'more-{name}.webp'), quality=(36, 36, 12)[k], method=6)
     at = os.path.join(OUT, 'surfaces.json')
     with open(at, encoding='utf-8') as fh:
         old = json.load(fh)

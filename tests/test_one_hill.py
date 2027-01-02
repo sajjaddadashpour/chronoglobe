@@ -147,6 +147,30 @@ class OneHill(unittest.TestCase):
             self.assertIn(name, hidden)
         self.assertLessEqual({w[0] for c in p['crews'] if c['name'] == 'umar' for w in c['who']}, {'keeper', 'carrier', 'tribesman', 'elder', 'mother', 'girl', 'clerk', 'carpenter'})
 
+    def test_the_dome_is_told_with_what_is_argued(self):
+        """Why it was built is told two ways, the changed name and the wall's silence on the Night Journey are said, late stories are called so, and no honoured person is shown."""
+        p = rules.load(SLUG)
+        text = [s['text'] for s in p['path']['dome']]
+        for i, words in ((0, 'the only one that still stands'), (1, 'people still argue'), (1, 'written down centuries later'), (2, 'An old book tells how'), (3, 'forgot to change the year'), (4, 'Jews tell that the world began at this rock'), (4, 'the Prophet Muhammad rose from here to heaven'), (4, 'says nothing about that night'), (4, 'That is argued'), (5, 'For a Christian that is a hard sentence'), (5, 'to keep pilgrims from Mecca'), (5, 'feared that they would dazzle'), (6, 'Jews made the glass for the lamps'), (6, 'Christians wove the mats'), (7, 'the holiest house of his own faith was hit'), (7, 'That is why we tell you of both')):
+            self.assertIn(words, text[i])
+        hidden = ' '.join(n['name'] for n in p['not_shown'])
+        for name in ('Abd al-Malik', 'siege of Mecca'):
+            self.assertIn(name, hidden)
+        self.assertLessEqual({w[0] for c in p['crews'] if c['name'] == 'dome' for w in c['who']}, {'perfumer', 'accountant', 'mosaicist', 'lampmaker', 'matweaver', 'doorkeeper', 'visitor', 'boy'})
+        writing = next(e for e in p['elements'] if e['id'] == 'dome-writing')
+        self.assertTrue(any('al-Mamun' in a for a in writing['assumed']))
+
+    def test_the_writing_in_the_dome_has_all_its_letters(self):
+        """Eight sides on each face, every letter with a shape, and no side wider or emptier than its wall allows."""
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools', 'places', SLUG, 'writing.json'), encoding='utf-8') as fh:
+            w = json.load(fh)
+        for face in ('inner', 'outer'):
+            self.assertEqual(len(w[face]), 8)
+            for side in w[face]:
+                self.assertGreater(len(side['at']), 40)
+                self.assertTrue(all(g in w['forms'] for g, _, _ in side['at']))
+                self.assertTrue(25 < side['wide'] < 60)
+
     def test_the_line_of_isaiah_runs_from_right_to_left(self):
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools', 'places', SLUG, 'feast.mjs'), encoding='utf-8') as fh:
             self.assertIn('וראיתם', fh.read().replace(' ', ''))
@@ -165,7 +189,7 @@ class OneHill(unittest.TestCase):
 
     def test_every_age_since_the_temple_stands_once_on_the_same_spot(self):
         p = rules.load(SLUG)
-        for i in ('temple', 'city', 'fallen', 'return', 'lights', 'herod', 'ashes', 'aelia', 'feast', 'umar'):
+        for i in ('temple', 'city', 'fallen', 'return', 'lights', 'herod', 'ashes', 'aelia', 'feast', 'umar', 'dome'):
             self.assertIn([11, -19.5], [s['at'] for s in p['path'][i]], i)
         for a, b in zip(p['phases'][-3:], p['phases'][-2:]):
             self.assertEqual(a['to'] + 1, b['from'])

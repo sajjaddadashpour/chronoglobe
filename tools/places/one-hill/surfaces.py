@@ -193,9 +193,9 @@ def main():
             form[k, s] = np.clip(a, 0, 1) * 255 + .5
         meta.append({'name': name, 'size': size, 'mean': [round(float(v), 4) for v in c.mean((0, 1))], **({'deep': round(more[0], 4)} if more else {})})
         print(name, meta[-1], 'slope', round(float(sx.std()), 3), flush=True)
-    Image.fromarray(col).save(os.path.join(OUT, 'colour.webp'), quality=74, method=6)
+    Image.fromarray(col).save(os.path.join(OUT, 'colour.webp'), quality=68, method=6)  # run burnt.py after this: surfaces.json below lacks its layers
     for k, name in enumerate(('slope-x', 'slope-y', 'hollow')):
-        Image.fromarray(form[k]).save(os.path.join(OUT, name + '.webp'), quality=(44, 44, 24)[k], method=6)
+        Image.fromarray(form[k]).save(os.path.join(OUT, name + '.webp'), quality=(40, 40, 20)[k], method=6)
     Image.fromarray(np.zeros((N * 2, N), np.uint8)).save(os.path.join(OUT, 'stones.webp'), lossless=True, method=6)
     with open(os.path.join(OUT, 'surfaces.json'), 'w', encoding='utf-8', newline='\n') as fh:
         json.dump({'_doc': 'Written by tools/places/one-hill/surfaces.py. Do not edit.', 'px': N, 'layers': meta}, fh, indent=1)

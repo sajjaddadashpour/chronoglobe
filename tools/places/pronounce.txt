@@ -1,3 +1,4 @@
+abd ˈ ɑ b d
 abdi ˈ ɑ b d i
 acra ˈ æ k ɹ ə
 aelia ˈ i l i ə
@@ -10,12 +11,14 @@ ain ˈ I n
 akhet ˈ ɑ k ə t
 akhetaten ˌ ɑ k ə t ˈ ɑ t ə n
 akiva ə k ˈ i v ə
+al æ l
 alejandro ˌ ɑ l ə h ˈ ɑ n d ɹ O
 amarna ə m ˈ ɑ ɹ n ə
 ammianus ˌ æ m i ˈ A n ə s
 amorites ˈ æ m ə ɹ ˌ I t s
 amud ə m ˈ u d
 ananus ˈ æ n ə n ə s
+anastasius ˌ æ n ə s t ˈ A ʒ ə s
 ancestors ˈ æ n s ˌ ɛ s t ə ɹ z
 anfu ɑ n f ˈ u
 animals ˈ æ n ə m ᵊ l z
@@ -44,6 +47,7 @@ arrowheads ˈ æ ɹ O h ˌ ɛ d z
 arrows ˈ ɛ ɹ O z
 arsenals ˈ ɑ ɹ s ə n ᵊ l z
 artaxerxes ˌ ɑ ɹ t ə z ˈ ɜ ɹ k s i z
+asma ˈ ɑ s m ə
 athenodorus ˌ æ θ ə n ə d ˈ ɔ ɹ ə s
 aubrey ˈ ɔ b ɹ i
 aux ˈ O
@@ -293,6 +297,7 @@ hurst's h ˈ ɜ ɹ s t s
 hwahongmun h w ˌ ɑ h O ŋ m ˈ u n
 hyegyeong h j ˈ ɛ ɡ j ʌ ŋ
 hôtel O t ˈ ɛ l
+ibn ˈ ɪ b ᵊ n
 ingstad ˈ ɪ ŋ s t ɑ d
 innu ˈ ɪ n u
 intihuatana ˌ ɪ n t i w ə t ˈ ɑ n ə
@@ -368,7 +373,9 @@ madaba m ˈ æ d ə b ə
 mago m ˈ A ɡ O
 makes m ˈ A k s
 makkot m ə k ˈ O t
+malik m ˈ ɑ l ɪ k
 mamaro m ˈ ɑ m ə ɹ ˌ O
+mamun m ɑ m ˈ u n
 man's m ˈ æ n z
 man'yoshu m ˈ ɑ n j ˌ O ʃ u
 mandaeans m æ n d ˈ i ə n z
@@ -409,6 +416,7 @@ morimoto m ˌ ɔ ɹ i m ˈ O t O
 moschus m ˈ ɑ s k ə s
 motza m ˈ O t s ə
 mountains m ˈ W n t ə n z
+muhammad m ʊ h ˈ ɑ m ə d
 muhammad's m O h ˈ ɑ m ə d z
 mulberries m ˈ ʌ l b ˌ ɛ ɹ i z
 mummies m ˈ ʌ m i z
@@ -508,6 +516,7 @@ quanzhong ʧ w ˌ ɛ n ʤ ˈ ʊ ŋ
 quarrels k w ˈ ɔ ɹ ə l z
 quarries k w ˈ ɔ ɹ i z
 qur'an k ə ɹ ˈ ɑ n
+raja ɹ ə ʤ ˈ ɑ
 ramilisonina ɹ ˌ ɑ m i l ˌ i s ʊ n ˈ i n ə
 ravana ɹ ˈ ɑ v ə n ə
 reasons ɹ ˈ i z ə n z
@@ -669,6 +678,7 @@ wants w ˈ ɑ n t s
 warren's w ˈ ɔ ɹ ə n z
 warships w ˈ ɔ ɹ ʃ ˌ ɪ p s
 washed w ˈ ɑ ʃ t
+wasiti w ˈ ɑ s ɪ t i
 weidao w ˌ A d ˈ W
 whiston's w ˈ ɪ s t ə n z
 widow's w ˈ ɪ d O z
@@ -682,8 +692,10 @@ xuanzong ʃ w ˌ ɑ n z ˈ ʊ ŋ
 yakamochi j ˌ ɑ k ə m ˈ O ʧ i
 yan j ˈ ɛ n
 yaqar'am j ə k ˈ ɑ ɹ ɑ m
+yaqubi j ɑ k ˈ u b i
 yavneh j ˈ ɑ v n ə
 yazdegerd j ˈ ɑ z d ə ɡ ˌ ɜ ɹ d
+yazid j ə z ˈ i d
 year's j ˈ ɪ ɹ z
 yehohanan j ə h O h ˈ ɑ n ə n
 yigal j ɪ ɡ ˈ ɑ l
@@ -697,3 +709,4 @@ zhu ʤ ˈ u
 zhuo ʤ w ˈ ɔ
 zong d z ˈ ʊ ŋ
 zoroastrians z ˌ ɔ ɹ O ˈ æ s t ɹ i ə n z
+zubayr z u b ˈ I ɹ
