@@ -243,6 +243,10 @@ class OneHill(unittest.TestCase):
         self.assertIsNone(p['phases'][-1]['to'])
         self.assertLessEqual({w[0] for c in p['crews'] if c['name'] in ('rain', 'hearth') for w in c['who']}, {'sapper', 'rodman', 'photographer', 'carrier', 'keeper', 'girl', 'woman', 'oldman', 'cook', 'child', 'doorkeeper', 'reader'})
 
+    def test_the_guide_leads_through_every_age(self):
+        p = rules.load(SLUG)
+        self.assertEqual(p['story'], [x['id'] for x in p['phases']])
+
     def test_every_age_since_the_temple_stands_once_on_the_same_spot(self):
         p = rules.load(SLUG)
         for i in ('temple', 'city', 'fallen', 'return', 'lights', 'herod', 'ashes', 'aelia', 'feast', 'umar', 'dome', 'traveller', 'ransom', 'mamluk', 'rain'):
